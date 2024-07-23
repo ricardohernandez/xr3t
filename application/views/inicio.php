@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" sizes="114x114" href="<?php echo base_url();?>assets3/front_end/img/apple-touch-icon-114x114.png">
 <script src="<?php echo base_url();?>assets3/front_end/js/jquery.min.js"></script>
 <script src="<?php echo base_url();?>assets3/front_end/js/lazysizes.min.js"></script>
+<script src="<?php echo base_url();?>assets3/back_end/js/notify.min.js" charset="UTF-8"></script>
 <script src="<?php echo base_url();?>assets3/front_end/js/loader.js" charset="UTF-8"></script>
 <style>
 	.modo_noche, .modo_dia{
@@ -195,7 +196,7 @@
 
 	    <div class="content-overlay"></div>
 
-		<?php $this->load->view('menu',array("perfiles"=>$perfiles)); ?>
+		<?php $this->load->view('menu',array("perfiles"=>$perfiles,"archivo_turnos"=>$archivo_turnos)); ?>
 
 	<!-- INFORMACIONES-->
 

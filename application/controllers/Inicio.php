@@ -57,10 +57,79 @@ class Inicio extends CI_Controller {
 		    $datos = array(
 	      	    'titulo' => "PTO Plataforma técnica operacional",
       	  	 	'subtitulo' => "Plataforma técnica operacional",
-		       'contenido' => "login",
+		        'contenido' => "login",
 			);  
 			$this->load->view('login',$datos);
 		}
+
+
+		public function archivoTurnos(){
+			if($this->input->is_ajax_request()){
+				$data = [];
+
+				$archivo=@$_FILES["archivo_turnos"]["name"];
+
+
+
+				if($archivo!=""){
+					/* print_r($archivo);exit; */
+
+					$folder_path = './archivos_turnos/'; 
+					$files = glob($folder_path . '*'); 
+			
+					foreach ($files as $file) {
+						if (is_file($file) && basename($file) != 'index.html') {
+							unlink($file); 
+						}
+					}
+
+					$date = new DateTime(); 
+					$weekNumber = $date->format("W"); 
+					$nombre=$this->procesaArchivo($_FILES["archivo_turnos"],"W"."0".$weekNumber);
+					$data["archivo"]=$nombre;
+
+				}else{
+					$data["archivo"]="";
+			    }
+
+				$this->Iniciomodel->truncateTurnos();
+				if($this->Iniciomodel->archivoTurnos($data)){
+					echo json_encode(array("res" => "ok" ,"archivo" => $nombre, "msg" => "Archivo cargado con éxito."));exit;
+				}else{
+					echo json_encode(array("res" => "error" , "msg" => "Problemas cargando el archivo, intente nuevamente."));exit;
+				}
+			}else{
+				exit('No direct script access allowed');
+			}
+		}
+
+		public function procesaArchivo($file,$titulo){
+			$path = $file['name'];
+			$ext = pathinfo($path, PATHINFO_EXTENSION);
+			$archivo=strtolower(url_title(convert_accented_characters($titulo))).".".$ext;
+			$config['upload_path'] = './archivos_turnos';
+		
+			$config['allowed_types'] = 'xls|XLS|xlsx|XLSX';
+		    $config['file_name'] = $archivo;
+			$config['max_size']	= '10300';
+			$config['overwrite']	= FALSE;
+			$this->load->library('upload', $config);
+			$_FILES['userfile']['name'] = $archivo;
+		    $_FILES['userfile']['type'] = $file['type'];
+		    $_FILES['userfile']['tmp_name'] = $file['tmp_name'];
+		    $_FILES['userfile']['error'] = $file['error'];
+			$_FILES['userfile']['size'] = $file['size'];
+			$this->upload->initialize($config);
+
+			if (!$this->upload->do_upload()){ 
+			    echo json_encode(array('res'=>"error", 'msg' =>strip_tags($this->upload->display_errors())));exit;
+		    }else{
+		    	unset($config);
+		    	return $archivo;
+		    }
+    	}
+
+
 
 		public function validaLogin(){
 			if($this->input->is_ajax_request()){
@@ -289,6 +358,7 @@ class Inicio extends CI_Controller {
 		    $datos = array(
 		       'titulo' => "PTO XR3",
 		       'perfiles' => $this->Iniciomodel->listaPerfiles(),
+			   'archivo_turnos'=> $this->Iniciomodel->getArchivoTurnos()
 			);  
 			$this->load->view('inicio',$datos);
 		}	

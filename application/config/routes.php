@@ -45,8 +45,9 @@
 	$route['verComo'] = "inicio/verComo";
 
 	$route['recuperarPass'] = "inicio/recuperarPass";
+	$route['archivoTurnos'] = "inicio/archivoTurnos";
 
-
+	
 
 /*************CRON******************/
 

@@ -1,67 +1,92 @@
 <script type="text/javascript">
 
-
-
    $(function(){
-
-
 
       const base = "<?php echo base_url() ?>";
 
+      $("#mantenedor_archivo_turno").click(function(event) {
+         $("#modal_archivo_turno").modal('toggle'); 
+         $('#formArchivoTurno')[0].reset();
+      });
 
+      $(document).off('submit', '#formArchivoTurno').on('submit', '#formArchivoTurno',function(event) {
+         var url="<?php echo base_url()?>";
+         var formElement = document.querySelector("#formArchivoTurno");
+         var formData = new FormData(formElement);
+         
+         $.ajax({
+           url: $('.formArchivoTurno').attr('action')+"?"+$.now(),  
+           type: 'POST',
+           data: formData,
+           cache: false,
+           processData: false,
+           dataType: "json",
+           contentType : false,
+           beforeSend:function(){
+            $("#btn_archivo_turnos").html('<i class="fas fa-cog fa-spin icono_btn"></i> Cargando...').prop("disabled",true);
+            $("#btn_cerrar_archivo_turnos").attr("disabled", true);
+           },
+           success: function (data) {
 
-   	$(".btn_modal_pass").click(function(event) {
+             if(data.res == "error"){
+                $("#btn_archivo_turnos").html('<i class="fas fa-save icono_btn"></i> Subir').prop("disabled",false);
+                $("#btn_cerrar_archivo_turnos").attr("disabled", false);
 
+                $.notify(data.msg, {
+                  className:'info',
+                  globalPosition: 'top right'
+                });
+
+             }else if(data.res == "ok"){
+                $("#btn_archivo_turnos").html('<i class="fas fa-save icono_btn"></i> Guardar');
+                setTimeout(function(){ 
+
+                  $.notify(data.msg, {
+                   className:'success',
+                   globalPosition: 'top right'
+                  });
+                 
+                 $('#formArchivoTurno')[0].reset();
+                 $('#modal_archivo_turno').modal('toggle'); 
+                 $("#btn_archivo_turnos").attr("disabled", false);
+                 $("#btn_cerrar_archivo_turnos").attr("disabled", false);
+
+                  const  href = base + "archivos_turnos/" + data.archivo
+                  $('.menu_archivo_turnos').attr('href', href);
+              
+                } ,100);  
+             }
+           }
+          });
+          return false;
+      });
+
+      $(".btn_modal_pass").click(function(event) {
    	    $("#modal_pass").modal('toggle'); 
-
    	    $(".cont_mensajes").html();
-
    	    $("#c_actual").val(""); 
-
    	    $("#nueva_c").val(""); 
-
    	    $("#confirma_c").val(""); 
-
    	    $("#btn_cambia_pass").attr("disabled", false);
-
    	    $("#btn_cerrar_mod_pass").attr("disabled", false);
-
    	});
 
-   
-
    	$(document).off('submit', '#formCambiarPass').on('submit', '#formCambiarPass',function(event) {
-
          var url="<?php echo base_url()?>";
-         
          var formElement = document.querySelector("#formCambiarPass");
-
          var formData = new FormData(formElement);
 
-   
-
          $.ajax({
-
            url: $('.formCambiarPass').attr('action')+"?"+$.now(),  
-
            type: 'POST',
-
            data: formData,
-
            cache: false,
-
            processData: false,
-
            dataType: "json",
-
            contentType : false,
-
            beforeSend:function(){
-
             $("#btn_cambia_pass").html('<i class="fas fa-cog fa-spin icono_btn"></i> Cargando...').prop("disabled",true);
-
             $("#btn_cerrar_mod_pass").attr("disabled", true);
-
            },
 
            success: function (data) {
@@ -103,16 +128,11 @@
                  $("#btn_cerrar_mod_pass").attr("disabled", false);
 
                 } ,2000);  
-
              }
-
            }
-
           });
-
           return false;
-
-       });
+      });
 
    
 
@@ -652,7 +672,11 @@
 
             <ul class="sidenav__menu-dropdown">
 
-               <li><a class="sidenav__menu-url" target="_blank" href="<?php echo base_url() ?>archivos_turnos/W030.xlsx" download title="Archivo" class="btn_archivo"> Turnos Operación técnica</a></li>      
+               <li><a class="sidenav__menu-url menu_archivo_turnos" target="_blank" href="<?php echo $archivo_turnos ? base_url('archivos_turnos/' . $archivo_turnos) : '#!' ?>"   title="Archivo" class="btn_archivo">
+                   Turnos Operación técnica
+                  </a>
+               
+               </li>      
 
                <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/capacitacion"> Capacitación </a></li>
 
@@ -1032,9 +1056,14 @@
                      <a href="#">Documentación</a>
 
                      <ul class="nav__dropdown-menu">
-
                         
-                        <li><a class="menu_list" target="_blank" href="<?php echo base_url() ?>archivos_turnos/W030.xlsx" download title="Archivo" class="btn_archivo"> Turnos Operación técnica</a></li>
+                        <li class="position-relative">
+                           <a class="menu_list menu_archivo_turnos" target="_blank" href="<?php echo $archivo_turnos ? base_url('archivos_turnos/' . $archivo_turnos) : '#!' ?>"   title="Archivo" class="btn_archivo">
+                              Turnos Operación técnica
+                           </a>
+                           <i class="fa fa-upload position-absolute" id="mantenedor_archivo_turno" style="right: 30px; top: 50%; transform: translateY(-50%);font-size:20px;cursor:pointer;"></i>
+                        </li>                       
+                        
                         <li><a  class="menu_list" href="<?php echo base_url() ?>documentacion/capacitacion"> Capacitación </a></li>
 
                         <?php  
@@ -1581,7 +1610,40 @@
 
 </header>
 
-<!-- MODAL CONTRASEÑA-->
+<!-- MODAL TURNOS-->
+
+<div class="modal fade" id="modal_archivo_turno" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
+   <div class="modal-dialog modal_archivo_turno" role="document">
+      <div class="modal-content">
+         <div class="modal-header">
+            <p class="title_section">Subir archivo turnos</p>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+         </div>
+         <?php echo form_open_multipart('archivoTurnos', array('id'=>'formArchivoTurno','class'=>'formArchivoTurno')); ?>
+         <div class="modal-body">
+            <div class="row">
+               <div class="col">
+                  <div class="form-row">
+                     <div class="form-group col-md-12">
+                           <div class="form-group">
+                             <!--  <label for="archivo_turnos">Seleccionar archivo</label> -->
+                              <input type="file" id="archivo_turnos" name="archivo_turnos" required class="form-control-file">
+                           </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="modal-footer">
+               <button type="submit" class="btn btn-primary" id="btn_archivo_turnos"><i class="fa fa-save icono_btn"></i> Subir</button>
+               <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btn_cerrar_archivo_turnos"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
+            </div>
+            <?php echo form_close();?>  
+         </div>
+      </div>
+   </div>
+</div>
 
 <div class="modal fade" id="modal_pass" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
 

@@ -125,7 +125,27 @@ class InicioModel extends CI_Model {
 		    	return FALSE;
 		    }
 		}
-	
+
+		public function archivoTurnos($data){
+			if($this->db->insert('archivo_turnos', $data)){
+				return TRUE;
+			}
+			return FALSE;
+		}
+		
+		public function truncateTurnos(){
+			$this->db->truncate('archivo_turnos'); 
+		}
+		
+		public function getArchivoTurnos(){
+			$res=$this->db->get("archivo_turnos");
+			if($res->num_rows()>0){
+				$row= $res->row_array();
+				return $row["archivo"];
+			}
+			return FALSE;
+		}
+ 
 	/*********INICIO************/
 
 		public function getNoticias($cat){
