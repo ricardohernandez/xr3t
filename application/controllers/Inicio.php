@@ -62,7 +62,19 @@ class Inicio extends CI_Controller {
 			$this->load->view('login',$datos);
 		}
 
-
+		public function getArchivoTurnos(){
+			if($this->input->is_ajax_request()){
+				$data=$this->Iniciomodel->getArchivoTurnos();
+				if($data){
+					echo json_encode(array('res'=>"ok", 'archivo' => $data));exit;
+				}else{
+					echo json_encode(array('res'=>"error", 'msg' => ERROR_MSG));exit;
+				}	
+			}else{
+				exit('No direct script access allowed');
+			}
+		}
+		
 		public function archivoTurnos(){
 			if($this->input->is_ajax_request()){
 				$data = [];
@@ -358,8 +370,7 @@ class Inicio extends CI_Controller {
 		    $datos = array(
 		       'titulo' => "PTO XR3",
 		       'perfiles' => $this->Iniciomodel->listaPerfiles(),
-			   'archivo_turnos'=> $this->Iniciomodel->getArchivoTurnos()
-			);  
+ 			);  
 			$this->load->view('inicio',$datos);
 		}	
 		

@@ -196,7 +196,7 @@
 
 	    <div class="content-overlay"></div>
 
-		<?php $this->load->view('menu',array("perfiles"=>$perfiles,"archivo_turnos"=>$archivo_turnos)); ?>
+		<?php $this->load->view('menu',array("perfiles"=>$perfiles)); ?>
 
 	<!-- INFORMACIONES-->
 

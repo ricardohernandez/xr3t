@@ -1,3 +1,138 @@
+<style type="text/css">
+   .modal_archivo_turno{
+      width:30%!important;
+   }
+   .modo_noche, .modo_dia{
+      cursor:pointer;
+   }
+
+   .user-image{
+
+      height: 32px!important;
+
+      text-align: center!important;
+
+      margin: 0 auto!important;
+
+      width: 32px!important;
+
+      border-radius: 50%!important;
+
+   }
+
+   .cont_img {
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    height: 200px; /* Tamaño del contenedor */
+    width: 200px; /* Tamaño del contenedor */
+    border: 1px solid black; /* Solo para visualización */
+    overflow: hidden; /* Para ocultar cualquier parte de la imagen que se salga del contenedor */
+   }
+
+   .cont_img img {
+      max-width: 100%; /* Para asegurar que la imagen no sea más grande que el contenedor */
+      max-height: 100%; /* Para asegurar que la imagen no sea más grande que el contenedor */
+      width: auto; /* Para hacer la imagen responsive */
+      height: auto; /* Para hacer la imagen responsive */
+      margin: auto; /* Para centrar la imagen dentro del contenedor */
+   }
+
+   @media (min-width: 1024px) {
+
+      .modal_pass{
+
+         width:45%!important;
+
+      }
+
+      .modal_user{
+
+         width:45%!important;
+
+      }
+      .modal_buscador_jefatura{
+
+         width:45%!important;
+
+      }
+
+   }
+
+
+
+   @media (max-width: 1024px) {
+
+      .modal_pass{
+
+         width:95%!important;
+
+      }
+
+      .modal_user{
+
+         width:95%!important;
+
+      }
+      .modal_buscador_jefatura{
+
+         width:95%!important;
+
+      }
+
+   }
+
+   /* 
+
+   @media (max-width: 768px){
+
+      .logo_pto {
+
+         margin-top: 5px;
+
+         width: 60px;
+
+         margin-right:4px;
+
+         margin-left:6px;
+
+      }
+
+      .logo_empresa{
+
+         width: 70px;
+
+      }
+
+   }
+
+
+
+   @media (min-width: 768px){
+
+      .logo_pto {
+
+         width: 60px;
+
+         margin-right:20px;
+
+         margin-top: -2px;
+
+      }
+
+
+
+     .logo_empresa{
+
+         width: 70px;
+
+      }
+
+   } */
+
+
+
+</style>
 <script type="text/javascript">
 
    $(function(){
@@ -8,6 +143,15 @@
          $("#modal_archivo_turno").modal('toggle'); 
          $('#formArchivoTurno')[0].reset();
       });
+
+      $.post("<?php echo base_url()?>"+'getArchivoTurnos'+"?"+$.now(),function(data) {
+         if(data.res=="ok"){
+            const  href = base + "archivos_turnos/" + data.archivo
+            $('.menu_archivo_turnos').attr('href', href);
+         }else{
+            $('.menu_archivo_turnos').attr('href', "#!");
+         }
+      },"json");
 
       $(document).off('submit', '#formArchivoTurno').on('submit', '#formArchivoTurno',function(event) {
          var url="<?php echo base_url()?>";
@@ -133,7 +277,6 @@
           });
           return false;
       });
-
    
 
     	$("#sp").change(function(event) {
@@ -150,7 +293,7 @@
 
         },"json");
 
-     });
+      });
 
 
 
@@ -496,141 +639,7 @@
 
 </script>
 
-<style type="text/css">
 
-   .modo_noche, .modo_dia{
-
-      cursor:pointer;
-
-   }
-
-   .user-image{
-
-      height: 32px!important;
-
-      text-align: center!important;
-
-      margin: 0 auto!important;
-
-      width: 32px!important;
-
-      border-radius: 50%!important;
-
-   }
-
-   .cont_img {
-    display: flex;
-    justify-content: center; /* Centrado horizontal */
-    align-items: center; /* Centrado vertical */
-    height: 200px; /* Tamaño del contenedor */
-    width: 200px; /* Tamaño del contenedor */
-    border: 1px solid black; /* Solo para visualización */
-    overflow: hidden; /* Para ocultar cualquier parte de la imagen que se salga del contenedor */
-   }
-
-   .cont_img img {
-      max-width: 100%; /* Para asegurar que la imagen no sea más grande que el contenedor */
-      max-height: 100%; /* Para asegurar que la imagen no sea más grande que el contenedor */
-      width: auto; /* Para hacer la imagen responsive */
-      height: auto; /* Para hacer la imagen responsive */
-      margin: auto; /* Para centrar la imagen dentro del contenedor */
-   }
-
-   @media (min-width: 1024px) {
-
-      .modal_pass{
-
-         width:45%!important;
-
-      }
-
-      .modal_user{
-
-         width:45%!important;
-
-      }
-      .modal_buscador_jefatura{
-
-         width:45%!important;
-
-      }
-
-   }
-
-
-
-   @media (max-width: 1024px) {
-
-      .modal_pass{
-
-         width:95%!important;
-
-      }
-
-      .modal_user{
-
-         width:95%!important;
-
-      }
-      .modal_buscador_jefatura{
-
-         width:95%!important;
-
-      }
-
-   }
-
-   /* 
-
-   @media (max-width: 768px){
-
-      .logo_pto {
-
-         margin-top: 5px;
-
-         width: 60px;
-
-         margin-right:4px;
-
-         margin-left:6px;
-
-      }
-
-      .logo_empresa{
-
-         width: 70px;
-
-      }
-
-   }
-
-
-
-   @media (min-width: 768px){
-
-      .logo_pto {
-
-         width: 60px;
-
-         margin-right:20px;
-
-         margin-top: -2px;
-
-      }
-
-
-
-     .logo_empresa{
-
-         width: 70px;
-
-      }
-
-   } */
-
-
-
-</style>
 
 <!-- SIDENAV -->    
 
@@ -672,7 +681,7 @@
 
             <ul class="sidenav__menu-dropdown">
 
-               <li><a class="sidenav__menu-url menu_archivo_turnos" target="_blank" href="<?php echo $archivo_turnos ? base_url('archivos_turnos/' . $archivo_turnos) : '#!' ?>"   title="Archivo" class="btn_archivo">
+               <li><a class="sidenav__menu-url menu_archivo_turnos" target="_blank"   href="#!" title="Archivo" class="btn_archivo">
                    Turnos Operación técnica
                   </a>
                
@@ -1058,7 +1067,7 @@
                      <ul class="nav__dropdown-menu">
                         
                         <li class="position-relative">
-                           <a class="menu_list menu_archivo_turnos" target="_blank" href="<?php echo $archivo_turnos ? base_url('archivos_turnos/' . $archivo_turnos) : '#!' ?>"   title="Archivo" class="btn_archivo">
+                           <a class="menu_list menu_archivo_turnos" target="_blank" href="#!"  title="Archivo" class="btn_archivo">
                               Turnos Operación técnica
                            </a>
                            <i class="fa fa-upload position-absolute" id="mantenedor_archivo_turno" style="right: 30px; top: 50%; transform: translateY(-50%);font-size:20px;cursor:pointer;"></i>
