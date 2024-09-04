@@ -231,7 +231,7 @@ class Mad extends CI_Controller {
 					td{font-size:12px;text-align:center;   vertical-align:middle;}
 				</style>
 
-				<h3>Reporte MAD (Módulo auditoria )</h3>
+				<h3>Reporte MAD (M&oacute;dulo auditoria )</h3>
 				<table align='center' border="1"> 
 					<tr style="background-color:#F9F9F9">
 						<th class="head">ID</th>    
@@ -433,12 +433,16 @@ class Mad extends CI_Controller {
 		$DataGraficoResultadosxEmpresa = $this->Madmodel->DataGraficoResultadosxEmpresa($desde,$hasta,$coordinador,$comuna,$zona,$empresa,$supervisor);
 		$DataGraficoResultadosxSupervisor = $this->Madmodel->DataGraficoResultadosxSupervisor($desde,$hasta,$coordinador,$comuna,$zona,$empresa,$supervisor);
 		$DataGraficoResultadosxCoordinador = $this->Madmodel->DataGraficoResultadosxCoordinador($desde,$hasta,$coordinador,$comuna,$zona,$empresa,$supervisor);
-
+		$DataGraficoConectores = $this->Madmodel->DataGraficoConectores($desde,$hasta,$coordinador,$comuna,$zona,$empresa,$supervisor);
+		$DataGraficoGraficoRssi = $this->Madmodel->DataGraficoGraficoRssi($desde,$hasta,$coordinador,$comuna,$zona,$empresa,$supervisor);
+		
 		$array_data["GraficoResultadosxZona"] = array("data" => $DataGraficoResultadosxZona);
 		$array_data["GraficoResultadosxComuna"] = array("data" => $DataGraficoResultadosxComuna);
 		$array_data["GraficoResultadosxEmpresa"] = array("data" => $DataGraficoResultadosxEmpresa);
 		$array_data["GraficoResultadosxSupervisor"] = array("data" => $DataGraficoResultadosxSupervisor);
 		$array_data["GraficoResultadosxCoordinador"] = array("data" => $DataGraficoResultadosxCoordinador);
+		$array_data["GraficoRssi"] = array("data" => $DataGraficoGraficoRssi);
+		$array_data["GraficoConectores"] = array("data" => $DataGraficoConectores);
 		echo json_encode($array_data);
 	}
 

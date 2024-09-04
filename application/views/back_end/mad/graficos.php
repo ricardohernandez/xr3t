@@ -76,23 +76,47 @@
                 setTimeout( function () {
                     $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
                 }, 500 );
+                
+                
+                /**GraficoRssi**/
+
+                var data = google.visualization.arrayToDataTable(json.GraficoRssi.data);
+                var options = {
+                    width: '100%',
+                    height: 300
+                };
+                var chart = new google.visualization.PieChart(document.getElementById('GraficoRssi'));
+                chart.draw(data, options);
+
+
+                /**GraficoConectores**/
+
+                var data = google.visualization.arrayToDataTable(json.GraficoConectores.data);
+                var options = {
+                    width: '100%',
+                    height: 300
+                };
+                var chart = new google.visualization.PieChart(document.getElementById('GraficoConectores'));
+                chart.draw(data, options);
 
                 /**GraficoResultadosxZona**/
 
                 var data = google.visualization.arrayToDataTable(json.GraficoResultadosxZona.data);
                 var options = {
                     width: '100%',
-                    height: 400
+                    height: 300
                 };
                 var chart = new google.visualization.PieChart(document.getElementById('GraficoResultadosxZona'));
                 chart.draw(data, options);
+
+
 
                 /**GraficoResultadosxComuna**/
 
                 var data = google.visualization.arrayToDataTable(json.GraficoResultadosxComuna.data);
                 var options = {
                     width: '100%',
-                    height: 400
+                    height: 300
                 };
                 var chart = new google.visualization.PieChart(document.getElementById('GraficoResultadosxComuna'));
                 chart.draw(data, options);
@@ -102,7 +126,7 @@
                 var data = google.visualization.arrayToDataTable(json.GraficoResultadosxEmpresa.data);
                 var options = {
                     width: '100%',
-                    height: 400
+                    height: 300
                 };
                 var chart = new google.visualization.PieChart(document.getElementById('GraficoResultadosxEmpresa'));
                 chart.draw(data, options);
@@ -112,7 +136,7 @@
                 var data = google.visualization.arrayToDataTable(json.GraficoResultadosxSupervisor.data);
                 var options = {
                   width: '100%',
-                  height: 400,
+                  height: 500,
                   isStacked: true
                 };
                 var chart = new google.visualization.BarChart(document.getElementById('GraficoResultadosxSupervisor'));
@@ -122,7 +146,7 @@
                 var data = google.visualization.arrayToDataTable(json.GraficoResultadosxCoordinador.data);
                 var options = {
                   width: '100%',
-                  height: 400,
+                  height: 500,
                   isStacked: true
                 };
                 var chart = new google.visualization.BarChart(document.getElementById('GraficoResultadosxCoordinador'));
@@ -157,10 +181,10 @@
         </div>
       </div>
 
-      <div class="col-12 col-lg-1">  
+      <div class="col-12 col-lg-2">  
         <div class="form-group">
           <select id="f_coordinador" name="f_coordinador" class="custom-select custom-select-sm" style="width:100%!important;">
-              <option value="">Seleccione coordinador | Todos</option>
+              <option value="">Coordinador | Todos</option>
               <?php 
                 foreach($usuarios as $u){
                   ?>
@@ -175,7 +199,7 @@
       <div class="col-12 col-lg-1">  
         <div class="form-group">
           <select id="f_comuna" name="f_comuna" class="custom-select custom-select-sm" style="width:100%!important;">
-              <option value="">Seleccione comuna | Todos</option>
+              <option value="">Comuna | Todas</option>
               <?php 
                 foreach($comunas as $c){
                   ?>
@@ -190,7 +214,7 @@
       <div class="col-12 col-lg-1">  
         <div class="form-group">
           <select id="f_zona" name="f_zona" class="custom-select custom-select-sm" style="width:100%!important;">
-              <option value="">Seleccione zona | Todos</option>
+              <option value="">Zona | Todas</option>
               <?php 
                 foreach($zonas as $z){
                   ?>
@@ -205,7 +229,7 @@
       <div class="col-12 col-lg-1">  
         <div class="form-group">
           <select id="f_empresa" name="f_empresa" class="custom-select custom-select-sm" style="width:100%!important;">
-              <option value="">Seleccione empresa | Todos</option>
+              <option value="">Empresa | Todas</option>
               <?php 
                 foreach($proyectos as $p){
                   ?>
@@ -220,7 +244,7 @@
       <div class="col-6 col-lg-2">  
         <div class="form-group">
           <select id="supervisor_f" name="supervisor_f" class="custom-select custom-select-sm" style="width:100%!important;">
-          <option value="">Seleccione Supervisor | Todos</option>
+          <option value="">Supervisor | Todos</option>
           </select>
         </div>
       </div>
@@ -232,21 +256,43 @@
 
 <div class="body">
   <div class="form-row mt-2">
-    <div class="col-6 col-lg-6">
-      <div class="card">
-        <div class="col-12">
-          <span class="title_section text-center">Auditoría por Zona</span>
-          <div id="GraficoResultadosxZona"></div>
+
+  <div class="col-6 col-lg-6">
+        <div class="card">
+          <div class="col-12">
+            <span class="title_section text-center">Certificación RSSI</span>
+            <div id="GraficoRssi"></div>
+          </div>
         </div>
       </div>
+
+      <div class="col-6 col-lg-6">
+        <div class="card">
+          <div class="col-12">
+            <span class="title_section text-center">Certificación Conectores</span>
+            <div id="GraficoConectores"></div>
+          </div>
+        </div>
+      </div>
+
+      
+    <div class="col-6 col-lg-6">
+
+      <div class="card">
+        <div class="col-12">
+          <span class="title_section text-center">Auditoría por Comuna</span>
+          <div id="GraficoResultadosxComuna"></div>
+        </div>
+      </div>
+
     </div>
     <div class="col-6 col-lg-6">
       <div class="form-row">
         <div class="col-6 col-lg-6">
           <div class="card">
             <div class="col-12">
-              <span class="title_section text-center">Auditoría por Comuna</span>
-              <div id="GraficoResultadosxComuna"></div>
+              <span class="title_section text-center">Auditoría por Zona</span>
+              <div id="GraficoResultadosxZona"></div>
             </div>
           </div>
         </div>

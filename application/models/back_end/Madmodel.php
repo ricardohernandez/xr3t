@@ -94,6 +94,95 @@ class Madmodel extends CI_Model {
 
 	/***** GRAFICOS *****/
 
+		public function DataGraficoGraficoRssi($desde, $hasta, $coordinador, $comuna, $zona, $empresa, $supervisor){
+			$this->db->select('
+				SUM(CASE WHEN rssi = "SI" THEN 1 ELSE 0 END) as cantidad_si,
+				SUM(CASE WHEN rssi = "NO" THEN 1 ELSE 0 END) as cantidad_no
+			');
+			$this->db->from('mad');
+		
+			if($desde != "") {
+				$this->db->where("fecha BETWEEN '".$desde."' AND '".$hasta."'");
+			}
+			if($coordinador != "") {
+				$this->db->where('id_coordinador', $coordinador);
+			}
+			if($comuna != "") {
+				$this->db->where('id_comuna', $comuna);
+			}
+			if($zona != "") {
+				$this->db->where('id_zona', $zona);
+			}
+			if($empresa != "") {
+				$this->db->where('id_proyecto', $empresa);
+			}
+			if($supervisor != "") {
+				$this->db->where('id_tecnico', $supervisor);
+			}
+		
+			$res = $this->db->get();
+			$array = array();
+			$array[] = array(
+				"Certificacion",
+				"Resultado"
+			);
+			if($res->num_rows() > 0){
+				$result = $res->row_array();
+				$array[] = array("SI", (int) $result['cantidad_si']);
+				$array[] = array("NO", (int) $result['cantidad_no']);
+			} else {
+				$array[] = array("SI", 0);
+				$array[] = array("NO", 0);
+			}
+		
+			return $array;
+		}
+
+		public function DataGraficoConectores($desde, $hasta, $coordinador, $comuna, $zona, $empresa, $supervisor){
+			$this->db->select('
+				SUM(CASE WHEN cam_con = "SI" THEN 1 ELSE 0 END) as cantidad_si,
+				SUM(CASE WHEN cam_con = "NO" THEN 1 ELSE 0 END) as cantidad_no
+			');
+			$this->db->from('mad');
+		
+			if($desde != "") {
+				$this->db->where("fecha BETWEEN '".$desde."' AND '".$hasta."'");
+			}
+			if($coordinador != "") {
+				$this->db->where('id_coordinador', $coordinador);
+			}
+			if($comuna != "") {
+				$this->db->where('id_comuna', $comuna);
+			}
+			if($zona != "") {
+				$this->db->where('id_zona', $zona);
+			}
+			if($empresa != "") {
+				$this->db->where('id_proyecto', $empresa);
+			}
+			if($supervisor != "") {
+				$this->db->where('id_tecnico', $supervisor);
+			}
+		
+			$res = $this->db->get();
+			$array = array();
+			$array[] = array(
+				"Certificacion",
+				"Resultado"
+			);
+			if($res->num_rows() > 0){
+				$result = $res->row_array();
+				$array[] = array("SI", (int) $result['cantidad_si']);
+				$array[] = array("NO", (int) $result['cantidad_no']);
+			} else {
+				$array[] = array("SI", 0);
+				$array[] = array("NO", 0);
+			}
+		
+			return $array;
+		}
+	
+
 		public function DataGraficoResultadosxZona($desde,$hasta,$coordinador,$comuna,$zona,$empresa,$supervisor){
 			$this->db->select('
 				COUNT(*) as cantidad,
