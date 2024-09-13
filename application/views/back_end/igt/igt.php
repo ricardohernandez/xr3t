@@ -120,12 +120,9 @@
         $("#trabajadores").select2().val(r).trigger("change");
       }else{
         $("#trabajadores").select2().val("13414632k").trigger("change");
-        /*$("#trabajadores").select2().val("8352622K").trigger("change");*/
       }
 
-      /*setTimeout( function () {
-          google.charts.setOnLoadCallback(dataGraficosIgt);
-      }, 500 ); */
+    
     });
 
     if(perfil==4){
@@ -181,6 +178,72 @@
               $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
             }, 500 );
 
+          //PRODUCTIVIDAD NFTT
+            if(json.hasOwnProperty("data_prom_nftt") && json.data_prom_nftt.meta!="0"){
+
+              $("#prom_nftt").text(json.data_prom_nftt.data.promedio).show()
+              $(".prom_nftt").show()
+
+              var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_nftt.data);
+              var options = {
+                height: 130,
+                min: 0,
+                max: json.data_prom_nftt.meta,
+                redFrom:100,
+                redTo:150,
+                yellowFrom:150,
+                yellowTo: json.data_prom_nftt.meta,
+                greenFrom: json.data_prom_nftt.meta,
+                greenTo:json.data_prom_nftt.meta+50,
+                minorTicks: 5,
+              };
+
+              const value = json.data_prom_nftt.data[1][1]
+              const meta = json.data_prom_nftt.meta
+              const cumplimiento = json.data_prom_nftt.cumplimiento
+
+              $(".meta_prom_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+              var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_nftt'));
+              chart.draw(data_prom_periodo, options);
+              $(".prom_nftt").show()
+            }else{
+              $(".prom_nftt").hide()
+            }
+
+          //CALIDAD NFTT
+            if(json.hasOwnProperty("data_calidad_nftt") && json.data_calidad_nftt.meta!="0"){
+
+              $("#calidad_nftt").text(json.data_calidad_nftt.data.calidad).show()
+              $(".calidad_nftt").show()
+
+              var calidad_nftt = google.visualization.arrayToDataTable(json.data_calidad_nftt.data);
+              var options = {
+                height: 130,
+                min: 0,
+                max: parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
+                redFrom:parseFloat(json.data_calidad_nftt.meta),
+                redTo:parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
+                greenFrom: 0,
+                greenTo:parseFloat(json.data_calidad_nftt.meta),
+                minorTicks: 5,
+              };
+
+              const value = json.data_calidad_nftt.data[1][1]
+              const meta = json.data_calidad_nftt.meta
+              const cumplimiento = json.data_calidad_nftt.cumplimiento
+
+              $(".meta_calidad_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+              var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_nftt'));
+              chart.draw(calidad_nftt, options);
+
+              $(".calidad_nftt").show()
+
+            }else{
+              $(".calidad_nftt").hide()
+            }
+
 
           // GRAFICO PROMEDIO FTTH
           
@@ -210,74 +273,13 @@
 
               const cumplimiento = json.data_prom_ftth.cumplimiento
 
-              /* $(".meta_prom_ftth").html(` Meta : ${json.data_prom_ftth.meta}`)   */
               $(".meta_prom_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
-
-             /* const diff = Math.abs(meta-value)
-
-              $(".meta_prom_ftth").html(`Meta : ${json.data_prom_ftth.meta}`)
-              if(value>=meta){
-                $(".meta_prom_ftth_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_prom_ftth_red").html("").hide()
-              }else{
-                $(".meta_prom_ftth_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_prom_ftth_green").html("").hide()
-              }*/
-
-              $(".prom_ftth").show()
             }else{
-
               $(".prom_ftth").hide()
-           
-              /* $("#grafico_prom_ftth").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_prom_ftth_red").html("")
-              $(".meta_prom_ftth_green ").html("")*/
             }
 
-          // GRAFICO PROD HFC FTTH
-            /*if(json.hasOwnProperty("data_prod_hfc_ftth")){
-
-              $("#prod_hfc_ftth").text(json.data_prod_hfc_ftth.data.puntos).show()
-              $(".prod_hfc_ftth").show()
-
-              var data_prod_periodo = google.visualization.arrayToDataTable(json.data_prod_hfc_ftth.data);
-              var options = {
-                height: 130,
-                min: 0,
-                max: json.data_prod_hfc_ftth.meta,
-                redFrom:2000,
-                redTo:5000,
-                yellowFrom:5000,
-                yellowTo: json.data_prod_hfc_ftth.meta,
-                greenFrom: json.data_prod_hfc_ftth.meta,
-                greenTo:json.data_prod_hfc_ftth.meta+1000,
-              
-              };
-
-              var chart = new google.visualization.Gauge(document.getElementById('grafico_prod_hfc_ftth'));
-            
-              chart.draw(data_prod_periodo, options);
-              
-              const value = json.data_prod_hfc_ftth.data[1][1]
-              const meta = json.data_prod_hfc_ftth.meta
-              const diff = Math.abs(meta-value)
-
-              $(".meta_prod_hfc_ftth").html(` Meta : ${json.data_prod_hfc_ftth.meta}`)
-              if(value>=meta){
-                $(".meta_prod_hfc_ftth_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_prod_hfc_ftth_red").html("").hide()
-              }else{
-                $(".meta_prod_hfc_ftth_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_prod_hfc_ftth_green").html("").hide()
-              }
-
-              $(".prod_hfc_ftth").show()
-            }else{
-
-              $(".prod_hfc_ftth").hide()
-              
-            }*/
+       
          
           // GRAFICO PROMEDIO PUNTOS HFC
 
@@ -304,30 +306,17 @@
               const meta = json.data_prom_hfc.meta
               const cumplimiento = json.data_prom_hfc.cumplimiento
 
-              /* $(".meta_prom_hfc").html(` Meta : ${json.data_prom_hfc.meta}`)   */
               $(".meta_prom_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-             /* const diff = Math.abs(meta-value)
-
-              $(".meta_prom_hfc").html(` Meta : ${json.data_prom_hfc.meta}`)
-              if(value>=meta){
-                $(".meta_prom_hfc_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_prom_hfc_red").html("").hide()
-              }else{
-                $(".meta_prom_hfc_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_prom_hfc_green").html("").hide()
-              }*/
 
               var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_hfc'));
               chart.draw(data_prom_periodo, options);
               $(".prom_hfc").show()
             }else{
               $(".prom_hfc").hide()
-              
-             /* $("#grafico_prom_hfc").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_prom_hfc_red").html("")
-              $(".meta_prom_hfc_green ").html("")*/
             }
+            
+
+    
 
           // GRAFICO DIAS TRABAJADOS
 
@@ -355,9 +344,6 @@
               const value = json.data_dias_hfc.data[1][1]
               const meta = json.data_dias_hfc.meta
               
-             /*  $(".meta_dias_trabajados_hfc").html(` Meta : ${json.data_dias_hfc.meta}`)   */
-             /* $(".meta_dias_trabajados_hfc_green").html(`${value} <i class="fa-solid "></i>%`).show()*/
-
               var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_hfc'));
               chart.draw(data_dias, options);
 
@@ -389,11 +375,6 @@
 
               const value = json.data_dias_ftth.data[1][1]
               const meta = json.data_dias_ftth.meta
-
-             /*  $(".meta_dias_trabajados_ftth").html(` Meta : ${json.data_dias_ftth.meta}`)   */
-             /* $(".meta_prom_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()*/
-
-              /* $(".meta_dias_trabajados_ftth_green").html(`${value} <i class="fa-solid "></i>%`).show()*/
 
               var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_ftth'));
               chart.draw(data_dias, options);
@@ -428,7 +409,6 @@
               const value = json.data_asistencia.data[1][1]
               const meta = json.data_asistencia.meta
               
-             /*  $(".meta_asistencia").html(` Meta : ${json.data_asistencia.meta}`)   */
               $(".meta_asistencia_green").html(`${value} <i class="fa-solid "></i>%`).show()
 
               var chart = new google.visualization.Gauge(document.getElementById('grafico_asistencia'));
@@ -439,8 +419,6 @@
             }else{
               $(".asistencia").hide()
             }
-
-
 
           // GRAFICO CALIDAD HFC 
 
@@ -465,23 +443,9 @@
               const meta = json.data_calidad_hfc.meta
               const cumplimiento = json.data_calidad_hfc.cumplimiento
 
-
-              /* $(".meta_calidad_hfc").html(` Meta : ${json.data_calidad_hfc.meta}`)   */
               $(".meta_calidad_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
-              /*const diff = Math.abs(meta-value)
-
-              $(".meta_calidad_hfc").html(` Meta : ${json.data_calidad_hfc.meta}%`)
-            
-              if(value<=meta){
-                
-                $(".meta_calidad_hfc_green").html(`${diff.toFixed(1)} % <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_calidad_hfc_red").html("").hide()
-              }else{
-                $(".meta_calidad_hfc_red").html(`${diff.toFixed(1)} % <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_calidad_hfc_green").html("").hide()
-              }*/
-
+              
               var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_hfc'));
               chart.draw(calidad_hfc, options);
 
@@ -489,9 +453,6 @@
               
             }else{
               $(".calidad_hfc").hide()
-              /*$("#grafico_calidad_hfc").html("<span class='title_section'>No aplica</span>")
-              $(".meta_calidad_hfc_green").html("")
-              $(".meta_calidad_hfc_red ").html("")*/
             }
 
           // GRAFICO CALIDAD FTTH 
@@ -519,21 +480,7 @@
 
               const cumplimiento = json.data_calidad_ftth.cumplimiento
 
-              /* $(".meta_calidad_ftth").html(` Meta : ${json.data_calidad_ftth.meta}`)   */
               $(".meta_calidad_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-
-              /*const diff = Math.abs(meta-value)
-
-              $(".meta_calidad_ftth").html(` Meta : ${json.data_calidad_ftth.meta}%`)
-
-              if(value<=meta){
-                $(".meta_calidad_ftth_green").html(`+${diff.toFixed(1)} % <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_calidad_ftth_red").html("").hide()
-              }else{
-                $(".meta_calidad_ftth_red").html(`-${diff.toFixed(1)} % <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_calidad_ftth_green").html("").hide()
-              }*/
 
               var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_ftth'));
               chart.draw(calidad_ftth, options);
@@ -542,10 +489,6 @@
       
             }else{
               $(".calidad_ftth").hide()
-
-              /*$("#grafico_calidad_ftth").html("<span class='title_section'>No aplica</span>")
-              $(".meta_calidad_ftth_green").html("")
-              $(".meta_calidad_ftth_red ").html("")*/
             }
 
           // GRAFICO  DECLARACION OT 
@@ -574,18 +517,6 @@
 
               $(".meta_declaracion_ot_green").html(`${value}% <i class="fa-solid "></i>`).show()
 
-             /* const diff = Math.abs(meta-value).toFixed(1)
-
-              $(".meta_declaracion_ot").html(` Meta : ${json.data_declaracion_ot.meta}%`)
-             
-              if(value>=meta){
-                $(".meta_declaracion_ot_green").html(`${diff} <i class="fa-solid "></i>`).show()
-                $(".meta_declaracion_ot_red").html("").hide()
-              }else{
-                $(".meta_declaracion_ot_red").html(`-${diff} <i class="fa-solid "></i>`).show()
-                $(".meta_declaracion_ot_green").html("").hide()
-              }*/
-
               var chart = new google.visualization.Gauge(document.getElementById('grafico_declaracion_ot'));
               chart.draw(declaracion_ot, options);
 
@@ -593,9 +524,6 @@
               
             }else{
               $(".declaracion_ot").hide()
-              /*$("#grafico_declaracion_ot").html("<span class='title_section'>No aplica</span>")
-              $(".meta_declaracion_ot_red").html("")
-              $(".meta_declaracion_ot_green ").html("")*/
             }
 
 
@@ -632,7 +560,6 @@
             }
             
           // FOTO
-
 
             if(json.hasOwnProperty("foto")){
               $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(130).width(130);
@@ -795,7 +722,6 @@
 
               var chart = new google.visualization.ComboChart(document.getElementById('graficoHFC'));
               chart.draw(graficoHFC, options);
-
 
             }else{
               $(".graficoHFC").show()
@@ -1098,10 +1024,6 @@
               $(".work_orden").show()
             }else{
               $(".work_orden").hide()
-              
-             /* $("#grafico_work_orden").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_work_orden_red").html("")
-              $(".meta_work_orden_green ").html("")*/
             }
 
             //CALIDAD SIN 30
@@ -1148,10 +1070,6 @@
               $(".calidad_sin_30").show()
             }else{
               $(".calidad_sin_30").hide()
-
-              /* $("#grafico_calidad_sin_30").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_calidad_sin_30_red").html("")
-              $(".meta_calidad_sin_30_green ").html("")*/
             }
 
             //ENCUESTA 3 DE 3
@@ -1198,10 +1116,6 @@
               $(".encuesta_3_3").show()
             }else{
               $(".encuesta_3_3").hide()
-
-              /* $("#grafico_encuesta_3_3").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_encuesta_3_3_red").html("")
-              $(".meta_encuesta_3_3_green ").html("")*/
             }
 
             //CICLE TIME
@@ -1229,29 +1143,13 @@
               const meta = json.data_cicle_time.meta
               const cumplimiento = json.data_cicle_time.cumplimiento
 
-              /* $(".meta_cicle_time").html(` Meta : ${json.data_cicle_time.meta}`)   */
               $(".meta_cicle_time_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-              /* const diff = Math.abs(meta-value)
-
-              $(".meta_cicle_time").html(` Meta : ${json.data_cicle_time.meta}`)
-              if(value>=meta){
-                $(".meta_cicle_time_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_cicle_time_red").html("").hide()
-              }else{
-                $(".meta_cicle_time_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_cicle_time_green").html("").hide()
-              }*/
 
               var chart = new google.visualization.Gauge(document.getElementById('grafico_cicle_time'));
               chart.draw(data_prom_periodo, options);
               $(".cicle_time").show()
             }else{
               $(".cicle_time").hide()
-
-              /* $("#grafico_cicle_time").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_cicle_time_red").html("")
-              $(".meta_cicle_time_green ").html("")*/
             }
 
             //OPTIMUS
@@ -1279,29 +1177,13 @@
               const meta = json.data_optimus.meta
               const cumplimiento = json.data_optimus.cumplimiento
 
-              /* $(".meta_optimus").html(` Meta : ${json.data_optimus.meta}`)   */
               $(".meta_optimus_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-              /* const diff = Math.abs(meta-value)
-
-              $(".meta_optimus").html(` Meta : ${json.data_optimus.meta}`)
-              if(value>=meta){
-                $(".meta_optimus_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                $(".meta_optimus_red").html("").hide()
-              }else{
-                $(".meta_optimus_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                $(".meta_optimus_green").html("").hide()
-              }*/
 
               var chart = new google.visualization.Gauge(document.getElementById('grafico_optimus'));
               chart.draw(data_prom_periodo, options);
               $(".optimus").show()
             }else{
               $(".optimus").hide()
-
-              /* $("#grafico_optimus").html("<span class='title_section'><span class='title_section'>No aplica</span></span>")
-              $(".meta_optimus_red").html("")
-              $(".meta_optimus_green ").html("")*/
             } 
 
             // PRODUCTIVIDAD DIARIO DTV
@@ -2135,6 +2017,38 @@
   <!-- body style="display: none;" -->
   <div class="body">
     <div class="form-row">
+
+
+      <div class="col-6 col-lg prom_nftt mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Prod. NFTT <span class="meta_prom_nftt"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_prom_nftt" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_prom_nftt_green " style="display: none;"></span> <!-- green -->
+            <span class="meta_prom_nftt_red " style="display: none;"> </span><!--  red2 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg calidad_nftt mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+           Calidad NFTT  <span class="meta_calidad_nftt"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_calidad_nftt" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_calidad_nftt_green " style="display: none;"></span> 
+            <span class="meta_calidad_nftt_red red2" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
       
       <div class="col-6 col-lg prom_ftth mb-2">
         <div class="card text-center">
@@ -2150,6 +2064,7 @@
           </div>
         </div>
       </div>
+      
 
       <div class="col-6 col-lg calidad_ftth mb-2">
         <div class="card text-center">
@@ -2165,21 +2080,6 @@
           </div>
         </div>
       </div>
-
-      <!-- <div class="col-6 col-lg prod_hfc_ftth">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Prod. FTTH+HFC  <span class="meta_prod_hfc_ftth"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_prod_hfc_ftth" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-           <span class="meta_prod_hfc_ftth_green green" style="display: none;"></span> 
-           <span class="meta_prod_hfc_ftth_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div> -->
 
       <div class="col-6 col-lg prom_hfc mb-2">
         <div class="card text-center">
@@ -2299,7 +2199,7 @@
             <center><div id="grafico_work_orden" class="gauge"></div></center>
           </div>
           <div class="card-footer card_dash">
-            <span class="meta_work_orden_green green" style="displaycalidad_sin_30: none;"></span> 
+            <span class="meta_work_orden_green green" style="display: none;"></span> 
             <span class="meta_work_orden_red red2" style="display: none;"> </span> 
           </div>
         </div>

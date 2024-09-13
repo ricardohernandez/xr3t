@@ -1522,48 +1522,23 @@
 							?>
 
 					</select>
-
 					</li>
 
-
+               <?php
+                  }
+               ?>
 
                <li class="mt-3">
 
-
-
                  <i class="fas fa-moon mx-2 mt-3 p-3 modo_noche" title="Modo oscuro"></i>
-
                  <i class="fas fa-sun mx-2 mt-3 p-3 modo_dia" title="Modo claro"  ></i>
 
                </li>
 
-
-
-					<?php
-
-					}
-
-					?>
-
 				</ul>
 
-
-
-           
-
-
-
-
-
-
-
-                <ul class="nav__menu menu_derecho">
-
+               <ul class="nav__menu menu_derecho">
 					<li class="nav__dropdown">
-
-
-
-
 
                   <a href="#"> 
 

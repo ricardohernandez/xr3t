@@ -154,8 +154,6 @@ class Igtmodel extends CI_Model {
 	}
 
 	
-
-	
 	public function getDataPorPerfilTecnico($nivel,$indicador){
 		$this->db->where('id_nivel', $nivel);
 		$this->db->where('id_indicador', $indicador);
@@ -165,7 +163,6 @@ class Igtmodel extends CI_Model {
 		}
 		return FALSE;
 	}
-
 
 	public function getMetaIndicador($perfil_tecnico,$indicador,$periodo){
 		if($periodo=="actual"){
@@ -228,55 +225,6 @@ class Igtmodel extends CI_Model {
 		}
 
 
-		/*public function dataPromFTTH($desde,$hasta,$trabajador){
-			$array_fechas = $this->date_range($desde,$hasta,"+1 day", "Y-m-d");
-			$array = array();
-			$temp = array();
-			$cantidad = array();
-
-			foreach($array_fechas as $fecha){
-				$this->db->select("count(id)  as cantidad");
-				$this->db->where('fecha="'.$fecha.'" AND `rut_tecnico` = "'.$trabajador.'" AND (tecnologia="FTTH" or tecnologia="dual")');
-
-				$res2=$this->db->get('productividad');
-				
-				if($res2->num_rows()>0){
-					$suma_cantidad=0;
-					foreach($res2->result_array() as $key2){
-						$suma_cantidad = $suma_cantidad+$key2["cantidad"];
-					}
-					
-					if($suma_cantidad!=0){
-						$cantidad[] = $suma_cantidad;
-					}
-				}
-
-
-				$a = array_filter($cantidad);
-				if(count($a)) {
-				    $temp["Promedio"] = round(array_sum($a)/count($a),2);
-				}else{
-					$temp["Promedio"] = 0;
-				}
-			}
-
-			if($temp["Promedio"]==0){
-				return FALSE;
-			}
-
-			if($temp!=[]){
-			
-				$temp2 = array();
-				$temp2[] = array("Label","Value"); 
-				$temp2[] = array("",(float)$temp["Promedio"]); 
-		    	$filas = $temp2;
-		    	return $filas;
-			}else{						
-		    	return array();
-			}
-		}*/
-
-
 	/**************PRODUCTIVIDAD FTTH+HFC *********************/
 
 		public function dataProdHFCFTTH($desde,$hasta,$trabajador){
@@ -305,8 +253,6 @@ class Igtmodel extends CI_Model {
 			return FALSE;
 			
 		}
-		
-		
 
 	/**************PRODUCTIVIDAD PROMEDIO HFC *********************/
 
@@ -371,106 +317,6 @@ class Igtmodel extends CI_Model {
 			}
 			return FALSE;
 		}
-
-
-		/*public function dataPromHFC($desde,$hasta,$trabajador,$tipo){
-			$this->db->select("sha1(p.id) as hash,
-				p.id as id,
-				u.foto as foto,
-				CONCAT(u.nombres,' ',u.apellidos) as 'trabajador',
-				a.area as area,
-				if(sum(puntaje)!=0, sum(puntaje) ,'') as total,
-				p.rut_tecnico as rut_tecnico,
-				if(p.fecha!='0000-00-00', DATE_FORMAT(p.fecha,'%d-%m-%Y'),'') as 'fecha'");
-
-			$this->db->join('usuarios u', 'u.rut = p.rut_tecnico', 'left');
-			$this->db->join('usuarios_areas a', 'u.id_area = a.id', 'left');
-
-			if($desde!="" and $hasta!=""){$this->db->where("p.fecha BETWEEN '".$desde."' AND '".$hasta."'");	}
-			$this->db->where('p.rut_tecnico', $trabajador);
-		
-			if($tipo=="prom"){
-				$this->db->where('p.tecnologia', "HFC");
-			}
-
-			$this->db->order_by('u.nombres', 'asc');
-			$this->db->group_by('u.id');
-			$res=$this->db->get('productividad p');
-
-			$array_fechas = $this->date_range($desde,$hasta,"+1 day", "Y-m-d");
-			$array = array();
-			if($res->num_rows()>0){
-				foreach($res->result_array() as $key){
-					$temp=array();
-
-					$dias = 0;
-					$puntajes = array();
-
-					foreach($array_fechas as $fecha){
-
-						$this->db->select("if(sum(puntaje)!=0,sum(puntaje),0)  as puntaje");
-					
-						if($tipo=="prom"){
-							$this->db->where('fecha="'.$fecha.'" AND `rut_tecnico` = "'.$key["rut_tecnico"].'" AND tecnologia="HFC"');
-						}else{
-							$this->db->where('fecha="'.$fecha.'" AND `rut_tecnico` = "'.$key["rut_tecnico"].'"');
-						}
-
-						$res2=$this->db->get('productividad');
-						
-						if($res2->num_rows()>0){
-							$puntaje=0;
-							foreach($res2->result_array() as $key2){
-								$puntaje = $puntaje+$key2["puntaje"];
-							}
-							
-							if($puntaje!=0){
-								$dias++;
-								$puntajes[] = $puntaje;
-							}
-						}
-
-						$temp["dias"] = $dias;
-
-						$a = array_filter($puntajes);
-						if(count($a)) {
-						    $temp["Promedio"] = round(array_sum($a)/count($a),2);
-						}else{
-							$temp["Promedio"] = 0;
-						}
-					}
-					$array[]=$temp;
-				}
-
-				$temp2=array();
-				$temp2[] = array("Label","Value"); 
-			
-				if($tipo=="prom"){
-
-					if($temp["Promedio"]==0){
-						return FALSE;
-					}
-
-					$temp2[] = array("",(float)$array[0]["Promedio"]); 
-
-				}else{
-
-					if($temp["dias"]==0){
-						return FALSE;
-					}
-
-					$temp2[] = array("",(float)$array[0]["dias"]); 
-				}
-				
-			    $filas = $temp2;
-			    return $filas;
-
-			}else{
-				return FALSE;
-			}
-
-		}
-		*/
 
 	/**************DIAS TRABAJADOS*********************/
 
@@ -614,6 +460,78 @@ class Igtmodel extends CI_Model {
 
 			return FALSE;
 		}
+
+
+		public function dataPromnftt($mes,$trabajador){
+			$this->db->select('prom_ot_nftt');
+			$this->db->where('id_tecnico', $trabajador);
+			$this->db->where('mes', $mes);
+			$res = $this->db->get('tecnicos_indicadores');
+			if($res->num_rows()>0){
+				
+				foreach($res->result_array() as $key){
+
+					$temp = array();
+					$temp[] = array("Label","Value"); 
+					$temp[] = array("",(float)$key["prom_ot_nftt"]); 
+			    	$filas = $temp;
+		    	}
+
+		    	return $filas;
+		
+			}else{						
+		    	return FALSE;
+			}
+		}
+
+		public function porcentajeProduccionnftt($mes,$trabajador){
+			$this->db->select('porcentaje_produccion_nftt');
+			$this->db->where('id_tecnico', $trabajador);
+			$this->db->where('mes', $mes);	
+			$res = $this->db->get('tecnicos_indicadores');
+			if($res->num_rows()>0){
+				$row = $res->row_array();
+				return $row["porcentaje_produccion_nftt"];
+			}
+			return FALSE;
+		}
+
+
+		public function porcentajeCalidadnftt($mes,$trabajador){
+			$this->db->select('porcentaje_calidad_nftt');
+			$this->db->where('id_tecnico', $trabajador);
+			$this->db->where('mes', $mes);	
+			$res = $this->db->get('tecnicos_indicadores');
+			if($res->num_rows()>0){
+				$row = $res->row_array();
+				return $row["porcentaje_calidad_nftt"];
+			}
+			return FALSE;
+		}
+
+ 
+		public function dataCalidadnftt($mes,$trabajador){
+			$this->db->select('calidad_nftt');
+			$this->db->where('id_tecnico', $trabajador);
+			$this->db->where('mes', $mes);
+			$res = $this->db->get('tecnicos_indicadores');
+			if($res->num_rows()>0){
+				
+				foreach($res->result_array() as $key){
+					$temp = array();
+					$temp[] = array("Label","Value"); 
+					$temp[] = array("",(float)$key["calidad_nftt"]); 
+			    	$filas = $temp;
+		    	}
+
+		    	return $filas;
+		
+			}else{						
+		    	return FALSE;
+			}
+
+		}
+
 
 
 	/******************CALIDAD HFC*********************/
@@ -1147,6 +1065,7 @@ class Igtmodel extends CI_Model {
 				return $porcentaje;
 			}
 
+	
 	public function listaTrabajadoresIGT($jefe){
 		$this->db->select("concat(substr(replace(rut,'-',''),1,char_length(replace(rut,'-',''))-1),'-',substr(replace(rut,'-',''),char_length(replace(rut,'-','')))) as 'rut_format',
 			empresa,u.id as id,rut,
