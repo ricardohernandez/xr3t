@@ -280,72 +280,37 @@
    
 
     	$("#sp").change(function(event) {
-
         p = $(this).val();
-
         $.post("<?php echo base_url()?>"+'verComo'+"?"+$.now(), {"p":p} ,function(data) {
-
           if(data.res=="success"){
-
             location.reload();
-
           }
-
         },"json");
-
       });
 
-
-
-     $.getJSON(base + "listaUsuariosInicio",{}, function(data) {
-
-      response = data;
-
-      console.log(response);
-
-      }).done(function() {
-
-         $("#buscador_usuario").select2({
-
-            placeholder: 'Usuarios',
-
-            data: response,
-
-            width: 'resolve',
-
-            allowClear:true,
-
-            templateResult: formatUsuarioOption,
-
-         });
-
+      $.getJSON(base + "listaUsuariosInicio",{}, function(data) {
+         response = data;
+         }).done(function() {
+            $("#buscador_usuario").select2({
+               placeholder: 'Usuarios',
+               data: response,
+               width: 'resolve',
+               allowClear:true,
+               templateResult: formatUsuarioOption,
+            });
       });
 
-     $.getJSON(base + "listaJefaturaInicio",{}, function(data) {
-
-      response = data;
-
-      console.log(response);
-
+      $.getJSON(base + "listaJefaturaInicio",{}, function(data) {
+         response = data;
       }).done(function() {
-
          $("#buscador_jefatura").select2({
-
             placeholder: 'Jefaturas',
-
             data: response,
-
             width: 'resolve',
-
             allowClear:true,
-
             templateResult: formatUsuarioOption,
-
          });
-
       });
-
-
 
       function formatUsuarioOption(data) {
 
@@ -638,380 +603,199 @@
    })
 
 </script>
-
-
-
-<!-- SIDENAV -->    
-
-
-
 <?php 
-
    $perfil = $this->session->userdata('id_perfil');
-
 ?>
-
-
-
 <header class="sidenav" id="sidenav">
 
    <!-- CLOSE -->
-
-   <div class="sidenav__close">
-
-      <button class="sidenav__close-button" id="sidenav__close-button" aria-label="close sidenav">
-
-      <i class="ui-close sidenav__close-icon"></i>
-
-      </button>
-
-   </div>
+      <div class="sidenav__close">
+         <button class="sidenav__close-button" id="sidenav__close-button" aria-label="close sidenav">
+         <i class="ui-close sidenav__close-icon"></i>
+         </button>
+      </div>
 
    <!-- SIDENAV -->
-
-   <nav class="sidenav__menu-container">
-
-      <ul class="sidenav__menu" role="menubar">
-
-         <li>
-
-            <a href="#" class="sidenav__menu-url">Documentación</a>
-
-            <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-            <ul class="sidenav__menu-dropdown">
-
-               <li><a class="sidenav__menu-url menu_archivo_turnos" target="_blank"   href="#!" title="Archivo" class="btn_archivo">
-                   Turnos Operación técnica
-                  </a>
-               
-               </li>      
-
-               <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/capacitacion"> Capacitación </a></li>
-
-               <?php  
-
-                  if($perfil<=3){
-
-               ?>
-
-               <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante"> Datas mandante </a></li>
-
-               <?php
-
-                  }
-
-               ?>
-
-
-
-               <?php  
-
-                  if($perfil<=3){
-
-               ?>
-
-
-
-               <li class="">                   
-
-                  <a class="sidenav__menu-url" href="<?php echo base_url() ?>documentacion/prevencion_riesgos">Prevenci&oacute;n riesgos</a>
-
-                  <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-                  <ul class="sidenav__menu-dropdown">
-
-                     <li><a  class="menu_list" href="<?php echo base_url() ?>prevencion_riesgos">Documentos</a>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>prevencion_riesgos/checklist_prevencion">CKL2 - Checklist EPP y Riesgos del entorno </a>
-
-                  </ul>
-
-               </li>
-
-
-
-               <?php
-
-                  }
-
-               ?>
-
-
-
-               <?php  
-
-                  //if($perfil<=2){
-
-               ?>
-
-                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
-
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota/documentacion"> Flota</a></li>
-
-               <?php
-
-                  //}
-
-               ?>
-
-             
-
-               <?php  
-
-                  if($perfil<=3){
-
-               ?>
-
-                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/reportes"> Reportes Operaciones</a>
-
-                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-                     <ul class="sidenav__menu-dropdown">
-
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">Dashboard operaciones</a>
-
-                     </ul>
-
+      <nav class="sidenav__menu-container">
+         <ul class="sidenav__menu" role="menubar">
+            <li>
+               <a href="#" class="sidenav__menu-url">Documentación</a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li><a class="sidenav__menu-url menu_archivo_turnos" target="_blank"   href="#!" title="Archivo" class="btn_archivo">
+                     Turnos Operación técnica
+                     </a>
                   </li>
-
-               <?php
-
-                  }
-
-               ?>
-
-            </ul>
-
-         </li>
-
-         <li>
-
-            <a href="#" class="sidenav__menu-url">Aplicaciones</a>
-
-            <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-            <ul class="sidenav__menu-dropdown">
-
-               <li class="">
-
-                  <a class="sidenav__menu-url" href="#!">CKL - Checklist operativos</a>
-
-                  <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-                  <ul class="sidenav__menu-dropdown">
-
-                     <?php  
-
-                        if($perfil<=3){
-
-                     ?>
-
-
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistHFC"> CLC - Checklist coaxial HFC</a></li>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistFTTH"> CLF - Checklist fibra FTTH</a></li>
+                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/capacitacion"> Capacitación </a></li>
+                  <?php  
+                     if($perfil<=3){
                      
-
-
-
-                     <?php
-
-                        }
-
-                        ?>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
-
-                     <?php  
-
-                        if($perfil<=3){
-
                      ?>
-
-
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_reportes">RCH - Reporte Checklist</a></li>
-
-
-
-                     <?php
-
-                        }
-
+                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante"> Datas mandante </a></li>
+                  <?php
+                     }
+                     
                      ?>
-
-
-
-                  </ul>
-
-               </li>
-
-               <?php  
-
-                  if($perfil<=3){
-
-                   ?>
-
-               <li><a class="sidenav__menu-url" href="<?php echo base_url() ?>cao"> CAO - Control de asistencia operacional</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rcdc"> RCDC - Registro centro de comando</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota"> RF - Registro de Flota</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
-
-               <?php
-
-                  }
-
-               ?>
-               
-               <li><a   class="sidenav__menu-url" href="<?php echo base_url() ?>rvt"> RVT - Registro referido de ventas</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>igt"> IGT - Indicadores de gestión del técnico</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>materiales"> MAT - Materiales seriados</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>calidad"> RCO - reporte calidad operaciones</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>productividad"> RPO - Reporte productividad operaciones</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>syr"> SYR - Solicitudes y requerimientos</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>es"> MES - Modulo Escalamiento soporte</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rre"> RRE - Registro Retiro De Equipos</a></li>
-
-            </ul>
-
-         </li>
-
-         <?php  
-
-            if($perfil==1 || $perfil==2){
-
-              ?>
-
-         <li>
-
-            <a href="#" class="sidenav__menu-url">Editores</a>
-
-            <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-            <ul class="sidenav__menu-dropdown">
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#noticias"> Noticias</a></li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#informaciones"> Informaciones</a></li>
-
-            </ul>
-
-         </li>
-
-         <?php
-
-            }
-
-            ?>
-
-         <?php  
-
-            if($perfil<=2){
-
-              ?>
-
-         <li>
-
-            <a href="#" class="sidenav__menu-url">Mantenedores</a>
-
-            <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-            <ul class="sidenav__menu-dropdown">
-
-               <?php  
-
+                  <?php  
+                     if($perfil<=3){
+                     
+                     ?>
+                  <li class="">
+                     <a class="sidenav__menu-url" href="<?php echo base_url() ?>documentacion/prevencion_riesgos">Prevenci&oacute;n riesgos</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>prevencion_riesgos">Documentos</a>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>prevencion_riesgos/checklist_prevencion">CKL2 - Checklist EPP y Riesgos del entorno </a>
+                     </ul>
+                  </li>
+                  <?php
+                     }
+                     
+                     ?>
+                  <?php  
+                     //if($perfil<=2){
+                     
+                     ?>
+                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota/documentacion"> Flota</a></li>
+                  <?php
+                     //}
+                     
+                     ?>
+                  <?php  
+                     if($perfil<=3){
+                     
+                     ?>
+                  <li>
+                     <a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/reportes"> Reportes Operaciones</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">Dashboard operaciones</a>
+                     </ul>
+                  </li>
+                  <?php
+                     }
+                     
+                     ?>
+               </ul>
+            </li>
+            <li>
+               <a href="#" class="sidenav__menu-url">Aplicaciones</a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li class="">
+                     <a class="sidenav__menu-url" href="#!">CKL - Checklist operativos</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+                        <?php  
+                           if($perfil<=3){
+                           
+                           ?>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistHFC"> CLC - Checklist coaxial HFC</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistFTTH"> CLF - Checklist fibra FTTH</a></li>
+                        <?php
+                           }
+                           
+                           ?>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                        <?php  
+                           if($perfil<=3){
+                           
+                           ?>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_reportes">RCH - Reporte Checklist</a></li>
+                        <?php
+                           }
+                           
+                           ?>
+                     </ul>
+                  </li>
+                  <?php  
+                     if($perfil<=3){
+                     
+                     ?>
+                  <li><a class="sidenav__menu-url" href="<?php echo base_url() ?>cao"> CAO - Control de asistencia operacional</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rcdc"> RCDC - Registro centro de comando</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota"> RF - Registro de Flota</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
+                  <?php
+                     }
+                     
+                     ?>
+                  <li><a   class="sidenav__menu-url" href="<?php echo base_url() ?>rvt"> RVT - Registro referido de ventas</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>igt"> IGT - Indicadores de gestión del técnico</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>materiales"> MAT - Materiales seriados</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>calidad"> RCO - reporte calidad operaciones</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>productividad"> RPO - Reporte productividad operaciones</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>syr"> SYR - Solicitudes y requerimientos</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>es"> MES - Modulo Escalamiento soporte</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rre"> RRE - Registro Retiro De Equipos</a></li>
+               </ul>
+            </li>
+            <?php  
                if($perfil==1 || $perfil==2){
-
+               
                ?>
-
+            <li>
+               <a href="#" class="sidenav__menu-url">Editores</a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#noticias"> Noticias</a></li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#informaciones"> Informaciones</a></li>
+               </ul>
+            </li>
+            <?php
+               }
+               
+               ?>
+            <?php  
+               if($perfil<=2){
+               
+               ?>
+            <li>
+               <a href="#" class="sidenav__menu-url">Mantenedores</a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <?php  
+                     if($perfil==1 || $perfil==2){
+                     
+                     ?>
                   <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_usuarios"> Usuarios</a></li>
-
-               <?php
-
-                  }
-
+                  <?php
+                     }
+                     
+                     ?>
+                  <li class="">
+                     <a class="sidenav__menu-url" href="#!">Mantenedores Checklist</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_herramientas"> Checklist Herramientas</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_hfc"> Checklist HFC</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_ftth"> Checklist HFC</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_responsables_fallos"> Responsables fallos herramientas</a></li>
+                     </ul>
+                  </li>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_metas_igt"> Metas IGT</a></li>
+               </ul>
+            </li>
+            <?php
+               }
+               
                ?>
-
-               <li class="">
-
-                  <a class="sidenav__menu-url" href="#!">Mantenedores Checklist</a>
-
-                  <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-                  <ul class="sidenav__menu-dropdown">
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_herramientas"> Checklist Herramientas</a></li>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_hfc"> Checklist HFC</a></li>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_ftth"> Checklist HFC</a></li>
-
-                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_responsables_fallos"> Responsables fallos herramientas</a></li>
-
-                  </ul>
-
-               </li>
-
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_metas_igt"> Metas IGT</a></li>
-
-            </ul>
-
-         </li>
-
-         <?php
-
-            }
-
-         ?>
-
-
-
-         <li class="">
-
-            <a href="#" class="sidenav__menu-url modo_noche"><i class="fas fa-moon p-3" title="Modo oscuro" style="font-size:1rem;"></i></a>
-
-            <a href="#" class="sidenav__menu-url modo_dia"><i class="fas fa-sun p-3" title="Modo claro"  style="font-size:1rem;"></i></a>
-
-         </li>
-
-
-
-
-
-         <li>
-
-            <a href="#" class="sidenav__menu-url"><?php echo $this->session->userdata("nombre_completo")?></a>
-
-            <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-
-            <ul class="sidenav__menu-dropdown">
-
-               <li><a class="sidenav__menu-url btn_modal_pass" href="#!">Cambiar Contrase&ntilde;a</a></li>
-
-               <li><a class="sidenav__menu-url" href="<?php echo base_url()?>unlogin">Cerrar Sesi&oacute;n</a></li>
-
-            </ul>
-
-         </li>
-
-      </ul>
-
-   </nav>
-
+            <li class="">
+               <a href="#" class="sidenav__menu-url modo_noche"><i class="fas fa-moon p-3" title="Modo oscuro" style="font-size:1rem;"></i></a>
+               <a href="#" class="sidenav__menu-url modo_dia"><i class="fas fa-sun p-3" title="Modo claro"  style="font-size:1rem;"></i></a>
+            </li>
+            <li>
+               <a href="#" class="sidenav__menu-url"><?php echo $this->session->userdata("nombre_completo")?></a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li><a class="sidenav__menu-url btn_modal_pass" href="#!">Cambiar Contrase&ntilde;a</a></li>
+                  <li><a class="sidenav__menu-url" href="<?php echo base_url()?>unlogin">Cerrar Sesi&oacute;n</a></li>
+               </ul>
+            </li>
+         </ul>
+      </nav>
    <!-- SIDENAV -->
 
 </header>
@@ -1019,669 +803,391 @@
 <!-- MAIN -->  
 
 <main class="main oh" id="main">
-
 <header class="nav">
-
    <div class="nav__holder" style="width:100%;">
-
       <div class="container-fluid relative">
-
          <div class="flex-parent">
 
             <!-- BOTON MENU  -->
-
-            <button class="nav-icon-toggle" id="nav-icon-toggle" aria-label="Open side menu">
-
-            <span class="nav-icon-toggle__box">
-
-            <span class="nav-icon-toggle__inner"></span>
-
-            </span>
-
-            </button> 
+               <!--   <button class="nav-icon-toggle" id="nav-icon-toggle" aria-label="Open side menu">
+               <span class="nav-icon-toggle__box">
+               <span class="nav-icon-toggle__inner"></span>
+               </span>
+               </button>  -->
 
             <!-- LOGO -->
-
-            <a href="<?php echo base_url() ?>" class="logo">
-
-               <!-- <img class="logo_pto" src="<?php echo base_url();?>assets3/imagenes/pto.jpg" alt="logo"> -->
-
-               <img class="logo_empresa logo_claro" src="<?php echo base_url();?>assets3/imagenes/logo_claro.png" alt="logo">
-
-               <img class="logo_empresa logo_oscuro " src="<?php echo base_url();?>assets3/imagenes/logo_blanco.png" alt="logo">
-
-            </a>
+               <a href="<?php echo base_url() ?>" class="logo">
+                  <img class="logo_empresa logo_claro" src="<?php echo base_url();?>assets3/imagenes/logo_claro.png" alt="logo">
+                  <img class="logo_empresa logo_oscuro " src="<?php echo base_url();?>assets3/imagenes/logo_blanco.png" alt="logo">
+               </a>
 
             <!-- MENU IZQUIERDA -->
-
-
-
             <nav class="flex-child nav__wrap d-none d-lg-block">
-
                <ul class="nav__menu">
-
                   <li class="nav__dropdown ">
-
-                     <a href="#">Documentación</a>
-
+                     <a href="#">KPI</a>
                      <ul class="nav__dropdown-menu">
-                        
-                        <li class="position-relative">
-                           <a class="menu_list menu_archivo_turnos" target="_blank" href="#!"  title="Archivo" class="btn_archivo">
-                              Turnos Operación técnica
-                           </a>
-                           <i class="fa fa-upload position-absolute" id="mantenedor_archivo_turno" style="right: 30px; top: 50%; transform: translateY(-50%);font-size:20px;cursor:pointer;"></i>
-                        </li>                       
-                        
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>documentacion/capacitacion"> Capacitación </a></li>
+                        <?php if($perfil<=3){ ?>
 
-                        <?php  
-
-                           if($perfil<=3){
-
-                        ?>
-
-                           <li><a class="menu_list"  href="<?php echo base_url() ?>documentacion/datas_mandante"> Datas mandante</a></li> 
-
-                        <?php
-
-                           }
-
-                        ?>
-
-
-
-                        <?php  
-
-                            if($perfil<=3){
-
-                        ?>
-
-                        
-
-                           <li class="nav__dropdown">
-
-                              <a class="menu_list" href="<?php echo base_url() ?>documentacion/prevencion_riesgos"> Prevenci&oacute;n riesgos</a>
-
-                              <ul class="nav__dropdown-menu">
-
-                                 <li><a  class="menu_list" href="<?php echo base_url() ?>prevencion_riesgos">Documentos</a>
-
-                                 <li><a  class="menu_list" href="<?php echo base_url() ?>prevencion_riesgos/checklist_prevencion">CKLP - Checklist EPP y Riesgos del entorno </a>
-
-                                 </li>
-
-                              </ul>
-
-                           </li>
-
-
-
-                        <?php
-
-                           }
-
-                        ?>
-
-
-
-                        <?php  
-
-                           //if($perfil<=2){
-
-                        ?>
-
-                           <li><a class="menu_list"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
-
-                           <li><a  class="menu_list" href="<?php echo base_url() ?>flota/documentacion"> Flota</a></li>
-
-                        <?php
-
-                           //}
-
-                        ?>
-
-
-
-                        <?php  
-
-                           if($perfil<=3){
-
-                        ?>
-
-
-
-                        <li class="nav__dropdown">
-
-                           <a class="menu_list" href="<?php echo base_url() ?>documentacion/reportes"> Reportes Operaciones</a>
-
-                           <ul class="nav__dropdown-menu">
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">Dashboard operaciones</a>
-
-                              </li>
-
-                           </ul>
-
-                        </li>
-
-
-
-                        <?php
-
-                           }
-
-                        ?>
-
-                     </ul>
-
-                  </li>
-
-                  <li class="nav__dropdown ">
-
-                     <a href="#">Aplicaciones</a>
-
-                     <ul class="nav__dropdown-menu">
-
-                        <li class="nav__dropdown">
-
-                           <a class="menu_list" href="#!">CKL - Checklist operativos</a>
-
-                           <ul class="nav__dropdown-menu">
-
-                              <?php  
-
-                                 if($perfil<=3){
-
-                                  ?>
-                                  
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklistHFC">CLC - Checklist coaxial HFC</a></li>
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklistFTTH">CLF - Checklist fibra FTTH</a></li>
-                              
-                              
-                              <?php
-
-                              }
-
-                              ?>
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
-
-
-
-
-                              <?php  
-
-                                 if($perfil<=3){
-
-                              ?>
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklist_reportes">RCH - Reporte Checklist</a></li>
-
-                              <?php
-
-                                 }
-
-                              ?>
-
-                           </ul>
-
-                        </li>
-
-                        <?php  
-
-                           if($perfil<=3){
-
-                            ?>
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>cao"> CAO - Control de asistencia operacional</a></li>
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>rcdc"> RCDC - Registro centro de comando</a></li>
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>flota"> RF - Registro de Flota</a></li>
-                        
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
-                        <?php
-
-                           }
-
-                           ?>
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>rvt"> RVT - Registro referido de ventas</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">DBO - Dashboard Operaciones</a>
+                        <?php } ?> 
 
                         <li><a  class="menu_list" href="<?php echo base_url() ?>igt"> IGT - Indicadores de gestión del técnico</a></li>
+                     </ul>
+                  </li>
+               </ul>
 
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>materiales"> MAT - Materiales seriados</a></li>
+               <ul class="nav__menu">
+                  <li class="nav__dropdown ">
+                     <a href="#">Reportes y bases </a>
+                     <ul class="nav__dropdown-menu">
+
+                        <?php if($perfil<=3){ ?>
+                        <li><a  class="menu_list"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
+                        <?php } ?> 
 
                         <li><a  class="menu_list" href="<?php echo base_url() ?>calidad"> RCO - Reporte calidad operaciones</a></li>
-
                         <li><a  class="menu_list" href="<?php echo base_url() ?>productividad"> RPO - Reporte productividad operaciones</a></li>
+                     </ul>
+                  </li>
+               </ul>
 
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>syr"> SYR - Solicitudes y requerimientos</a></li>
+               <ul class="nav__menu">
+                  <li class="nav__dropdown ">
+                     <a href="#">Formularios</a>
+                     <ul class="nav__dropdown-menu">
 
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>es"> MES - Modulo Escalamiento soporte</a></li>
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>rre"> RRE - Registro Retiro De Equipos</a></li>
-
-                        <!-- <li class="nav__dropdown">
-
-                           <a class="menu_list" href="#!">sub</a>
-
+                        <?php if($perfil<=3){ ?>
+                        <li class="nav__dropdown">
+                           <a class="menu_list" href="#!">Formulario Supervisor</a>
                            <ul class="nav__dropdown-menu">
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>cao"> CAO - Control de asistencia operacional</a></li>
+                              <li class="position-relative">
+                                 <a class="menu_list menu_archivo_turnos" target="_blank" href="#!"  title="Archivo" class="btn_archivo">
+                                    TOT-Turnos Operación técnica
+                                 </a>
+                                 <i class="fa fa-upload position-absolute" id="mantenedor_archivo_turno" style="right: 30px; top: 50%; transform: translateY(-50%);font-size:20px;cursor:pointer;"></i>
+                              </li>   
 
-                             <li><a  class="menu_list" href="">app</a></li>
-
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>rcdc"> RCC - Registro centro de comando</a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
                            </ul>
-
-                           </li> -->
-
-                     </ul>
-
-                  </li>
-
-                  <?php  
-
-                     if($perfil==1 || $perfil==2){
-
-                     ?>
-
-                  <li class="nav__dropdown ">
-
-                     <a href="#">Editores</a>
-
-                     <ul class="nav__dropdown-menu">
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#noticias"> Noticias</a></li>
-
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#informaciones"> Informaciones</a></li>
-
-                     </ul>
-
-                  </li>
-
-                  <?php
-
-                     }
-
-                     ?>
-
-
-
-                  <?php  
-
-                     if($perfil<=2){
-
-                  ?>
-
-
-
-                  <li class="nav__dropdown ">
-
-                     <a href="#">Mantenedores</a>
-
-                     <ul class="nav__dropdown-menu">
-
-                        <?php  
-
-                        if($perfil==1 || $perfil==2){
-
-                        ?>
-
-                           <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_usuarios"> Usuarios</a></li>
-
-                        <?php
-
-                           }
-
-                        ?>
+                        </li>  
+                        
+                        <?php } ?> 
 
                         <li class="nav__dropdown">
-
-                           <a class="menu_list" href="#!">Mantenedores Checklist</a>
-
+                           <a class="menu_list" href="#!">Formulario Técnico</a>
                            <ul class="nav__dropdown-menu">
+                              <li><a class="menu_list"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklistHFC">CLC - Checklist coaxial HFC</a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklistFTTH">CLF - Checklist fibra FTTH</a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                              <?php if($perfil<=3){ ?>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>checklist_reportes">RCH - Reporte Checklist</a></li>
+                              <?php } ?> 
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>rvt"> RVT - Registro referido de ventas</a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>es"> MES - Modulo Escalamiento soporte</a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>rre"> RRE - Registro Retiro De Equipos</a></li>
+                          </ul>
+                        </li>  
 
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_herramientas">Checklist Herramientas</a></li>
+                     </ul>
+                  </li>
+               </ul>
 
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_checklist_hfc">Checklist HFC</a></li>
+               <?php if($perfil<=3){ ?>
 
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_checklist_ftth">Checklist FTTH</a></li>
-
-                              <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_responsables_fallos"> Responsables fallos herramientas</a></li>
-
+                  <ul class="nav__menu">
+                     <li class="nav__dropdown ">
+                        <a href="#">Prevención Riesgos</a>
+                           <ul class="nav__dropdown-menu">
+                           <li><a  class="menu_list" href="<?php echo base_url() ?>prevencion_riesgos/checklist_prevencion">CKLP - Checklist EPP y Riesgos del entorno </a>
+                           <li><a  class="menu_list" href="<?php echo base_url() ?>documentacion/prevencion_riesgos">RDP - Registro documentos prevención                     </a>
                            </ul>
+                     </li>
+                  </ul>
 
+               <?php } ?> 
+
+               <ul class="nav__menu">
+                  <li class="nav__dropdown ">
+                     <a href="#">Logistica y flota </a>
+                     <ul class="nav__dropdown-menu">
+                         
+                        <li class="nav__dropdown">
+                           <a class="menu_list" href="#!">Logistica </a>
+                           <ul class="nav__dropdown-menu">
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>materiales"> RMS - Registro materiales seriados </a></li>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>syr"> SYR - Solicitudes y requerimientos</a></li>
+                           </ul>
+                        </li>  
+
+                        <li class="nav__dropdown">
+                           <a class="menu_list" href="#!">Flota </a>
+                           <ul class="nav__dropdown-menu">
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>flota/documentacion"> RFD - Registro flota documentos</a></li>
+                              <?php if($perfil<=3){ ?>
+                              <li><a  class="menu_list" href="<?php echo base_url() ?>flota"> RFC - Registro flota combustible</a></li>
+                              <?php } ?> 
+                           </ul>
+                        </li>  
+
+                     </ul>
+                  </li>
+               </ul>
+
+               <ul class="nav__menu">
+                  <li class="nav__dropdown ">
+                     <a href="#">Utilitarios </a>
+                     <ul class="nav__dropdown-menu">
+                         
+                        <li class="nav__dropdown">
+                           <a class="menu_list" href="#!">Documentacion  </a>
+                           <ul class="nav__dropdown-menu">
+                             <li><a  class="menu_list" href="<?php echo base_url() ?>documentacion/capacitacion"> RCT - Registro capacitación técnica </a></li>
+                           </ul>
+                        </li>  
+                        
+                        <?php if($perfil<=2){ ?>
+
+                        <li class="nav__dropdown ">
+                           <a href="#">Buscador de usuarios</a>
+                           <ul class="nav__dropdown-menu">
+                              <?php  
+                              if($perfil==1 || $perfil==2){
+                              ?>
+                              <li>                  
+                                 <select id="buscador_usuario" name="buscador_usuario" >
+                                    <option value="">Buscador de usuario</option>
+                                 </select> 
+                              </li>
+                              <?php
+                                 }
+                              ?>
+                           </ul>
+                        </li>   
+
+                        <?php } ?> 
+                        
+                        <?php if($perfil<=2){ ?>
+
+                        <li class="nav__dropdown ">
+                           <a href="#">Lideres XR3</a>
+                           <ul class="nav__dropdown-menu">
+                              <?php  
+                              if($perfil==1 || $perfil==2){
+                              ?>
+                           <li>                  
+                              <select id="buscador_jefatura" name="buscador_jefatura" >
+                                 <option value="">Buscador de lider</option>
+                              </select> 
+                           </li>
+                              <?php
+                                 }
+                              ?>
+                           </ul>
                         </li>
 
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_metas_igt">Metas IGT</a></li>
+                        <?php } ?> 
+
+                        <?php  if($perfil<=2){ ?>
+
+                           <li class="">
+                              <a href="<?php echo base_url() ?>ticket"> 
+                              UTP - Utilitario ticket PTO 
+                              </a>
+                           </li>
+
+                        <?php } ?> 
 
                      </ul>
-
                   </li>
-
-
-
-                  <?php
-
-                     }
-
-                     ?>
-
-
-
-                   <li class="nav__dropdown ">
-
-                     <a href="#">Buscador de usuarios</a>
-
-                     <ul class="nav__dropdown-menu">
-
-                     <?php  
-
-                     if($perfil==1 || $perfil==2){
-
-                     ?>
-
-                     <li>                  
-
-                        <select id="buscador_usuario" name="buscador_usuario" >
-
-                           <option value="">Buscador de usuario</option>
-
-                        </select> 
-
-                     </li>
-
-                     <?php
-
-                        }
-
-                     ?>
-
-                     </ul>
-
-                  </li>
-
-                  <li class="nav__dropdown ">
-
-                     <a href="#">Lideres XR3</a>
-
-                     <ul class="nav__dropdown-menu">
-
-                     <?php  
-
-                     if($perfil==1 || $perfil==2){
-
-                     ?>
-
-                     <li>                  
-
-                        <select id="buscador_jefatura" name="buscador_jefatura" >
-
-                           <option value="">Buscador de lider</option>
-
-                        </select> 
-
-                     </li>
-
-                     <?php
-
-                        }
-
-                     ?>
-
-                     </ul>
-
-                  </li>
-
-
-
-
-
                </ul>
+
+               <?php  if($perfil<=2){ ?>
+
+               <ul class="nav__menu">
+                  <li class="nav__dropdown ">
+                     <a href="#">Mantenedores  </a>
+                     <ul class="nav__dropdown-menu">
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#noticias"> Editor Noticias</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#informaciones"> Editor Informaciones</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_usuarios"> Mant. Usuarios</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_herramientas">Mant. Checklist Herramientas</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_checklist_hfc">Mant. Checklist HFC</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_checklist_ftth">Mant. Checklist FTTH</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_responsables_fallos"> Mant. Resp fallos htas</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_metas_igt">Mant. Metas IGT</a></li>
+                      </ul>
+                  </li>
+               </ul>
+
+               <?php } ?> 
 
             </nav>
 
             <!-- MENU DERECHA -->
 
             <div class="nav__right">
-
                <div class="nav__right-item nav__search">
-
-				<ul class="nav__menu menu_derecho">
-
-					<?php  
-
-					if($perfil<=2){
-
-					?>
-
-					<li class="">
-
-					<a href="<?php echo base_url() ?>ticket"> 
-
-					Ticket 
-
-					</a>
-
-					</li>
-
-					<?php
-
-					}
-
-					?>
-
-					<?php  
-
-					if($this->session->userdata('rut')=="169868220" || $this->session->userdata('rut')=="119752949"){
-
-					?>
-
-					<li class="ver_como" style="margin-left: 20px;margin-right: 10px">
-
-					Ver como
-
-					</li>
-
-					<li class="">
-
-					<select id="sp"  style="margin-bottom: 0px!important;" class="custom-select custom-select-sm">
-
-						<?php  
-
-							foreach($perfiles as $p){
-
-							if($perfil==$p["id"]){
-
-							?>
-
-						<option  selected value="<?php echo $p["id"] ?>"><?php echo $p["perfil"] ?> </option>
-
-						<?php
-
-							}else{
-
-							?>
-
-						<option  value="<?php echo $p["id"] ?>"><?php echo $p["perfil"] ?> </option>
-
-						<?php
-
-							}
-
-							?>
-
-						<?php
-
-							}
-
-							?>
-
-					</select>
-					</li>
-
-               <?php
-                  }
-               ?>
-
-               <li class="mt-3">
-
-                 <i class="fas fa-moon mx-2 mt-3 p-3 modo_noche" title="Modo oscuro"></i>
-                 <i class="fas fa-sun mx-2 mt-3 p-3 modo_dia" title="Modo claro"  ></i>
-
-               </li>
-
-				</ul>
-
-               <ul class="nav__menu menu_derecho">
-					<li class="nav__dropdown">
-
-                  <a href="#"> 
-
+                  <ul class="nav__menu menu_derecho">
                      <?php  
+                     if($this->session->userdata('rut')=="169868220" || $this->session->userdata('rut')=="119752949"){
+                     ?>
+                     <li class="ver_como" style="margin-left: 20px;margin-right: 10px">
+                        Ver como
+                     </li>
 
-                        if($this->session->userdata('foto')!=""){
+                     <li class="">
+                        <select id="sp"  style="margin-bottom: 0px!important;" class="custom-select custom-select-sm">
+                           <?php  
+                              foreach($perfiles as $p){
+                              if($perfil==$p["id"]){
+                              ?>
+                           <option  selected value="<?php echo $p["id"] ?>"><?php echo $p["perfil"] ?> </option>
+                           <?php
+                              }else{
+                              ?>
+                           <option  value="<?php echo $p["id"] ?>"><?php echo $p["perfil"] ?> </option>
+                           <?php
+                              }
+                              ?>
+                           <?php
+                              }
+                              ?>
+                        </select>
+                     </li>
 
-                        ?>
-
-                           <img style="width: 39px!important; height: 39px; margin: -8px 5px 0px 5px;border-radius: 50%;" class="" src="<?php echo base_url() ?>fotos_usuarios/<?php echo $this->session->userdata('foto')?>" alt="Foto">
-
-                        <?php
-
+                     <?php
                         }
-
                      ?>
 
-                     <?php echo $this->session->userdata("nombre_completo")?>
+                     <li class="mt-3">
+                        <i class="fas fa-moon mx-2 mt-3 p-3 modo_noche" title="Modo oscuro"></i>
+                        <i class="fas fa-sun mx-2 mt-3 p-3 modo_dia" title="Modo claro"  ></i>
+                     </li>
 
-                  </a>
+                  </ul>
+                  <ul class="nav__menu menu_derecho">
+                     <li class="nav__dropdown">
+                        <a href="#"> 
+                           <?php  
+                              if($this->session->userdata('foto')!=""){
+                              ?>
+                                 <img style="width: 39px!important; height: 39px; margin: -8px 5px 0px 5px;border-radius: 50%;" class="" src="<?php echo base_url() ?>fotos_usuarios/<?php echo $this->session->userdata('foto')?>" alt="Foto">
+                              <?php
+                              }
+                           ?>
+                           <?php echo $this->session->userdata("nombre_completo")?>
+                        </a>
 
-
-
-					<ul class="nav__dropdown-menu">
-
-						<li class="nav__dropdown">
-
-							<a class="menu_list btn_modal_pass" href="#!">Cambiar Contrase&ntilde;a</a>
-
-							<a class="menu_list" href="<?php echo base_url()?>unlogin">Cerrar Sesi&oacute;n</a>
-
-						</li>
-
-					</ul>
-
-
-
-					</li>
-
-			   	</ul>
-
-
-
+                        <ul class="nav__dropdown-menu">
+                           <li class="nav__dropdown">
+                              <a class="menu_list btn_modal_pass" href="#!">Cambiar Contrase&ntilde;a</a>
+                              <a class="menu_list" href="<?php echo base_url()?>unlogin">Cerrar Sesi&oacute;n</a>
+                           </li>
+                        </ul>
+                     </li>
+                  </ul>
                </div>
-
             </div>
-
          </div>
-
       </div>
-
    </div>
-
 </header>
 
 <!-- MODAL TURNOS-->
-
-<div class="modal fade" id="modal_archivo_turno" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
-   <div class="modal-dialog modal_archivo_turno" role="document">
-      <div class="modal-content">
-         <div class="modal-header">
-            <p class="title_section">Subir archivo turnos</p>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button>
-         </div>
-         <?php echo form_open_multipart('archivoTurnos', array('id'=>'formArchivoTurno','class'=>'formArchivoTurno')); ?>
-         <div class="modal-body">
-            <div class="row">
-               <div class="col">
-                  <div class="form-row">
-                     <div class="form-group col-md-12">
-                           <div class="form-group">
-                             <!--  <label for="archivo_turnos">Seleccionar archivo</label> -->
-                              <input type="file" id="archivo_turnos" name="archivo_turnos" required class="form-control-file">
-                           </div>
+   <div class="modal fade" id="modal_archivo_turno" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
+      <div class="modal-dialog modal_archivo_turno" role="document">
+         <div class="modal-content">
+            <div class="modal-header">
+               <p class="title_section">Subir archivo turnos</p>
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+               </button>
+            </div>
+            <?php echo form_open_multipart('archivoTurnos', array('id'=>'formArchivoTurno','class'=>'formArchivoTurno')); ?>
+            <div class="modal-body">
+               <div class="row">
+                  <div class="col">
+                     <div class="form-row">
+                        <div class="form-group col-md-12">
+                              <div class="form-group">
+                              <!--  <label for="archivo_turnos">Seleccionar archivo</label> -->
+                                 <input type="file" id="archivo_turnos" name="archivo_turnos" required class="form-control-file">
+                              </div>
+                        </div>
                      </div>
                   </div>
                </div>
+               <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary" id="btn_archivo_turnos"><i class="fa fa-save icono_btn"></i> Subir</button>
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btn_cerrar_archivo_turnos"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
+               </div>
+               <?php echo form_close();?>  
             </div>
-            <div class="modal-footer">
-               <button type="submit" class="btn btn-primary" id="btn_archivo_turnos"><i class="fa fa-save icono_btn"></i> Subir</button>
-               <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btn_cerrar_archivo_turnos"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
-            </div>
-            <?php echo form_close();?>  
          </div>
       </div>
    </div>
-</div>
 
-<div class="modal fade" id="modal_pass" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
+<!-- MODAL PASS-->
+   <div class="modal fade" id="modal_pass" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
 
-   <div class="modal-dialog modal_pass" role="document">
+      <div class="modal-dialog modal_pass" role="document">
 
-      <div class="modal-content">
+         <div class="modal-content">
 
-         <div class="modal-header">
+            <div class="modal-header">
 
-            <p class="title_section">Cambiar contrase&ntilde;a</p>
+               <p class="title_section">Cambiar contrase&ntilde;a</p>
 
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
 
-            <span aria-hidden="true">&times;</span>
+               <span aria-hidden="true">&times;</span>
 
-            </button>
+               </button>
 
-         </div>
+            </div>
 
-         <?php echo form_open_multipart('cambiarPass', array('id'=>'formCambiarPass','class'=>'formCambiarPass')); ?>
+            <?php echo form_open_multipart('cambiarPass', array('id'=>'formCambiarPass','class'=>'formCambiarPass')); ?>
 
-         <div class="modal-body">
+            <div class="modal-body">
 
-            <div class="row">
+               <div class="row">
 
-               <div class="col">
+                  <div class="col">
 
-                  <input type="hidden" value="" name="hash" id="hash">
+                     <input type="hidden" value="" name="hash" id="hash">
 
-                  <div class="cont_mensajes"></div>
+                     <div class="cont_mensajes"></div>
 
-                  <div class="form-row">
+                     <div class="form-row">
 
-                     <div class="form-group col-md-12">
+                        <div class="form-group col-md-12">
 
-                        <label for="">Contrase&ntilde;a actual</label>
+                           <label for="">Contrase&ntilde;a actual</label>
 
-                        <input  id="c_actual" name="c_actual" size="20" maxlength="20" type="text" class="form-control form-control-sm" placeholder=""> 
+                           <input  id="c_actual" name="c_actual" size="20" maxlength="20" type="text" class="form-control form-control-sm" placeholder=""> 
 
-                     </div>
+                        </div>
 
-                     <div class="form-group col-md-12">
+                        <div class="form-group col-md-12">
 
-                        <label for="">Nueva contrase&ntilde;a </label>
+                           <label for="">Nueva contrase&ntilde;a </label>
 
-                        <input  id="nueva_c" name="nueva_c" size="20" maxlength="20" type="text" class="form-control form-control-sm" placeholder=""> 
+                           <input  id="nueva_c" name="nueva_c" size="20" maxlength="20" type="text" class="form-control form-control-sm" placeholder=""> 
 
-                     </div>
+                        </div>
 
-                     <div class="form-group col-md-12">
+                        <div class="form-group col-md-12">
 
-                        <label for="">Confirme Contrase&ntilde;a</label>
+                           <label for="">Confirme Contrase&ntilde;a</label>
 
-                        <input  id="confirma_c" name="confirma_c" size="20" maxlength="20" type="text" class="form-control form-control-sm" placeholder=""> 
+                           <input  id="confirma_c" name="confirma_c" size="20" maxlength="20" type="text" class="form-control form-control-sm" placeholder=""> 
+
+                        </div>
 
                      </div>
 
@@ -1689,99 +1195,96 @@
 
                </div>
 
+               <div class="modal-footer">
+
+                  <button type="submit" class="btn btn-primary" id="btn_cambia_pass"><i class="fa fa-save icono_btn"></i> Actualizar</button>
+
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btn_cerrar_mod_pass"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
+
+               </div>
+
+               <?php echo form_close();?>  
+
             </div>
-
-            <div class="modal-footer">
-
-               <button type="submit" class="btn btn-primary" id="btn_cambia_pass"><i class="fa fa-save icono_btn"></i> Actualizar</button>
-
-               <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btn_cerrar_mod_pass"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
-
-            </div>
-
-            <?php echo form_close();?>  
 
          </div>
 
       </div>
 
    </div>
-
-</div>
-
-
 
 <!-- MODAL USUARIO-->
+   <div class="modal fade" id="modal_user" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
 
-<div class="modal fade" id="modal_user" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
+      <div class="modal-dialog modal_user" role="document">
 
-   <div class="modal-dialog modal_user" role="document">
+         <div class="modal-content">
 
-      <div class="modal-content">
+            <div class="modal-header">
 
-         <div class="modal-header">
+               <p class="title_section" style="margin: auto;">Información de usuario</p>
 
-            <p class="title_section" style="margin: auto;">Información de usuario</p>
+            </div>
 
-         </div>
+            <?php echo form_open_multipart("formusuario",array("id"=>"formusuario","class"=>"formusuario"))?>
 
-         <?php echo form_open_multipart("formusuario",array("id"=>"formusuario","class"=>"formusuario"))?>
+            <div class="modal-body">
 
-         <div class="modal-body">
+               <div class="row">
 
-            <div class="row">
+                  <div class="col">
 
-               <div class="col">
+                     <input type="hidden" value="" name="hash" id="hash">
 
-                  <input type="hidden" value="" name="hash" id="hash">
+                     <div class="form-row">
 
-                  <div class="form-row">
+                        <div class="form-group col-md-12">
 
-                     <div class="form-group col-md-12">
+                           <label for="">Nombre de usuario</label>
 
-                        <label for="">Nombre de usuario</label>
+                           <input  id="usuario_nombre" name="usuario_nombre"  type="text" class="form-control form-control-sm" placeholder=""> 
 
-                        <input  id="usuario_nombre" name="usuario_nombre"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
 
-                     </div>
+                        <div class="form-group col-md-12">
 
-                     <div class="form-group col-md-12">
+                           <label for="">Número de contacto</label>
 
-                        <label for="">Número de contacto</label>
+                           <input  id="usuario_fono_contacto" name="usuario_fono_contacto"  type="text" class="form-control form-control-sm" placeholder=""> 
 
-                        <input  id="usuario_fono_contacto" name="usuario_fono_contacto"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
 
-                     </div>
+                        <div class="form-group col-md-12">
 
-                     <div class="form-group col-md-12">
+                           <label for="">Correo electrónico</label>
 
-                        <label for="">Correo electrónico</label>
+                           <input  id="usuario_correo" name="usuario_correo"  type="text" class="form-control form-control-sm" placeholder=""> 
 
-                        <input  id="usuario_correo" name="usuario_correo"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
 
-                     </div>
+                        <div class="form-group col-md-12">
 
-                     <div class="form-group col-md-12">
+                           <label for="">Cargo</label>
 
-                        <label for="">Cargo</label>
+                           <input  id="usuario_cargo" name="usuario_cargo"  type="text" class="form-control form-control-sm" placeholder=""> 
 
-                        <input  id="usuario_cargo" name="usuario_cargo"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
 
-                     </div>
+                        <div class="form-group col-md-12">
 
-                     <div class="form-group col-md-12">
+                           <label for="">Proyecto</label>
 
-                        <label for="">Proyecto</label>
+                           <input  id="usuario_proyecto" name="usuario_proyecto"  type="text" class="form-control form-control-sm" placeholder=""> 
 
-                        <input  id="usuario_proyecto" name="usuario_proyecto"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
 
-                     </div>
+                        <div class="form-group col-md-12">
 
-                     <div class="form-group col-md-12">
+                           <label for="">Plaza</label>
 
-                        <label for="">Plaza</label>
+                           <input  id="usuario_plaza" name="usuario_plaza"  type="text" class="form-control form-control-sm" placeholder=""> 
 
-                        <input  id="usuario_plaza" name="usuario_plaza"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
 
                      </div>
 
@@ -1789,69 +1292,66 @@
 
                </div>
 
+               <div class="modal-footer">
+
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal" id="cierra_modal"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
+
+               </div>
+
+               <?php echo form_close(); ?>
+
             </div>
-
-            <div class="modal-footer">
-
-               <button type="button" class="btn btn-secondary" data-dismiss="modal" id="cierra_modal"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
-
-            </div>
-
-            <?php echo form_close(); ?>
 
          </div>
 
       </div>
 
+      
+
    </div>
-
-   
-
-</div>
 
 <!-- MODAL JEFATURA-->
-
-<div class="modal fade" id="modal_buscador_jefatura" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
-   <div class="modal-dialog modal-lg" role="document"> <!-- Agregamos la clase modal-lg para un tamaño grande -->
-      <div class="modal-content">
-         <div class="modal-header">
-            <p class="title_section" style="margin: auto;">Información de jefatura</p>
-         </div>
-         <?php echo form_open_multipart("formjefatura",array("id"=>"formjefatura","class"=>"formjefatura"))?>
-         <div class="modal-body">
-            <div class="row">
-               <div class="col-md-4" style="display: flex; justify-content:center!important; align-items:center!important;">
-                  <div class="cont_img">
-                     <img name="jefatura_imagen" id="jefatura_imagen" src="<?php echo base_url() ?>fotos_usuarios/Foto.png" alt="Foto.png">
-                  </div>
-               </div>
-               <div class="col-md-8">
-                  <input type="hidden" value="" name="hash" id="hash">
-                  <div class="form-row">
-                     <div class="form-group col-md-12">
-                        <label for="">Nombre de jefatura</label>
-                        <input  id="jefatura_nombre" name="jefatura_nombre"  type="text" class="form-control form-control-sm" placeholder=""> 
-                     </div>
-                     <div class="form-group col-md-12">
-                        <label for="">Número de contacto</label>
-                        <input  id="jefatura_fono_contacto" name="jefatura_fono_contacto"  type="text" class="form-control form-control-sm" placeholder=""> 
-                     </div>
-                     <div class="form-group col-md-12">
-                        <label for="">Correo electrónico</label>
-                        <input  id="jefatura_correo" name="jefatura_correo"  type="text" class="form-control form-control-sm" placeholder=""> 
-                     </div>
-                     <div class="form-group col-md-12">
-                        <label for="">Cargo</label>
-                        <input  id="jefatura_cargo" name="jefatura_cargo"  type="text" class="form-control form-control-sm" placeholder=""> 
+   <div class="modal fade" id="modal_buscador_jefatura" tabindex="-1"  data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document"> <!-- Agregamos la clase modal-lg para un tamaño grande -->
+         <div class="modal-content">
+            <div class="modal-header">
+               <p class="title_section" style="margin: auto;">Información de jefatura</p>
+            </div>
+            <?php echo form_open_multipart("formjefatura",array("id"=>"formjefatura","class"=>"formjefatura"))?>
+            <div class="modal-body">
+               <div class="row">
+                  <div class="col-md-4" style="display: flex; justify-content:center!important; align-items:center!important;">
+                     <div class="cont_img">
+                        <img name="jefatura_imagen" id="jefatura_imagen" src="<?php echo base_url() ?>fotos_usuarios/Foto.png" alt="Foto.png">
                      </div>
                   </div>
+                  <div class="col-md-8">
+                     <input type="hidden" value="" name="hash" id="hash">
+                     <div class="form-row">
+                        <div class="form-group col-md-12">
+                           <label for="">Nombre de jefatura</label>
+                           <input  id="jefatura_nombre" name="jefatura_nombre"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
+                        <div class="form-group col-md-12">
+                           <label for="">Número de contacto</label>
+                           <input  id="jefatura_fono_contacto" name="jefatura_fono_contacto"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
+                        <div class="form-group col-md-12">
+                           <label for="">Correo electrónico</label>
+                           <input  id="jefatura_correo" name="jefatura_correo"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
+                        <div class="form-group col-md-12">
+                           <label for="">Cargo</label>
+                           <input  id="jefatura_cargo" name="jefatura_cargo"  type="text" class="form-control form-control-sm" placeholder=""> 
+                        </div>
+                     </div>
+                  </div>
                </div>
+               <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal" id="cierra_modal"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
+               </div>
+               <?php echo form_close(); ?>
             </div>
-            <div class="modal-footer">
-               <button type="button" class="btn btn-secondary" data-dismiss="modal" id="cierra_modal"><i class="fa fa-window-close icono_btn"></i> Cerrar</button>
-            </div>
-            <?php echo form_close(); ?>
          </div>
       </div>
    </div>
-</div>

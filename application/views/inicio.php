@@ -30,10 +30,15 @@
 
 	$(".loader").fadeIn('fast');
 	$('.loader-mask').fadeIn('fast');
+	var url = "<?php echo base_url();?>";
+	var perfil = "<?php echo $this->session->userdata('id_perfil');?>";
+	if(perfil==4){
+		window.location.href = url + 'igt'
+	}
 
 	$(function(){
-		const url = "<?php echo base_url();?>";
-		let modoActual = localStorage.getItem('modo');
+		
+ 		let modoActual = localStorage.getItem('modo');
 
 		if (!modoActual) {
 			if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
