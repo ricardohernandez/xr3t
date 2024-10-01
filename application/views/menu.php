@@ -618,174 +618,169 @@
    <!-- SIDENAV -->
       <nav class="sidenav__menu-container">
          <ul class="sidenav__menu" role="menubar">
+
             <li>
-               <a href="#" class="sidenav__menu-url">Documentación</a>
+               <a href="#" class="sidenav__menu-url">KPI</a>
                <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
                <ul class="sidenav__menu-dropdown">
-                  <li><a class="sidenav__menu-url menu_archivo_turnos" target="_blank"   href="#!" title="Archivo" class="btn_archivo">
-                     Turnos Operación técnica
-                     </a>
-                  </li>
-                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/capacitacion"> Capacitación </a></li>
-                  <?php  
-                     if($perfil<=3){
-                     
-                     ?>
-                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante"> Datas mandante </a></li>
-                  <?php
-                     }
-                     
-                     ?>
-                  <?php  
-                     if($perfil<=3){
-                     
-                     ?>
-                  <li class="">
-                     <a class="sidenav__menu-url" href="<?php echo base_url() ?>documentacion/prevencion_riesgos">Prevenci&oacute;n riesgos</a>
-                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-                     <ul class="sidenav__menu-dropdown">
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>prevencion_riesgos">Documentos</a>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>prevencion_riesgos/checklist_prevencion">CKL2 - Checklist EPP y Riesgos del entorno </a>
-                     </ul>
-                  </li>
-                  <?php
-                     }
-                     
-                     ?>
-                  <?php  
-                     //if($perfil<=2){
-                     
-                     ?>
-                  <li><a class="sidenav__menu-url"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota/documentacion"> Flota</a></li>
-                  <?php
-                     //}
-                     
-                     ?>
-                  <?php  
-                     if($perfil<=3){
-                     
-                     ?>
-                  <li>
-                     <a class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/reportes"> Reportes Operaciones</a>
-                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-                     <ul class="sidenav__menu-dropdown">
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">Dashboard operaciones</a>
-                     </ul>
-                  </li>
-                  <?php
-                     }
-                     
-                     ?>
+                  <?php if($perfil<=3){ ?>
+
+                  <li><a  class="sidenav__menu-url " href="<?php echo base_url() ?>dashboard/dashboard_operaciones">DBO - Dashboard Operaciones</a>
+                  <?php } ?> 
+
+                  <li><a  class="sidenav__menu-url " href="<?php echo base_url() ?>igt"> IGT - Indicadores de gestión del técnico</a></li>
                </ul>
             </li>
+
             <li>
-               <a href="#" class="sidenav__menu-url">Aplicaciones</a>
+               <a href="#" class="sidenav__menu-url">Reportes y bases </a>
                <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
                <ul class="sidenav__menu-dropdown">
-                  <li class="">
-                     <a class="sidenav__menu-url" href="#!">CKL - Checklist operativos</a>
-                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-                     <ul class="sidenav__menu-dropdown">
-                        <?php  
-                           if($perfil<=3){
-                           
-                           ?>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistHFC"> CLC - Checklist coaxial HFC</a></li>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistFTTH"> CLF - Checklist fibra FTTH</a></li>
-                        <?php
-                           }
-                           
-                           ?>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
-                        <?php  
-                           if($perfil<=3){
-                           
-                           ?>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_reportes">RCH - Reporte Checklist</a></li>
-                        <?php
-                           }
-                           
-                           ?>
-                     </ul>
-                  </li>
-                  <?php  
-                     if($perfil<=3){
-                     
-                     ?>
-                  <li><a class="sidenav__menu-url" href="<?php echo base_url() ?>cao"> CAO - Control de asistencia operacional</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rcdc"> RCDC - Registro centro de comando</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota"> RF - Registro de Flota</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
-                  <?php
-                     }
-                     
-                     ?>
-                  <li><a   class="sidenav__menu-url" href="<?php echo base_url() ?>rvt"> RVT - Registro referido de ventas</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>igt"> IGT - Indicadores de gestión del técnico</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>materiales"> MAT - Materiales seriados</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>calidad"> RCO - reporte calidad operaciones</a></li>
+                  <?php if($perfil<=3){ ?>
+
+                  <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
+                  <?php } ?> 
+
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>calidad"> RCO - Reporte calidad operaciones</a></li>
                   <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>productividad"> RPO - Reporte productividad operaciones</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>syr"> SYR - Solicitudes y requerimientos</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>es"> MES - Modulo Escalamiento soporte</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rre"> RRE - Registro Retiro De Equipos</a></li>
                </ul>
             </li>
-            <?php  
-               if($perfil==1 || $perfil==2){
-               
-               ?>
+
+            
             <li>
-               <a href="#" class="sidenav__menu-url">Editores</a>
+               <a href="#" class="sidenav__menu-url">Formularios</a>
                <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
                <ul class="sidenav__menu-dropdown">
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#noticias"> Noticias</a></li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#informaciones"> Informaciones</a></li>
-               </ul>
-            </li>
-            <?php
-               }
-               
-               ?>
-            <?php  
-               if($perfil<=2){
-               
-               ?>
-            <li>
-               <a href="#" class="sidenav__menu-url">Mantenedores</a>
-               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
-               <ul class="sidenav__menu-dropdown">
-                  <?php  
-                     if($perfil==1 || $perfil==2){
-                     
-                     ?>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_usuarios"> Usuarios</a></li>
-                  <?php
-                     }
-                     
-                     ?>
                   <li class="">
-                     <a class="sidenav__menu-url" href="#!">Mantenedores Checklist</a>
+                     <a class="sidenav__menu-url" href="#!">Formularios supervisor</a>
                      <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
                      <ul class="sidenav__menu-dropdown">
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_herramientas"> Checklist Herramientas</a></li>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_hfc"> Checklist HFC</a></li>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_ftth"> Checklist HFC</a></li>
-                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_responsables_fallos"> Responsables fallos herramientas</a></li>
+
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>cao"> CAO - Control de asistencia operacional</a></li>
+                        <li class="position-relative">
+                           <a class="sidenav__menu-url menu_archivo_turnos" target="_blank" href="#!"  title="Archivo" class="btn_archivo">
+                              TOT-Turnos Operación técnica
+                           </a>
+                           <i class="fa fa-upload position-absolute" id="mantenedor_archivo_turno" style="right: 30px; top: 50%; transform: translateY(-50%);font-size:20px;cursor:pointer;"></i>
+                        </li>   
+
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rcdc"> RCC - Registro centro de comando</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
+
                      </ul>
                   </li>
-                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_metas_igt"> Metas IGT</a></li>
+
+                  <li class="">
+                     <a class="sidenav__menu-url" href="#!">Formularios técnicos</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+
+                        <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistHFC">CLC - Checklist coaxial HFC</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistFTTH">CLF - Checklist fibra FTTH</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                        <?php if($perfil<=3){ ?>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_reportes">RCH - Reporte Checklist</a></li>
+                        <?php } ?> 
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rvt"> RVT - Registro referido de ventas</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>es"> MES - Modulo Escalamiento soporte</a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>rre"> RRE - Registro Retiro De Equipos</a></li>
+
+                     </ul>
+                  </li>
+               
                </ul>
             </li>
-            <?php
-               }
+
+            <?php if($perfil<=3){ ?>
+            
+            <li>
+               <a href="#" class="sidenav__menu-url">Prevención Riesgos </a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>prevencion_riesgos/checklist_prevencion">CKLP - Checklist EPP y Riesgos del entorno </a>
+                  <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>documentacion/prevencion_riesgos">RDP - Registro documentos prevención                     </a>
+               </ul>
+            </li>
+
+            <?php } ?> 
+
+
+            <li>
+               <a href="#" class="sidenav__menu-url">Logistica y flota</a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li class="">
+                     <a class="sidenav__menu-url" href="#!">Logistica</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>materiales"> RMS - Registro materiales seriados </a></li>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>syr"> SYR - Solicitudes y requerimientos</a></li>
+
+                     </ul>
+                  </li>
+
+                  <li class="">
+                     <a class="sidenav__menu-url" href="#!">Flota</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota/documentacion"> RFD - Registro flota documentos</a></li>
+                        <?php if($perfil<=3){ ?>
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>flota"> RFC - Registro flota combustible</a></li>
+                        <?php } ?> 
+
+                     </ul>
+                  </li>
                
-               ?>
+               </ul>
+            </li>
+
+            <li>
+               <a href="#" class="sidenav__menu-url">Utilitarios</a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                  <li class="">
+                     <a class="sidenav__menu-url" href="#!">Documentacion</a>
+                     <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                     <ul class="sidenav__menu-dropdown">
+                        <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>documentacion/capacitacion"> RCT - Registro capacitación técnica </a></li>
+                     </ul>
+                  </li>
+
+                  <?php  if($perfil<=2){ ?>
+                     <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ticket"> UTP - Utilitario ticket PTO  </a></li>
+                  <?php } ?> 
+
+               </ul>
+            </li>
+            
+            <?php if($perfil<=2){ ?>
+            
+            <li>
+               <a href="#" class="sidenav__menu-url">Mantenedores </a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#noticias"> Editor Noticias</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#informaciones"> Editor Informaciones</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_usuarios"> Mant. Usuarios</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_herramientas">Mant. Checklist Herramientas</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_hfc">Mant. Checklist HFC</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_ftth">Mant. Checklist FTTH</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_responsables_fallos"> Mant. Resp fallos htas</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_metas_igt">Mant. Metas IGT</a></li>
+               </ul>
+            </li>
+
+            <?php } ?> 
+            
             <li class="">
                <a href="#" class="sidenav__menu-url modo_noche"><i class="fas fa-moon p-3" title="Modo oscuro" style="font-size:1rem;"></i></a>
                <a href="#" class="sidenav__menu-url modo_dia"><i class="fas fa-sun p-3" title="Modo claro"  style="font-size:1rem;"></i></a>
             </li>
+
             <li>
                <a href="#" class="sidenav__menu-url"><?php echo $this->session->userdata("nombre_completo")?></a>
                <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
@@ -794,6 +789,7 @@
                   <li><a class="sidenav__menu-url" href="<?php echo base_url()?>unlogin">Cerrar Sesi&oacute;n</a></li>
                </ul>
             </li>
+
          </ul>
       </nav>
    <!-- SIDENAV -->
@@ -809,11 +805,11 @@
          <div class="flex-parent">
 
             <!-- BOTON MENU  -->
-               <!--   <button class="nav-icon-toggle" id="nav-icon-toggle" aria-label="Open side menu">
-               <span class="nav-icon-toggle__box">
-               <span class="nav-icon-toggle__inner"></span>
-               </span>
-               </button>  -->
+               <button class="nav-icon-toggle" id="nav-icon-toggle" aria-label="Open side menu">
+                  <span class="nav-icon-toggle__box">
+                  <span class="nav-icon-toggle__inner"></span>
+                  </span>
+               </button> 
 
             <!-- LOGO -->
                <a href="<?php echo base_url() ?>" class="logo">
