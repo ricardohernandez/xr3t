@@ -197,12 +197,12 @@
     <div class="col-12">
     <div class="scrollable-menu">
        <ul class="nav nav-tabs navbar-left nav-tabs-int menu_lista">
-       <li id="menu_prod_cal_xr3" class="active"><a> <i class="fa fa-chart-line"></i> Productividad y calidad XR3 </a></li>   
-       <li id="menu_prod_cal_eps" class="active"><a> <i class="fa fa-chart-line"></i> Productividad y calidad EPS </a></li>   
+       <li id="menu_prod_cal_xr3" class="active"><a> <i class="fa fa-chart-line"></i> Prod.y Cal.XR3 </a></li>   
+       <li id="menu_prod_cal_eps" class="active"><a> <i class="fa fa-chart-line"></i> Prod.y Cal.EPS </a></li>   
        <li id="menu_dotacion" class="active"><a> <i class="fa fa-chart-line"></i> Dotacion FTE </a></li>   
        <li id="menu_analisis_calidad" class="active"><a> <i class="fa fa-chart-line"></i> Analisis Calidad </a></li>   
-       <li id="prod_cal_claro" class="active"><a> <i class="fa fa-chart-line"></i> Producción y calidad CLARO  </a></li>   
-       <li id="prod_x_comuna" class="active"><a> <i class="fa fa-chart-line"></i> Producción por comuna y empresa  </a></li>  
+       <li id="prod_cal_claro" class="active"><a> <i class="fa fa-chart-line"></i> Prod.y cal.Claro   </a></li>   
+       <li id="prod_x_comuna" class="active"><a> <i class="fa fa-chart-line"></i> Prod.comuna/empresa  </a></li>  
        <li id="cump_fact" class="active"><a> <i class="fa fa-chart-line"></i> Evolutivo técnico </a></li> 
       </ul>  
       </div> 

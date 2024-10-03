@@ -34,6 +34,8 @@
 	var perfil = "<?php echo $this->session->userdata('id_perfil');?>";
 	if(perfil==4){
 		window.location.href = url + 'igt'
+	}else{
+		window.location.href = url + 'dashboard/dashboard_operaciones'
 	}
 
 	$(function(){

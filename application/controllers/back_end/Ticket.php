@@ -18,10 +18,16 @@ class Ticket extends CI_Controller {
 	}
 	
 	public function acceso(){
-		if($this->session->userdata('id')){
-	      	if($this->session->userdata('id_perfil')>3){
-	      		redirect("./login");
-	      	}
+		$rut = $this->session->userdata('rut');
+		$perfil = $this->session->userdata('id_perfil');
+		$id = $this->session->userdata('id');
+
+		if($id!=""){
+	      	if($perfil==1 || $rut=="12696255k" || $rut=="204053294"){
+	      		
+	      	}else{
+				redirect("./login");
+			}
 	      }else{
 	      	redirect("./login");
 	    }
@@ -181,7 +187,7 @@ class Ticket extends CI_Controller {
 				$this->email->from("soporteplataforma@xr3t.cl","Soporte plataforma XR3");
 			}else{
 				$para=array("german.cortes@km-telecomunicaciones.cl","ricardo.hernandez@km-telecomunicaciones.cl");
-				$copias=array("roberto.segovia@xr3.cl","cristian.cortes@xr3.cl");
+				$copias=array("claudio.onate@xr3.cl","matias.cisternas@xr3.cl");
 				$this->email->from("soporteplataforma@xr3t.cl","Soporte plataforma XR3");
 			}
 

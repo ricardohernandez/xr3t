@@ -639,6 +639,7 @@
                   <?php if($perfil<=3){ ?>
 
                   <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
+                  <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/reportes">REP - Reportes </a></li> 
                   <?php } ?> 
 
                   <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>calidad"> RCO - Reporte calidad operaciones</a></li>
@@ -839,8 +840,9 @@
                      <ul class="nav__dropdown-menu">
 
                         <?php if($perfil<=3){ ?>
-                        <li><a  class="menu_list"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
-                        <?php } ?> 
+                           <li><a  class="menu_list"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
+                           <li><a  class="menu_list"  href="<?php echo base_url() ?>documentacion/reportes">REP - Reportes </a></li> 
+                           <?php } ?> 
 
                         <li><a  class="menu_list" href="<?php echo base_url() ?>calidad"> RCO - Reporte calidad operaciones</a></li>
                         <li><a  class="menu_list" href="<?php echo base_url() ?>productividad"> RPO - Reporte productividad operaciones</a></li>
