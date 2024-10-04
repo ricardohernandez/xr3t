@@ -213,7 +213,7 @@ class Ticket extends CI_Controller {
 			$ext = pathinfo($path, PATHINFO_EXTENSION);
 			$archivo=strtolower(url_title(convert_accented_characters($titulo.rand(10, 1000)))).".".$ext;
 			$config['upload_path'] = './archivos/ticket';
-			$config['allowed_types'] = 'pdf|jpg|jpeg|bmp|png|doc|docx|xls|xlsx|ppt|pptx|html|htm|XLS|XLSX|DOC';
+			$config['allowed_types'] = 'pdf|jpg|jpeg|bmp|png|doc|docx|xls|xlsx|ppt|pptx|html|htm|XLS|XLSX|DOC|txt|TXT';
 		    $config['file_name'] = $archivo;
 			$config['max_size']	= '5300';
 			$config['overwrite']	= FALSE;

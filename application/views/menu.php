@@ -764,8 +764,8 @@
                <a href="#" class="sidenav__menu-url">Mantenedores </a>
                <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
                <ul class="sidenav__menu-dropdown">
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#noticias"> Editor Noticias</a></li>
-               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#informaciones"> Editor Informaciones</a></li>
+               <!-- <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#noticias"> Editor Noticias</a></li>
+               <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>admin_xr3#informaciones"> Editor Informaciones</a></li> -->
                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_usuarios"> Mant. Usuarios</a></li>
                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_herramientas">Mant. Checklist Herramientas</a></li>
                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_checklist_hfc">Mant. Checklist HFC</a></li>
@@ -774,6 +774,32 @@
                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mantenedor_metas_igt">Mant. Metas IGT</a></li>
                </ul>
             </li>
+
+            <?php } ?> 
+
+            <?php  if($perfil!=4){ ?>
+
+            <li>
+               <a href="#" class="sidenav__menu-url">Favoritos </a>
+               <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+               <ul class="sidenav__menu-dropdown">
+                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">DBO - Dashboard Operaciones</a>
+                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>materiales"> RMS - Registro materiales seriados </a></li>
+                <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
+               </ul>
+            </li>
+
+            <?php } ?> 
+
+            <?php  if($perfil!=4){ ?>
+
+               <li>
+                  <a href="#" class="sidenav__menu-url">Operaciones </a>
+                  <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
+                  <ul class="sidenav__menu-dropdown">
+                  </ul>
+               </li>
 
             <?php } ?> 
             
@@ -1010,8 +1036,8 @@
                   <li class="nav__dropdown ">
                      <a href="#">Mantenedores  </a>
                      <ul class="nav__dropdown-menu">
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#noticias"> Editor Noticias</a></li>
-                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#informaciones"> Editor Informaciones</a></li>
+                       <!--  <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#noticias"> Editor Noticias</a></li>
+                        <li><a  class="menu_list" href="<?php echo base_url() ?>admin_xr3#informaciones"> Editor Informaciones</a></li> -->
                         <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_usuarios"> Mant. Usuarios</a></li>
                         <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_herramientas">Mant. Checklist Herramientas</a></li>
                         <li><a  class="menu_list" href="<?php echo base_url() ?>mantenedor_checklist_hfc">Mant. Checklist HFC</a></li>
@@ -1022,6 +1048,32 @@
                   </li>
                </ul>
 
+               <?php } ?> 
+
+               <?php  if($perfil!=4){ ?>
+
+                  <ul class="nav__menu">
+                     <li class="nav__dropdown ">
+                        <a href="#">Favoritos  </a>
+                        <ul class="nav__dropdown-menu">
+                           <li><a  class="menu_list" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">DBO - Dashboard Operaciones</a>
+                           <li><a  class="menu_list" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                           <li><a  class="menu_list" href="<?php echo base_url() ?>materiales"> RMS - Registro materiales seriados </a></li>
+                           <li><a  class="menu_list"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
+                        </ul>
+                     </li>
+                  </ul>
+               <?php } ?> 
+
+               <?php  if($perfil!=4){ ?>
+
+                  <ul class="nav__menu">
+                     <li class="nav__dropdown">
+                        <a href="#">Operaciones  </a>
+                        <ul class="nav__dropdown-menu">
+                        </ul>
+                     </li>
+                  </ul>
                <?php } ?> 
 
             </nav>
