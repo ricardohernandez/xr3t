@@ -1804,7 +1804,7 @@
                     globalPosition: 'top right'
                   });
               }
-            },timeout:5000
+            },timeout:120000
         }); 
       }
 

@@ -785,6 +785,7 @@
                <ul class="sidenav__menu-dropdown">
                 <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">DBO - Dashboard Operaciones</a>
                 <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
                 <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>materiales"> RMS - Registro materiales seriados </a></li>
                 <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
                </ul>
@@ -1058,6 +1059,7 @@
                         <ul class="nav__dropdown-menu">
                            <li><a  class="menu_list" href="<?php echo base_url() ?>dashboard/dashboard_operaciones">DBO - Dashboard Operaciones</a>
                            <li><a  class="menu_list" href="<?php echo base_url() ?>ast">CLA - Checklist AST Análisis seguro de trabajo</a></li>
+                           <li><a  class="menu_list" href="<?php echo base_url() ?>mad"> MAD - Módulo auditoría despacho</a></li>
                            <li><a  class="menu_list" href="<?php echo base_url() ?>materiales"> RMS - Registro materiales seriados </a></li>
                            <li><a  class="menu_list"  href="<?php echo base_url() ?>documentacion/datas_mandante">RDM - Registro datas mandantes </a></li> 
                         </ul>
