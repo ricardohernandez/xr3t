@@ -98,9 +98,122 @@ class Dashboard_operaciones extends CI_Controller {
 				"surftth" => [
 					"campos" => ['ftth_sur', 'meta'],
 					"cabeceras" => ["mes", "FTTH Sur", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
-				]
+				],
+
+				"sur_austral" => [
+					"campos" => ['sur_austral', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_austral_hfc" => [
+					"campos" => ['sur_austral_hfc', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_austral_ftth" => [
+					"campos" => ['sur_austral_ftth', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_central" => [
+					"campos" => ['sur_central', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_central_hfc" => [
+					"campos" => ['sur_central_hfc', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_central_ftth" => [
+					"campos" => ['sur_central_ftth', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"metro" => [
+					"campos" => ['metro', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"metro_hfc" => [
+					"campos" => ['metro_hfc', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"metro_ftth" => [
+					"campos" => ['metro_ftth', 'meta'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
 			];
 
+
+			$tiposCalidad = [
+				"nac" => [
+					"campos" => ['hfc_na', 'ftth_na','meta_hfc_epps'],
+					"cabeceras" => ["mes", "HFC", ['role' => 'annotation'], "FTTH", ['role' => 'annotation'], "Meta", ['role' => 'annotation'],['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+				"nortehfc" => [
+					"campos" => ['hfc_nor', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "HFC Norte", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+				"norteftth" => [
+					"campos" => ['ftth_nor', 'meta_ftth_epps'],
+					"cabeceras" => ["mes", "FTTH Norte", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+				"surhfc" => [
+					"campos" => ['hfc_sur', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "HFC Sur", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+				"surftth" => [
+					"campos" => ['ftth_sur', 'meta_ftth_epps'],
+					"cabeceras" => ["mes", "FTTH Sur", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_austral" => [
+					"campos" => ['sur_austral', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_austral_hfc" => [
+					"campos" => ['sur_austral_hfc', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "Sur Austral HFC", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_austral_ftth" => [
+					"campos" => ['sur_austral_ftth', 'meta_ftth_epps'],
+					"cabeceras" => ["mes", "Sur Austral FTTH", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_central" => [
+					"campos" => ['sur_central', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "Sur Austral", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_central_hfc" => [
+					"campos" => ['sur_central_hfc', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "Sur Austral HFC", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"sur_central_ftth" => [
+					"campos" => ['sur_central_ftth', 'meta_ftth_epps'],
+					"cabeceras" => ["mes", "Sur Austral FTTH", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"metro" => [
+					"campos" => ['metro', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "Metro", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"metro_hfc" => [
+					"campos" => ['metro_hfc', 'meta_hfc_epps'],
+					"cabeceras" => ["mes", "Metro HFC", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+
+				"metro_ftth" => [
+					"campos" => ['metro_ftth', 'meta_ftth_epps'],
+					"cabeceras" => ["mes", "Metro FTTH", ['role' => 'annotation'], "Meta", ['role' => 'annotation'], ['role' => 'annotationText'], ['role' => 'annotationText']]
+				],
+			];
 	 
 			$datos = array(
 				'productividadnacional' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["nac"], $mes_inicio, $mes_termino),
@@ -108,14 +221,35 @@ class Dashboard_operaciones extends CI_Controller {
 				'productividadnorteFTTH' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["norteftth"], $mes_inicio, $mes_termino),
 				'productividadsurHFC' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["surhfc"], $mes_inicio, $mes_termino),
 				'productividadsurFTTH' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["surftth"], $mes_inicio, $mes_termino),
+				
+				'productividadsurAustral' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["sur_austral"], $mes_inicio, $mes_termino),
+				'productividadsurAustralHFC' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["sur_austral_hfc"], $mes_inicio, $mes_termino),
+				'productividadsurAustralFTTH' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["sur_austral_ftth"], $mes_inicio, $mes_termino),
+				'productividadsurCentral' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["sur_central"], $mes_inicio, $mes_termino),
+				'productividadsurCentralHFC' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["sur_central_hfc"], $mes_inicio, $mes_termino),
+				'productividadsurCentralFTTH' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["sur_central_ftth"], $mes_inicio, $mes_termino),
+				'productividadMetro' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["metro"], $mes_inicio, $mes_termino),
+				'productividadMetroHFC' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["metro_hfc"], $mes_inicio, $mes_termino),
+				'productividadMetroFTTH' => $this->Dashboard_operacionesmodel->getDataProductividad($tiposProductividad["metro_ftth"], $mes_inicio, $mes_termino),
 
-				'calidadnacional' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposProductividad["nac"], $mes_inicio, $mes_termino),
-				'calidadnorteHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposProductividad["nortehfc"], $mes_inicio, $mes_termino),
-				'calidadnorteFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposProductividad["norteftth"], $mes_inicio, $mes_termino),
-				'calidadsurHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposProductividad["surhfc"], $mes_inicio, $mes_termino),
-				'calidadsurFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposProductividad["surftth"], $mes_inicio, $mes_termino),
+				'calidadnacional' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["nac"], $mes_inicio, $mes_termino),
+				'calidadnorteHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["nortehfc"], $mes_inicio, $mes_termino),
+				'calidadnorteFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["norteftth"], $mes_inicio, $mes_termino),
+				'calidadsurHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["surhfc"], $mes_inicio, $mes_termino),
+				'calidadsurFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["surftth"], $mes_inicio, $mes_termino),
 
+				'calidadsurAustral' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["sur_austral"], $mes_inicio, $mes_termino),
+				'calidadsurAustralHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["sur_austral_hfc"], $mes_inicio, $mes_termino),
+				'calidadsurAustralFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["sur_austral_ftth"], $mes_inicio, $mes_termino),
+				'calidadsurCentral' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["sur_central"], $mes_inicio, $mes_termino),
+				'calidadsurCentralHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["sur_central_hfc"], $mes_inicio, $mes_termino),
+				'calidadsurCentralFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["sur_central_ftth"], $mes_inicio, $mes_termino),
+				'calidadMetro' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["metro"], $mes_inicio, $mes_termino),
+				'calidadMetroHFC' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["metro_hfc"], $mes_inicio, $mes_termino),
+				'calidadMetroFTTH' => $this->Dashboard_operacionesmodel->getDataCalidad($tiposCalidad["metro_ftth"], $mes_inicio, $mes_termino),
 			);
+
+
 			echo json_encode($datos);
 		}
 		
@@ -576,7 +710,10 @@ class Dashboard_operaciones extends CI_Controller {
 						'xr3_x_eps_ftth_nor', 'jr_x_eps_ftth_nor', 'emetel_x_eps_ftth_nor', 'xr3_x_eps_sur',
 						'jr_x_eps_sur', 'emetel_x_eps_sur', 'xr3_x_eps_hfc_sur', 'jr_x_eps_hfc_sur',
 						'emetel_x_eps_hfc_sur', 'xr3_x_eps_ftth_sur', 'jr_x_eps_ftth_sur', 'emetel_x_eps_ftth_sur',
-						'meta'
+						'meta',
+
+						'sur_austral','sur_austral_hfc','sur_austral_ftth','sur_central','sur_central_hfc','sur_central_ftth','metro','metro_hfc','metro_ftth'
+
 					);
 			
 					$mes = '';
@@ -618,9 +755,15 @@ class Dashboard_operaciones extends CI_Controller {
 						"xr3_x_eps_ftth", "jr_x_eps_ftth", "emetel_x_eps_ftth", "xr3_x_eps_nor", "jr_x_eps_nor", "emetel_x_eps_nor",
 						"xr3_x_eps_hfc_nor", "jr_x_eps_hfc_nor", "emetel_x_eps_hfc_nor", "xr3_x_eps_ftth_nor", "jr_x_eps_ftth_nor",
 						"emetel_x_eps_ftth_nor", "xr3_x_eps_sur", "jr_x_eps_sur", "emetel_x_eps_sur", "xr3_x_eps_hfc_sur", "jr_x_eps_hfc_sur",
-						"emetel_x_eps_hfc_sur", "xr3_x_eps_ftth_sur", "jr_x_eps_ftth_sur", "emetel_x_eps_ftth_sur", "meta","meta_hfc_epps","meta_ftth_epps","meta_px_epps"
+						"emetel_x_eps_hfc_sur", "xr3_x_eps_ftth_sur", "jr_x_eps_ftth_sur", "emetel_x_eps_ftth_sur", 
+
+						"meta_hfc_nor","meta_ftth_nor","meta_hfc_sur","meta_ftth_sur",
+						"meta_hfc_epps","meta_ftth_epps","meta_px_epps",
+
+						'sur_austral','sur_austral_hfc','sur_austral_ftth','sur_central','sur_central_hfc','sur_central_ftth','metro','metro_hfc','metro_ftth'
+
 					];
-			
+					
 					$mes = '';
 					$anio = '';
 			
@@ -632,9 +775,10 @@ class Dashboard_operaciones extends CI_Controller {
 							$anio = $hoja_calidad->getCellByColumnAndRow($index + 1, $fila)->getValue();
 							$datos[$columna] = $anio;
 						} 
-						elseif ($index === 40 || $index === 41 || $index === 42 ) {
-						} 
+						/* elseif ($index === 42 ) {
+						}  */
 						else {
+							/* $datos[$columna] = $hoja->getCellByColumnAndRow($index + 1, $fila)->getValue(); */
 							$datos[$columna] = str_replace('%', '', $hoja_calidad->getCellByColumnAndRow($index + 1, $fila)->getFormattedValue());
 						}
 					}

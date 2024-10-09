@@ -1,57 +1,138 @@
- <style>
-  .file_cs{
-    display:none;
-  }
- 
-  .body{
-    display: none;
-  }
- </style>
+<style>
+    .file_cs{
+      display:none;
+    }
+  
+    .body{
+      display: none;
+    }
+
+    .oculto {
+        display: none !important;
+    }
+    .contenedor_graficos .col-12.col-lg-6 {
+        display: flex;
+        justify-content: center; /* Centrar el contenido horizontalmente */
+        align-items: center; /* Centrar el contenido verticalmente */
+        height: 100%; /* Asegúrate de que el contenedor tenga una altura definida */
+    }
+
+    .card {
+        width: 100%; /* Asegúrate de que las tarjetas ocupen todo el ancho del contenedor */
+    }
+</style>
+
 <script>
   const base_url = "<?php echo base_url() ?>"
   const mes_inicio = "<?php echo $mes_inicio ?>"
   $("#mes_inicio").val(mes_inicio) 
   const mes_termino = "<?php echo $mes_termino ?>"
   $("#mes_termino").val(mes_termino) 
+  
+  
+  function filtrarGraficos() {
+        // Obtén los valores seleccionados en los filtros
+        var zonaSeleccionada = $('#filtro_zona').val();
+        var tecnologiaSeleccionada = $('#filtro_tec').val();
+        var mostrarNacionalSolo = !zonaSeleccionada && !tecnologiaSeleccionada; // Verifica si ambos filtros están vacíos
 
-  cargarGrafico()
+        // Itera sobre cada contenedor de gráfico
+        $('.contenedor_graficos .col-12.col-lg-6').each(function () {
+            var titulo = $(this).find('.titulo_grafico').text().toLowerCase();
+            var mostrar = true;
+
+            // Si ambos filtros están vacíos, solo mostrar gráficos con "nacional" en el título
+            if (mostrarNacionalSolo) {
+                mostrar = titulo.includes('nacional');
+            } else {
+                // Verifica si el gráfico coincide con la zona seleccionada
+                if (zonaSeleccionada && !titulo.includes(zonaSeleccionada.toLowerCase())) {
+                    mostrar = false;
+                }
+
+                // Verifica si el gráfico coincide con la tecnología seleccionada
+                if (tecnologiaSeleccionada && !titulo.includes(tecnologiaSeleccionada.toLowerCase())) {
+                    mostrar = false;
+                }
+            }
+
+            // Muestra u oculta el contenedor y el gráfico según corresponda
+            if (mostrar) {
+                $(this).show().css('display', 'flex'); // Asegúrate de que el contenedor se muestre como flex
+            } else {
+                $(this).hide();
+            }
+        });
+
+        cargarGrafico()
+
+    }
+
+    // Asigna la función a los eventos de cambio de los selectores
+    $('#filtro_zona, #filtro_tec').on('change', filtrarGraficos);
+
+    // Ejecuta la función al cargar la página para aplicar el filtro inicial
+    filtrarGraficos();
+
+    cargarGrafico()
 
   function cargarGrafico () {
-  var mes_inicio = $("#mes_inicio").val();
-  var mes_termino = $("#mes_termino").val();
+    var mes_inicio = $("#mes_inicio").val();
+    var mes_termino = $("#mes_termino").val();
 
-  $.ajax({
-      url: base_url+'graficosProductividadXR3',
-      type: 'POST',
-      data: {
-          'mes_inicio': mes_inicio,
-          'mes_termino': mes_termino
-      },
-      dataType: "json",
-      beforeSend:function(){
-        $("#load").show()
-        $(".body").hide()  
-      }, 
-      success: function (response) {
-        $("#load").hide()
-        $(".body").fadeIn(500)
-        crearGraficoNac('productividadnacional', response.productividadnacional, 'line');
-        crearGrafico('productividadnorteHFC', response.productividadnorteHFC, 'line');
-        crearGrafico('productividadnorteFTTH', response.productividadnorteFTTH, 'line');
-        crearGrafico('productividadsurHFC', response.productividadsurHFC, 'line');
-        crearGrafico('productividadsurFTTH', response.productividadsurFTTH, 'line');
+    $.ajax({
+        url: base_url+'graficosProductividadXR3',
+        type: 'POST',
+        data: {
+            'mes_inicio': mes_inicio,
+            'mes_termino': mes_termino
+        },
+        dataType: "json",
+        beforeSend:function(){
+          $("#load").show()
+          $(".body").hide()  
+        }, 
+        success: function (response) {
+          $("#load").hide()
+          $(".body").fadeIn(500)
+          crearGraficoNac('productividadnacional', response.productividadnacional, 'line');
+          crearGrafico('productividadnorteHFC', response.productividadnorteHFC, 'line');
+          crearGrafico('productividadnorteFTTH', response.productividadnorteFTTH, 'line');
+          crearGrafico('productividadsurHFC', response.productividadsurHFC, 'line');
+          crearGrafico('productividadsurFTTH', response.productividadsurFTTH, 'line');
 
-        crearGraficoNac('calidadnacional', response.calidadnacional, 'column');
-        crearGrafico('calidadnorteHFC', response.calidadnorteHFC, 'column');
-        crearGrafico('calidadnorteFTTH', response.calidadnorteFTTH, 'column');
-        crearGrafico('calidadsurHFC', response.calidadsurHFC, 'column');
-        crearGrafico('calidadsurFTTH', response.calidadsurFTTH, 'column');
+          crearGrafico('productividadsurAustral', response.productividadsurAustral, 'line');
+          crearGrafico('productividadsurAustralHFC', response.productividadsurAustralHFC, 'line');
+          crearGrafico('productividadsurAustralFTTH', response.productividadsurAustralFTTH, 'line');
+          crearGrafico('productividadsurCentral', response.productividadsurCentral, 'line');
+          crearGrafico('productividadsurCentralHFC', response.productividadsurCentralHFC, 'line');
+          crearGrafico('productividadsurCentralFTTH', response.productividadsurCentralFTTH, 'line');
+          crearGrafico('productividadMetro', response.productividadMetro, 'line');
+          crearGrafico('productividadMetroHFC', response.productividadMetroHFC, 'line');
+          crearGrafico('productividadMetroFTTH', response.productividadMetroFTTH, 'line');
 
-      },
-      error: function (error) {
-          console.log(error);
-      }
-  });
+          
+          crearGraficoNac('calidadnacional', response.calidadnacional, 'column');
+          crearGrafico('calidadnorteHFC', response.calidadnorteHFC, 'column');
+          crearGrafico('calidadnorteFTTH', response.calidadnorteFTTH, 'column');
+          crearGrafico('calidadsurHFC', response.calidadsurHFC, 'column');
+          crearGrafico('calidadsurFTTH', response.calidadsurFTTH, 'column');
+    
+          crearGrafico('calidadsurAustral', response.calidadsurAustral, 'column');
+          crearGrafico('calidadsurAustralHFC', response.calidadsurAustralHFC, 'column');
+          crearGrafico('calidadsurAustralFTTH', response.calidadsurAustralFTTH, 'column');
+          crearGrafico('calidadsurCentral', response.calidadsurCentral, 'column');
+          crearGrafico('calidadsurCentralHFC', response.calidadsurCentralHFC, 'column');
+          crearGrafico('calidadsurCentralFTTH', response.calidadsurCentralFTTH, 'column');
+          crearGrafico('calidadMetro', response.calidadMetro, 'column');
+          crearGrafico('calidadMetroHFC', response.calidadMetroHFC, 'column');
+          crearGrafico('calidadMetroFTTH', response.calidadMetroFTTH, 'column');
+
+        },
+        error: function (error) {
+            console.log(error);
+        }
+    });
   }
 
   function contieneElementoMeta(array) {
@@ -103,7 +184,7 @@
         bottom: 40,
         top: 40,
       },
-      height: 230,
+      height: 430,
       hAxis: {
         title: '',
         minValue: 0,
@@ -318,7 +399,7 @@
         bottom: 40,
         top: 40,
       },
-      height: 230,
+      height: 430,
       hAxis: {
         title: '',
         minValue: 0,
@@ -665,6 +746,29 @@
     }
     ?>
 
+  <div class="col-12 col-lg-2">
+    <div class="form-group">
+    <select id="filtro_zona" name="filtro_zona" class="custom-select custom-select-sm">
+      <option value="">Zona grafico | Nacional</option>
+      <option value="norte">Norte</option>
+      <option value="sur">Sur</option>
+      <option value="sur austral">Sur Austral</option>
+      <option value="sur central">Sur Central</option>
+      <option value="metro">Metro</option>
+    </select>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-2">
+    <div class="form-group">
+    <select id="filtro_tec" name="filtro_tec" class="custom-select custom-select-sm">
+      <option value="">Tecnología | Ambas</option>
+      <option value="hfc">HFC</option>
+      <option value="ftth">FTTH</option>
+    </select>
+    </div>
+  </div>
+
   <div class="col-12 col-lg-3">
     <div class="form-group">
       <div class="input-group">
@@ -786,4 +890,172 @@
         </div>
       </div>
   </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona sur austral</p>
+          <div id="productividadsurAustral"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona sur austral</p>
+          <div id="calidadsurAustral"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona sur austral HFC</p>
+          <div id="productividadsurAustralHFC"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona sur austral HFC</p>
+          <div id="calidadsurAustralHFC"></div>
+        </div>
+      </div>
+  </div>
+
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona sur austral FTTH</p>
+          <div id="productividadsurAustralFTTH"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona sur austral FTTH</p>
+          <div id="calidadsurAustralFTTH"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona sur central</p>
+          <div id="productividadsurCentral"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona sur central</p>
+          <div id="calidadsurCentral"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona sur central HFC</p>
+          <div id="productividadsurCentralHFC"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona sur central HFC</p>
+          <div id="calidadsurCentralHFC"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona sur central FTTH</p>
+          <div id="productividadsurCentralFTTH"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona sur central FTTH</p>
+          <div id="calidadsurCentralFTTH"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona metro</p>
+          <div id="productividadMetro"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona metro</p>
+          <div id="calidadMetro"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona metro HFC</p>
+          <div id="productividadMetroHFC"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona metro HFC</p>
+          <div id="calidadMetroHFC"></div>
+        </div>
+      </div>
+  </div>
+
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Productividad zona metro FTTH</p>
+          <div id="productividadMetroFTTH"></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mt-2">
+    <div class="card">
+      <div class="col-12">
+          <p class="titulo_grafico">Calidad zona metro FTTH</p>
+          <div id="calidadMetroFTTH"></div>
+        </div>
+      </div>
+  </div>
+
+
+
+  
 </div>

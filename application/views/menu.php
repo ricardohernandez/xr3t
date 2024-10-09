@@ -1088,9 +1088,9 @@
                      <?php  
                      if($this->session->userdata('rut')=="169868220" || $this->session->userdata('rut')=="119752949"){
                      ?>
-                     <li class="ver_como" style="margin-left: 20px;margin-right: 10px">
+                    <!--  <li class="ver_como" style="margin-left: 20px;margin-right: 10px">
                         Ver como
-                     </li>
+                     </li> -->
 
                      <li class="">
                         <select id="sp"  style="margin-bottom: 0px!important;" class="custom-select custom-select-sm">
