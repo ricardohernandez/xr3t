@@ -65,7 +65,6 @@
         });
 
         cargarGrafico()
-
     }
 
     // Asigna la función a los eventos de cambio de los selectores
@@ -73,7 +72,6 @@
 
     // Ejecuta la función al cargar la página para aplicar el filtro inicial
     filtrarGraficos();
-
     cargarGrafico()
 
   function cargarGrafico () {
@@ -143,7 +141,6 @@
     }
     return false;
   }
-
   
   function contieneElementoCalidad(array) {
     for (let i = 0; i < array.length; i++) {

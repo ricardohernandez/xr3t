@@ -25,8 +25,7 @@
   const mes_termino_eps = "<?php echo $mes_termino ?>"
   $("#mes_termino_eps").val(mes_termino_eps) 
 
-  cargarGraficoEps()
-
+ 
   function cargarGraficoEps () {
   var mes_inicio_eps = $("#mes_inicio_eps").val();
   var mes_termino_eps = $("#mes_termino_eps").val();
@@ -174,27 +173,51 @@
       }
     });
   }
+  
+  
+  function filtrarGraficos() {
+      // Obtén los valores seleccionados en los filtros
+      var zonaSeleccionada = $('#zona_prod_eps').val();
+      var tecnologiaSeleccionada = $('#tecnologia_prod_eps').val();
+      var mostrarNacionalSolo = !zonaSeleccionada && !tecnologiaSeleccionada; // Verifica si ambos filtros están vacíos
 
-  $(document).off('change', '#mes_inicio_eps, #mes_termino_eps, #zona_prod_eps, #tecnologia_prod_eps').on('change', '#mes_inicio_eps, #mes_termino_eps, #zona_prod_eps, #tecnologia_prod_eps', function (event) {
-    if ($(this).attr('id') === 'zona_prod_eps') {
-      if ($(this).val() === "NORTE") {
-        $(".contenedor_sur").hide();
-        $(".contenedor_nacional").hide();
-        $(".contenedor_norte").show();
-      } else if ($(this).val() === "SUR") {
-        $(".contenedor_norte").hide();
-        $(".contenedor_nacional").hide();
-        $(".contenedor_sur").show();
-      } else {
-        $(".contenedor_norte").show();
-        $(".contenedor_sur").show();
-        $(".contenedor_nacional").show();
-      }
+      // Itera sobre cada contenedor de gráfico
+      $('.contenedor_graficos .graff').each(function () {
+          var titulo = $(this).find('.titulo_grafico').text().toLowerCase();
+          var mostrar = true;
+
+          // Si ambos filtros están vacíos, solo mostrar gráficos con "nacional" en el título
+          if (mostrarNacionalSolo) {
+              mostrar = titulo.includes('nacional');
+          } else {
+              // Verifica si el gráfico coincide con la zona seleccionada
+              if (zonaSeleccionada && !titulo.includes(zonaSeleccionada.toLowerCase())) {
+                  mostrar = false;
+              }
+
+              // Verifica si el gráfico coincide con la tecnología seleccionada
+              if (tecnologiaSeleccionada && !titulo.includes(tecnologiaSeleccionada.toLowerCase())) {
+                  mostrar = false;
+              }
+          }
+
+          // Muestra u oculta el contenedor y el gráfico según corresponda
+          if (mostrar) {
+              $(this).show().css('display', 'flex'); // Asegúrate de que el contenedor se muestre como flex
+          } else {
+              $(this).hide();
+          }
+      });
+
+      cargarGraficoEps()
     }
-  cargarGraficoEps();
-});
 
+    // Asigna la función a los eventos de cambio de los selectores
+    $('#zona_prod_eps, #tecnologia_prod_eps').on('change', filtrarGraficos);
 
+    // Ejecuta la función al cargar la página para aplicar el filtro inicial
+    filtrarGraficos();
+    cargarGraficoEps()
 
 </script>
 
@@ -217,14 +240,19 @@
   <div class="col-12 col-lg-2">
     <div class="form-group">
     <select id="zona_prod_eps" name="zona_prod_eps" class="custom-select custom-select-sm">
-      <option value="" selected>Zona | Todas</option>
-      <?php 
-        foreach($zonas as $z){
-          ?>
-           <option value="<?php echo $z["zona"]?>"><?php echo $z["zona"]?></option>
-          <?php
-        }
-      ?>
+      <option value="">Zona grafico | Nacional</option>
+      <option value="norte" >Norte</option>
+      <option value="sur" >Sur</option>
+    </select>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-2">
+    <div class="form-group">
+    <select id="tecnologia_prod_eps" name="tecnologia_prod_eps" class="custom-select custom-select-sm">
+      <option value="">Tecnología | Ambas</option>
+      <option value="hfc">HFC</option>
+      <option value="ftth">FTTH</option>
     </select>
     </div>
   </div>
@@ -242,178 +270,212 @@
    
 </div>   
 
-<div style="text-align: center;;">
+<!-- <div style="text-align: center;;">
   <i id="load" class="fa-solid fa-circle-notch fa-spin fa-8x" style="color: #1A56DB; opacity: .4;margin-top:250px"></i>
 </div>
+ -->
+  <div class="mt-2 contenedor_graficos">
 
-<div class="body">
-  <div class="form-row mt-2 " id="contenedor_graficos">
-
-   <!--  <div class="contenedor_nacional">
-      <div class="form-row"> -->
-       
-        <div class="col-12 col-lg-6 contenedor_nacional">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Productividad nacional X EPS</p>
-               <canvas class="canvas "  id="productividadnacional"></canvas>
+      <div class="contenedor_nacional 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+            <div class="card graff">
+                  <div class="card-body">
+                      <p class="titulo_grafico">Productividad nacional X EPS</p>
+                      <canvas class="canvas" id="productividadnacional" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 contenedor_nacional">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Calidad nacional X EPS</p>
-              <canvas id="calidadnacional"></canvas>
+            
+            <div class="col-6">
+              <div class="card graff">
+                <div class="card-body">
+                    <p class="titulo_grafico">Calidad nacional X EPS</p>
+                    <canvas class="canvas" id="calidadnacional" style="width:100%!important;"></canvas>
+                </div>
+              </div>
             </div>
-          </div>
+            
         </div>
+      </div>
 
-        <div class="col-12 col-lg-6 mt-2 contenedor_nacional">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Productividad HFC X EPS</p>
-               <canvas class="canvas "  id="productividadHFC"></canvas>
+      <div class="contenedor_nacional 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+            <div class="card graff">
+                  <div class="card-body">
+                  <p class="titulo_grafico">Productividad HFC X EPS</p>
+                  <canvas class="canvas" id="productividadHFC" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_nacional">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Calidad HFC X EPS</p>
-              <canvas id="calidadHFC"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_nacional">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Productividad FTTH X EPS</p>
-               <canvas class="canvas "  id="productividadFTTH"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_nacional">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Calidad FTTH X EPS</p>
-              <canvas id="calidadFTTH"></canvas>
-            </div>
-          </div>
-        </div>
- 
-        <div class="col-12 col-lg-6 contenedor_norte">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Productividad norte X EPS</p>
-               <canvas class="canvas "  id="productividadnor"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 contenedor_norte">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Calidad norte X EPS</p>
-              <canvas id="calidadnor"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_norte">
-          <div class="card">
-            <div class="col-12">
-                <p class="titulo_grafico">Productividad HFC norte X EPS</p>
-                 <canvas class="canvas "  id="productividadHFCnor"></canvas>
+            
+            <div class="col-6">
+              <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad HFC X EPS</p>
+                <canvas class="canvas" id="calidadHFC" style="width:100%!important;"></canvas>
+                </div>
               </div>
             </div>
         </div>
+      </div>
 
-        <div class="col-12 col-lg-6 mt-2 contenedor_norte">
-          <div class="card">
-            <div class="col-12">
-                <p class="titulo_grafico">Calidad HFC norte X EPS</p>
-                <canvas id="calidadHFCnor"></canvas>
+
+      <div class="contenedor_nacional 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+            <div class="card graff">
+                  <div class="card-body">
+                  <p class="titulo_grafico">Productividad FTTH X EPS</p>
+                  <canvas class="canvas" id="productividadFTTH" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad FTTH X EPS</p>
+                <canvas class="canvas" id="calidadFTTH" style="width:100%!important;"></canvas>
+                </div>
               </div>
             </div>
         </div>
+      </div>
 
-        <div class="col-12 col-lg-6 mt-2 contenedor_norte">
-          <div class="card">
-            <div class="col-12">
-                <p class="titulo_grafico">Productividad FTTH norte X EPS</p>
-                 <canvas class="canvas "  id="productividadFTTHnor"></canvas>
-              </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_norte">
-          <div class="card">
-            <div class="col-12">
-                <p class="titulo_grafico">Calidad FTTH norte X EPS</p>
-                <canvas id="calidadFTTHnor"></canvas>
-              </div>
-            </div>
-        </div>
   
- 
-        <div class="col-12 col-lg-6 contenedor_sur">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Productividad  sur X EPS</p>
-               <canvas class="canvas "  id="productividadsur"></canvas>
+      <div class="contenedor_norte 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+            <div class="card graff">
+                  <div class="card-body">
+                  <p class="titulo_grafico">Productividad norte X EPS</p>
+                  <canvas class="canvas" id="productividadnor" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
             </div>
-          </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad norte X EPS</p>
+                <canvas class="canvas" id="calidadnor" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
         </div>
+      </div>
+      
+      <div class="contenedor_norte 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad HFC norte X EPS</p>
+                  <canvas class="canvas" id="productividadHFCnor" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad HFC norte X EPS</p>
+                <canvas class="canvas" id="calidadHFCnor" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
 
-        <div class="col-12 col-lg-6 contenedor_sur">
-          <div class="card">
-            <div class="col-12">
+      <div class="contenedor_norte 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad FTTH norte X EPS</p>
+                  <canvas class="canvas" id="productividadFTTHnor" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+              <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad FTTH norte X EPS</p>
+                <canvas class="canvas" id="calidadFTTHnor" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad  sur X EPS</p>
+                  <canvas class="canvas" id="productividadsur" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
                 <p class="titulo_grafico">Calidad  sur X EPS</p>
-                <canvas id="calidadsur"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_sur">
-          <div class="card">
-            <div class="col-12">
-                <p class="titulo_grafico">Productividad HFC sur X EPS</p>
-                 <canvas class="canvas "  id="productividadHFCsur"></canvas>
+                <canvas class="canvas" id="calidadsur" style="width:100%!important;"></canvas>
+                </div>
               </div>
             </div>
         </div>
+      </div>
 
-        <div class="col-12 col-lg-6 mt-2 contenedor_sur">
-          <div class="card">
-            <div class="col-12">
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+            <div class="card graff">
+                  <div class="card-body">
+                  <p class="titulo_grafico">Productividad HFC sur X EPS</p>
+                  <canvas class="canvas" id="productividadHFCsur" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
                 <p class="titulo_grafico">Calidad HFC sur X EPS</p>
-                <canvas id="calidadHFCsur"></canvas>
+                <canvas class="canvas" id="calidadHFCsur" style="width:100%!important;"></canvas>
+                </div>
               </div>
             </div>
         </div>
-
-        <div class="col-12 col-lg-6 mt-2 contenedor_sur">
-          <div class="card">
-            <div class="col-12">
-                <p class="titulo_grafico">Productividad FTTH sur X EPS</p>
-                 <canvas class="canvas "  id="productividadFTTHsur"></canvas>
+      </div>
+       
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad FTTH sur X EPS</p>
+                  <canvas class="canvas" id="productividadFTTHsur" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad FTTH sur X EPS</p>
+                <canvas class="canvas" id="calidadFTTHsur" style="width:100%!important;"></canvas>
+                </div>
               </div>
             </div>
         </div>
+      </div>
 
-        <div class="col-12 col-lg-6 mt-2 contenedor_sur">
-          <div class="card">
-            <div class="col-12">
-              <p class="titulo_grafico">Calidad FTTH sur X EPS</p>
-              <canvas id="calidadFTTHsur"></canvas>
-            </div>
-          </div>
-        </div>
      
   </div>
-</div>
