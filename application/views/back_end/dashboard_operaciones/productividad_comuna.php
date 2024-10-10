@@ -249,6 +249,23 @@
 
   <div class="col-12 col-lg-2">
     <div class="form-group">
+    <select id="zona_x_comuna" name="zona_x_comuna" class="custom-select custom-select-sm">
+      <option value="">Seleccione zona</option>
+      <option value="ZNOR">Norte</option>
+      <option value="ZSUR">Sur</option>
+      <!-- <?php 
+        foreach($zonas as $z){
+          ?>
+           <option value="<?php echo $z["zona"]?>"><?php echo $z["zona"]?></option>
+          <?php
+        }
+      ?> -->
+    </select>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-2">
+    <div class="form-group">
     <select id="comuna_x_comuna" name="comuna_x_comuna" class="custom-select custom-select-sm">
       <option value="">Seleccione comuna</option>
       <?php 
@@ -262,20 +279,7 @@
     </div>
   </div>
 
-  <div class="col-12 col-lg-2">
-    <div class="form-group">
-    <select id="zona_x_comuna" name="zona_x_comuna" class="custom-select custom-select-sm">
-      <option value="">Seleccione zona</option>
-      <?php 
-        foreach($zonas as $z){
-          ?>
-           <option value="<?php echo $z["zona"]?>"><?php echo $z["zona"]?></option>
-          <?php
-        }
-      ?>
-    </select>
-    </div>
-  </div>
+ 
 
   <div class="col-12 col-lg-2">
     <div class="form-group">
