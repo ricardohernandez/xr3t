@@ -309,7 +309,7 @@
             gridlines: {color:'#808080', count:0},
             viewWindowMode:'explicit',
             viewWindow: {
-              min: 3,
+              min: 2,
               max: 6
             },
           },

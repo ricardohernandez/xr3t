@@ -207,7 +207,7 @@
                     $('#modal_ingreso_reportes').modal("toggle");
                 }
 
-            },timeout:235000
+            },timeout:635000
           }); 
         return false; 
     });

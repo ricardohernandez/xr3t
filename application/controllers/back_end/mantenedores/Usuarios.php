@@ -319,8 +319,8 @@ class Usuarios extends CI_Controller {
 			if($this->input->is_ajax_request()){
 				$this->checkLogin();
 				$hash_usuario=$this->security->xss_clean(strip_tags($this->input->post("hash_usuario")));
-				$nombres=$this->security->xss_clean(strip_tags($this->input->post("nombres")));
-				$apellidos=$this->security->xss_clean(strip_tags($this->input->post("apellidos")));
+				$nombres=$this->security->xss_clean(strip_tags(trim($this->input->post("nombres"))));
+				$apellidos=$this->security->xss_clean(strip_tags(trim($this->input->post("apellidos"))));
 				$empresa=$this->security->xss_clean(strip_tags($this->input->post("empresa")));
 				$rut_format=$this->security->xss_clean(strip_tags($this->input->post("rut")));
 				$rut=str_replace('.', '', $rut_format);
