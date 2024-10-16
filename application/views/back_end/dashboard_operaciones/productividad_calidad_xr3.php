@@ -396,7 +396,7 @@
         bottom: 40,
         top: 40,
       },
-      height: 430,
+      height: 600,
       hAxis: {
         title: '',
         minValue: 0,
@@ -553,7 +553,7 @@
             gridlines: {color:'#808080', count:0},
             viewWindowMode:'explicit',
             viewWindow: {
-              min: 3,
+              min: 2,
               max: 6
             },
           },
@@ -562,7 +562,7 @@
             textStyle:{color: '#808080',bold:false,fontSize: 12},
               gridlines: {color:'#808080', count:0},
               viewWindow: {
-                min: 3,
+                min: 2,
                 max: 6
               },
             },
@@ -572,7 +572,7 @@
             textStyle:{color: '#808080',bold:false,fontSize: 12},
               gridlines: {color:'#808080', count:0},
               viewWindow: {
-                min: 3,
+                min: 2,
                 max: 10
               },
             }

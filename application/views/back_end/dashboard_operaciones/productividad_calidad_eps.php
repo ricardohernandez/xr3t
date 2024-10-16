@@ -9,14 +9,16 @@
 
   .canvas {
     width: 100%;
-    height: 100%;
+    height: 100%; 
     display: block;
   }
 
-
+  
  </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
 <script>
   
   const base_url = "<?php echo base_url() ?>"
@@ -78,38 +80,13 @@
   });
   }
 
-  function contieneElementoMeta(array) {
-    for (let i = 0; i < array.length; i++) {
-      if (array[i].includes("Meta")) {
-        return true;  
-      }
-    }
-    return false;
-  }
-
-  
-  function contieneElementoCalidad(array) {
-    for (let i = 0; i < array.length; i++) {
-      if (array[i].includes("calidad")) {
-        return true;  
-      }
-    }
-    return false;
-  }
-
-  function contieneElementoProd(array) {
-    for (let i = 0; i < array.length; i++) {
-      if (array[i].includes("prod")) {
-        return true;  
-      }
-    }
-    return false;
-  }
-
-  function crearGraficoEps(divId, datos, tipoGrafico){
-
+  function crearGraficoEps(divId, datos, tipoGrafico, altura = 200) { // 'altura' es un parámetro opcional
     var ctx = document.getElementById(divId);
-    largo = datos[1].length
+
+    // Establecer la altura del canvas
+    ctx.height = altura;
+
+    largo = datos[1].length;
     tipo = datos[1][largo-1];
 
     const existingChart = Chart.getChart(ctx);
@@ -119,61 +96,76 @@
     const labels = datos.slice(1).map(row => row[0]);
     const datasets = [];
 
-
     for (let i = 1; i < datos[0].length; i++) {
         const datasetLabel = datos[0][i];
         const datasetData = datos.slice(1).map(row => row[i]);
-      if(tipo == "prod"){
-          datasets.push({
-            label: datasetLabel,
-            data: datasetData.map(parseFloat),
-            borderWidth: 1,
-            type: 'line',
-          });
-      }
-      else{
-        if(datasetLabel != "Meta"){
-          datasets.push({
-            label: datasetLabel,
-            data: datasetData.map(parseFloat),
-            borderWidth: 1,
-            type: 'bar',
-          });
+        if (tipo == "prod") {
+            datasets.push({
+                label: datasetLabel,
+                data: datasetData.map(parseFloat),
+                borderWidth: 1,
+                type: 'line',
+            });
+        } else {
+            if (datasetLabel != "Meta") {
+                datasets.push({
+                    label: datasetLabel,
+                    data: datasetData.map(parseFloat),
+                    borderWidth: 1,
+                    type: 'bar',
+                });
+            } else {
+                datasets.push({
+                    label: datasetLabel,
+                    data: datasetData.map(parseFloat),
+                    borderWidth: 1,
+                    type: 'line',
+                });
+            }
         }
-        else{
-          datasets.push({
-            label: datasetLabel,
-            data: datasetData.map(parseFloat),
-            borderWidth: 1,
-            type: 'line',
-          });
-        }
-      }
     }
 
+    // Determinar valores dinámicos para min y max basados en el tipo de gráfico
+    const min = tipoGrafico === "line" ? 2 : 0;
+    const max = tipoGrafico === "line" ? 6 : 10;
+
     new Chart(ctx, {
-      type: tipoGrafico,
-      data: {
-        labels: labels,
-        datasets: datasets,
-      },
-      options: {
-        scales: {
-          y:{
-            grid:{
-              display: false
-            },
-          },
-          x:{
-            grid:{
-              display: false
-            },
-          },
+        type: tipoGrafico,
+        data: {
+            labels: labels,
+            datasets: datasets,
         },
-      }
+        options: {
+            scales: {
+                y: {
+                    min: min,
+                    max: max,
+                    grid: {
+                        display: false
+                    },
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                },
+            },
+            plugins: {
+                datalabels: {
+                    display: true,
+                    color: '#808080',
+                    anchor: 'end',
+                    align: 'top',
+                    font: {
+                        weight: 'bold'
+                    }
+                }
+            }
+        },
+        plugins: [ChartDataLabels]
     });
-  }
-  
+}
+
   
   function filtrarGraficos() {
       // Obtén los valores seleccionados en los filtros
