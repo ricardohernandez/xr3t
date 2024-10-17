@@ -80,7 +80,7 @@
   });
   }
 
-  function crearGraficoEps(divId, datos, tipoGrafico, altura = 200) { // 'altura' es un parámetro opcional
+  function crearGraficoEps(divId, datos, tipoGrafico, altura = 180) { // 'altura' es un parámetro opcional
     var ctx = document.getElementById(divId);
 
     // Establecer la altura del canvas
@@ -136,6 +136,8 @@
             datasets: datasets,
         },
         options: {
+            animation: false, // Desactivar la animación
+
             scales: {
                 y: {
                     min: min,

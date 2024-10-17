@@ -396,7 +396,7 @@
         bottom: 40,
         top: 40,
       },
-      height: 600,
+      height: 440,
       hAxis: {
         title: '',
         minValue: 0,
