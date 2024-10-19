@@ -96,6 +96,7 @@
             }
           },
           { "data": "nivel" ,"class":"margen-td centered"},
+          { "data": "zona" ,"class":"margen-td centered"},
           { "data": "indicador" ,"class":"margen-td centered"},
           { "data": "meta_actual" ,"class":"margen-td centered"},
           { "data": "meta_anterior" ,"class":"margen-td centered"},
@@ -187,7 +188,7 @@
                   $(".btn_guardar_metas_igt").attr("disabled", false);
                   $(".cierra_modal_metas_igt").attr("disabled", false);
 
-                  $.notify("Datos ingresados correctamente.", {
+                  $.notify(data.msg, {
                     className:'success',
                     globalPosition: 'top right',
                     autoHideDelay:5000,
@@ -260,6 +261,7 @@
           if(data.res=="ok"){
             for(dato in data.datos){
               $("#nivel  option[value='"+data.datos[dato].id_nivel+"'").prop("selected", true);
+              $("#zona  option[value='"+data.datos[dato].zona+"'").prop("selected", true);
               $("#indicador  option[value='"+data.datos[dato].id_indicador+"'").prop("selected", true);
               $("#meta_actual").val(data.datos[dato].meta_actual);
               $("#meta_anterior").val(data.datos[dato].meta_anterior);
@@ -329,6 +331,7 @@
           <tr>    
             <th class="centered" style="width: 50px;">Acciones</th>   
             <th class="centered">Nivel</th>   
+            <th class="centered">Zona</th> 
             <th class="centered">Indicador</th> 
             <th class="centered">Meta actual</th>   
             <th class="centered">Meta anterior</th>   
@@ -384,6 +387,20 @@
       			              <?php
       			            }
       			          ?>
+      			        </select>
+      			      </div>
+      			    </div>
+      			  </div>
+
+              <div class="col-lg-12">               
+      			    <label for="colFormLabelSm" class="col-sm-12 col-form-label col-form-label-sm">Zona</label>
+      			    <div class="form-group">
+      			     <div class="input-group mb-3">
+      			        <select id="zona" name="zona" class="custom-select custom-select-sm">
+      			        <option value="" selected>Seleccione...</option>
+                    <option value="sur">Zona Sur</option>
+                    <option value="norte">Zona Norte</option>
+                    <option value="metro">Zona Metro</option>
       			        </select>
       			      </div>
       			    </div>

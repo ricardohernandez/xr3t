@@ -87,9 +87,21 @@ class MetasIgtmodel extends CI_Model {
 		return $res->result_array();
 	}
 
-	public function existeMeta($hash,$nivel,$indicador){
+	public function existeMeta($nivel,$indicador,$zona){
+		$this->db->where('id_nivel', $nivel);
+		$this->db->where('id_indicador', $indicador);
+		$this->db->where('zona', $zona);
+		$res = $this->db->get('usuarios_tecnicos_niveles_metas');
+		if($res->num_rows()>0){
+			return TRUE;
+		}
+		return FALSE;
+	}
+
+	public function existeMetaMod($hash,$nivel,$indicador,$zona){
 		$this->db->where('un.id_nivel', $nivel);
 		$this->db->where('un.id_indicador', $indicador);
+		$this->db->where('zona', $zona);
 		$this->db->where('sha1(un.id)<>', $hash);
 		$res = $this->db->get('usuarios_tecnicos_niveles_metas un');
 		if($res->num_rows()>0){

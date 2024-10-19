@@ -69,38 +69,44 @@ class MetasIgt extends CI_Controller {
 			$hash_metas_igt=$this->security->xss_clean(strip_tags($this->input->post("hash_metas_igt")));
 			$nivel=$this->security->xss_clean(strip_tags($this->input->post("nivel")));
 			$indicador=$this->security->xss_clean(strip_tags($this->input->post("indicador")));
+			$zona=$this->security->xss_clean(strip_tags($this->input->post("zona")));
 			$meta_actual=$this->security->xss_clean(strip_tags($this->input->post("meta_actual")));
 			$meta_anterior=$this->security->xss_clean(strip_tags($this->input->post("meta_anterior")));
-
+			
 			if ($this->form_validation->run("formMetasIgt") == FALSE){
 				echo json_encode(array('res'=>"error", 'msg' => strip_tags(validation_errors())));exit;
 			}else{	
 
 				$data=array("id_nivel"=>$nivel,
 					"id_indicador"=>$indicador,
+					"zona"=>$zona,
 					"meta_actual"=>$meta_actual,
 					"meta_anterior"=>$meta_anterior
 				);	
 
 				if($hash_metas_igt==""){
 
+					if($this->MetasIgtmodel->existeMeta($nivel,$indicador,$zona)){
+						echo json_encode(array('res'=>"error", 'msg' => 'Ya existe la meta para esta zona y nivel.'));exit;
+					}
+
 					$id=$this->MetasIgtmodel->formMetasIgt($data);
 					if($id!=FALSE){
-						echo json_encode(array('res'=>"ok", 'msg' => MOD_MSG));exit;
+						echo json_encode(array('res'=>"ok", 'msg' => OK_MSG));exit;
 					}else{
-						echo json_encode(array('res'=>"ok", 'msg' => MOD_MSG));exit;
+						echo json_encode(array('res'=>"error", 'msg' => ERROR_MSG));exit;
 					}
 					
 				}else{
 
-					if($this->MetasIgtmodel->existeMeta($hash_metas_igt,$nivel,$indicador)){
+					if($this->MetasIgtmodel->existeMetaMod($hash_metas_igt,$nivel,$indicador,$zona)){
 						echo json_encode(array('res'=>"error", 'msg' => "Ya existe un registro para este nivel e indicador."));exit;
 					}
 
 					if($this->MetasIgtmodel->actualizarMetasIgt($hash_metas_igt,$data)){
 						echo json_encode(array('res'=>"ok", 'msg' => MOD_MSG));exit;
 					}else{
-						echo json_encode(array('res'=>"ok",  'msg' => MOD_MSG));exit;
+						echo json_encode(array('res'=>"error",  'msg' => ERROR_MSG));exit;
 					}
 				}
     		}	
