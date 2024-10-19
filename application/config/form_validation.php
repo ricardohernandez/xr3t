@@ -474,7 +474,16 @@ $config = array(
 
                      'rules'   => 'trim|required'
 
-                    )
+                    ) ,  
+               array(
+
+                        'field'   => 'zona',
+   
+                        'label'   => 'Zona',
+   
+                        'rules'   => 'trim|required'
+   
+                       )
 
             ),
 
