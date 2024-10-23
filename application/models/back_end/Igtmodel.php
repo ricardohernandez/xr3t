@@ -402,7 +402,7 @@ class Igtmodel extends CI_Model {
 
 		public function dataInfracciones($mes,$anio,$rut){
 			$this->db->select("
-  				FORMAT(COUNT(*), 0) as infracciones,
+  				COUNT(*) as infracciones,
 			");
 			$this->db->where('f.rut', $rut);
 			$this->db->where('MONTH(fecha)', $mes);
@@ -411,6 +411,7 @@ class Igtmodel extends CI_Model {
 			
 			if($res->num_rows()>0){
 				foreach($res->result_array() as $key){
+
 					$temp = array();
 					$temp[] = array("Label","Value"); 
 					$temp[] = array("",(float)$key["infracciones"]); 
@@ -444,6 +445,32 @@ class Igtmodel extends CI_Model {
 			}
 		}
 
+		public function listaInfracciones($mes,$anio,$rut){
+			$this->db->select("
+				sha1(f.id) as hash,
+				f.*,
+
+				(SELECT c.nombre_chofer 
+				FROM flota_combustible as c 
+				WHERE c.patente = f.patente 
+				ORDER BY c.fecha,c.hora DESC 
+				LIMIT 1) as nombre_chofer,
+
+				(SELECT c.rut_chofer 
+				FROM flota_combustible as c 
+				WHERE c.patente = f.patente 
+				ORDER BY c.fecha,c.hora DESC 
+				LIMIT 1) as rut
+			");	
+
+			$this->db->where('f.rut', $rut);
+			$this->db->where('MONTH(f.fecha)', $mes);
+			$this->db->where('YEAR(f.fecha)', $anio);
+
+			$this->db->order_by('v_max', 'desc');
+			$res=$this->db->get('flota_gps as f');
+			return $res->result_array();
+		}
 
 		public function getDataAst($desde,$hasta,$trabajador){
 			$desde_str= date('d-m', strtotime($desde));

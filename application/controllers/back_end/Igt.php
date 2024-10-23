@@ -730,7 +730,20 @@ class Igt extends CI_Controller {
 
 			echo json_encode($this->Igtmodel->listaMax($mes,$anio,$rut_guion));
 		}	
+		
+		public function listaInfracciones(){
+			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
+			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
+			$perfil_tecnico = $this->Igtmodel->getPerfilTecnico($trabajador);
 
+			$rut_guion = substr_replace($trabajador, '-', -1, 0);
+			$fecha = getPeriodo($periodo);
+			$date = new DateTime($fecha);
+			$mes = $date->format('m'); // Obtener el mes
+			$anio = $date->format('Y'); // Obtener el año
+			
+			echo json_encode($this->Igtmodel->listaInfracciones($mes,$anio,$rut_guion));
+		}	
 
 
 	/*******CALIDAD*******/
