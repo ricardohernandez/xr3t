@@ -106,6 +106,8 @@
     const r="<?php echo $this->session->userdata('rut'); ?>";
     const base = "<?php echo base_url() ?>";
     const base_url = "<?php echo base_url() ?>";
+
+
     $.getJSON(base + "listaTrabajadoresIGT", { jefe : $("#jefe_det").val() } , function(data) {
        response = data;
        }).done(function() {
@@ -130,7 +132,7 @@
      
       setTimeout( function () {
         $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
-      }, 500 );
+      }, 1500 );
     }
 
     function proyectoUsuario(){
@@ -420,6 +422,41 @@
               $(".asistencia").hide()
             }
 
+
+            if(json.hasOwnProperty("data_infracciones") && json.data_infracciones.data!=false){
+
+              $("#data_infracciones").text(json.data_dias_hfc.data).show()
+              $(".data_infracciones").show()
+
+              var data_dias = google.visualization.arrayToDataTable(json.data_infracciones.data);
+
+              var options = {
+                height: 130,
+                min: 0,
+                max: json.data_infracciones.meta,
+                redFrom:0,
+                redTo:0,
+                yellowFrom:0,
+                yellowTo: json.data_infracciones.meta,
+                greenFrom: json.data_infracciones.meta,
+                greenTo:json.data_infracciones.meta+1,
+                minorTicks: 5,
+              };
+
+              const value = json.data_infracciones.data[1][1]
+              const meta = json.data_infracciones.meta
+
+              $(".meta_infracciones_green").html(`${value} <i class="fa-solid "></i>`).show()
+
+              var chart = new google.visualization.Gauge(document.getElementById('grafico_infracciones'));
+              chart.draw(data_dias, options);
+
+              $(".infracciones").show()
+
+            }else{
+                $(".infracciones").hide()
+            }
+
           // GRAFICO CALIDAD HFC 
 
             if(json.hasOwnProperty("data_calidad_hfc") && json.data_calidad_hfc.meta!="0"){
@@ -574,7 +611,7 @@
 
           // CALIDAD HFC
 
-            if(json.hasOwnProperty("data_calidad_hfc_periodos")){
+            /* if(json.hasOwnProperty("data_calidad_hfc_periodos")){
 
               $("#graficoHFC").show()
               $(".graficoHFC").show()
@@ -726,11 +763,11 @@
             }else{
               $(".graficoHFC").show()
               $("#graficoHFC").html("<span class='title_section p-3'>No aplica</span>").show()
-            }
+            } */
 
           // CALIDAD FTTH
 
-            if(json.hasOwnProperty("data_calidad_ftth_periodos")){
+           /*  if(json.hasOwnProperty("data_calidad_ftth_periodos")){
 
               $("#graficoFTTH").show()
               $(".graficoFTTH").show()
@@ -883,7 +920,7 @@
             }else{
               $(".graficoFTTH").show()
               $("#graficoFTTH").html("<span class='title_section p-3'>No aplica</span>").show()
-            }
+            } */
 
           // PRODUCTIVIDAD DIARIO
 
@@ -1292,26 +1329,17 @@
           lista_detalle_productividad.ajax.reload()
           lista_detalle_ots_drive.ajax.reload()
           lista_dtv.ajax.reload()
+          lista_max.ajax.reload()
       }
     }); 
 
-    $(document).off('change', '#trabajadores').on('change', '#trabajadores', function(event) {
-      if($("#trabajadores").val()!=""){
-        dataGraficosIgt()
-        proyectoUsuario()
-          lista_detalle_calidad.ajax.reload()
-          lista_detalle_productividad.ajax.reload()
-          lista_detalle_ots_drive.ajax.reload()
-          lista_dtv.ajax.reload()
-
-      }
-    }); 
+   
 
     /*****CALIDAD*****/   
         var lista_detalle_calidad = $('#lista_detalle_calidad').DataTable({
          "aaSorting" : [[4,"desc"]],
          "responsive":false,
-         "scrollY": "162",
+         "scrollY": "208px",
          "scrollX": true,
          "sAjaxDataProp": "result",        
          "bDeferRender": true,
@@ -1439,7 +1467,7 @@
       var lista_detalle_productividad = $('#lista_detalle_productividad').DataTable({
        "aaSorting" : [[1,"desc"]],
        "responsive":false,
-       "scrollY": "200",
+       "scrollY": "248px",
        "scrollX": true,
        "sAjaxDataProp": "result",        
        "bDeferRender": true,
@@ -1598,12 +1626,7 @@
             var desde_anterior="<?php echo $desde_anterior_prod; ?>"
             var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
             var periodo =$("#periodo_detalle").val()
-
-           /* if(periodo=="actual"){
-              $("#fecha_f").val(`${desde_actual.substring(0,5)} - ${hasta_actual.substring(0,5)}`);
-            }else if(periodo=="anterior"){
-              $("#fecha_f").val(`${desde_actual.substring(0,5)} - ${hasta_actual.substring(0,5)}`);
-            }*/
+ 
 
             if($("#trabajadores").val()!=""){
               return json
@@ -1892,8 +1915,90 @@
         }
       }, 4000 ); 
 
+     
+    /*****DETALLE ODOMETRO*****/   
+
+      var lista_max = $('#lista_max').DataTable({
+       "aaSorting" : [[1,"desc"]],
+       "responsive":false,
+       "scrollY": "248px",
+       "scrollX": true,
+       "sAjaxDataProp": "result",        
+       "bDeferRender": true,
+       "select" : true,
+        "ajax": {
+          "dataSrc": function (json) {
+
+            var desde_actual="<?php echo $desde_actual_prod; ?>"
+            var hasta_actual="<?php echo $hasta_actual_prod; ?>"
+            var desde_anterior="<?php echo $desde_anterior_prod; ?>"
+            var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
+            var periodo =$("#periodo_detalle").val()
+            if($("#trabajadores").val()!=""){
+              return json
+            }else{
+              return false
+            }
+           
+          },       
+          data: function(param){
+            param.periodo = $("#periodo_detalle").val();
+            param.jefe = $("#jefe_det").val();
+            if(perfil==4){
+              param.trabajador = $("#trabajador").val();
+            }else{
+              param.trabajador = $("#trabajadores").val();
+            }
+          },
+          "url":"<?php echo base_url();?>listaMaxIgt",
+
+        },    
+
+        "columns": [
+            { "data": "patente" ,"class":"margen-td centered"},
+            { "data": "fecha" ,"class":"margen-td centered"},
+            { "data": "hora" ,"class":"margen-td centered"},
+            { "data": "max" ,"class":"margen-td centered"},
+            { "data": "carga" ,"class":"margen-td centered"},
+          ],
+        });
+    
+        setTimeout( function () {
+          var lista_max = $.fn.dataTable.fnTables(true);
+          if (lista_max.length > 0 ) {
+              $(lista_max).dataTable().fnAdjustColumnSizing();
+        }}, 200 ); 
+
+        setTimeout( function () {
+          var lista_max = $.fn.dataTable.fnTables(true);
+          if (lista_max.length > 0 ) {
+              $(lista_max).dataTable().fnAdjustColumnSizing();
+        }}, 2000 ); 
+
+        setTimeout( function () {
+          var lista_max = $.fn.dataTable.fnTables(true);
+          if (lista_max.length > 0 ) {
+              $( lista_max).dataTable().fnAdjustColumnSizing();
+          }
+        }, 4000 ); 
+
+
       actualizacionProductividad()
       proyectoUsuario()
+
+      $(document).off('change', '#trabajadores').on('change', '#trabajadores', function(event) {
+      if($("#trabajadores").val()!=""){
+        dataGraficosIgt()
+        proyectoUsuario()
+          lista_detalle_calidad.ajax.reload()
+          lista_detalle_productividad.ajax.reload()
+          lista_detalle_ots_drive.ajax.reload()
+          lista_dtv.ajax.reload()
+          lista_max.ajax.reload()
+      }
+    }); 
+
+
   })  
 </script>
 
@@ -2157,6 +2262,21 @@
         </div>
       </div>
 
+      <div class="col-6 col-lg infracciones mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            N° Infracciones <span class="meta_infracciones"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_infracciones" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_infracciones_green " style="display: none;"></span> 
+            <span class="meta_infracciones_red red2" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
 
       <div class="col-6 col-lg declaracion_ot mb-2">
         <div class="card text-center">
@@ -2335,26 +2455,48 @@
 
           <div class="col-12 col-lg-6">
             <div class="card">
+              <div class="card-header card_dash" style="padding:0.65rem 0.5rem !important;">
+                <div class="form-row">
+                  <div class="col-12 col-lg-4">
+                    <span class="title_section">Detalle Odómetros</span>
+                  </div>
+                </div>
+              </div>
               <div class="form-row">
-                
-                <div class="col-lg-6 graficoHFC">
+                <div class="col-lg-12 px-3">
+                <table id="lista_max" class="table table-striped table-hover table-bordered dt-responsive nowrap" style="width:100%">
+                    <thead>
+                      <tr>    
+                        <th class="centered">Patente</th> 
+                        <th class="centered">Fecha de carga</th> 
+                        <th class="centered">Hora de carga</th> 
+                        <th class="centered">Odómetro</th> 
+                        <th class="centered">Carga</th> 
+                      </tr>
+                    </thead>
+                  </table>
+                </div> 
+              </div> 
+            </div> 
+            </div>
+          </div>
+
+                <!-- <div class="col-lg-6 graficoHFC">
                   <div class="card-header card_dash" style="padding:10px!important;">
                     <span class="title_section">Calidad HFC Últimos 3 periodos</span>
                   </div>
                   <div id="graficoHFC"></div>
-                </div>
+                </div> -->
 
-                <div class="col-lg-6 graficoFTTH">
+                <!--   <div class="col-lg-6 graficoFTTH">
                   <div class="card-header card_dash" style="padding:10px!important;">
                     <span class="title_section">Calidad FTTH Últimos 3 periodos</span>
                   </div>
                   <div id="graficoFTTH"></div>
-                </div>
+                </div> -->
 
-              </div>
-            </div>
-          </div>
-        </div>
+          
+         
 
         <div class="form-row p-1">
 

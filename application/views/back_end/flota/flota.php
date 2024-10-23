@@ -151,13 +151,27 @@
       /******* LISTA FLOTA ********/
 
         var lista_flota = $('#lista_flota').DataTable({
-        "responsive":false,
-        "aaSorting" : [[1,"desc"]],
-        "scrollY": "300px",
+        dom: "<'row'<'col-12 'f>>" + // Filtro
+        "<'row'<'col-12 '<'table-responsive't>>>" + 
+        "<'row d-none d-sm-flex '<'col-sm-4'l><'col-sm-4 text-center'i><'col-sm-4'p>>" + 
+        "<'row d-sm-none '<'col-12 text-center'p>>", 
+        "order":[[0,'desc']],
+        "scrollY": "35vh",
         "scrollX": true,
         "sAjaxDataProp": "result",        
         "bDeferRender": true,
-        "bInfo" : false,
+        "iDisplayLength":30, 
+        "paging":true,
+        "lengthChange": true,
+        "lengthMenu": [[5, 15, 30, -1], [5, 15, 30, "Todos"]],
+        info:true,
+        ordering:true,
+        searching:true,
+        bSort: true,
+        bFilter: true,
+        bProcessing: true,
+        pagingType: "simple" , 
+        bAutoWidth: true,
         "select" : true,
         "autoWidth": true,
         // "columnDefs": [{ orderable: false, targets: 0 }  ],
@@ -215,16 +229,30 @@
       /******* LISTA MAX ********/
 
         var lista_max = $('#lista_max').DataTable({
-        "responsive":false,
-        "aaSorting" : [[1,"desc"]],
-        "scrollY": "240px",
-        "scrollX": true,
-        "sAjaxDataProp": "result",        
-        "bDeferRender": true,
-        "bInfo" : false,
-        "select" : true,
-        // "columnDefs": [{ orderable: false, targets: 0 }  ],
-        "ajax": {
+          dom: "<'row'<'col-12 'f>>" + // Filtro
+          "<'row'<'col-12 '<'table-responsive't>>>" + 
+          "<'row d-none d-sm-flex '<'col-sm-4'l><'col-sm-4 text-center'i><'col-sm-4'p>>" + 
+          "<'row d-sm-none '<'col-12 text-center'p>>", 
+          "order":[[1,'desc']],
+          "scrollY": "22vh",
+          "scrollX": true,
+          "sAjaxDataProp": "result",        
+          "bDeferRender": true,
+          "iDisplayLength":30, 
+          "paging":true,
+          "lengthChange": true,
+          "lengthMenu": [[5, 15, 30, -1], [5, 15, 30, "Todos"]],
+          info:true,
+          ordering:true,
+          searching:true,
+          bSort: true,
+          bFilter: true,
+          bProcessing: true,
+          pagingType: "simple" , 
+          bAutoWidth: true,
+          "select" : true,
+          "autoWidth": true,
+         "ajax": {
             "url":"<?php echo base_url();?>listaMax",    
             "dataSrc": function (json) {
               return json;

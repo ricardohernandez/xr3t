@@ -454,6 +454,20 @@ class Igt extends CI_Controller {
 			$data_asistencia = $this->Igtmodel->dataAsistencia(getPeriodo($periodo),$id_tecnico);
 			$array_data["data_asistencia"] = array("data" => $data_asistencia , "meta" => 100);
 
+		
+
+		/***********INFRACCIONES **********************/
+		
+			$rut_guion = substr_replace($rut, '-', -1, 0);
+			$fecha = getPeriodo($periodo);
+
+			$date = new DateTime($fecha);
+			$mes = $date->format('m'); // Obtener el mes
+			$anio = $date->format('Y'); // Obtener el año
+
+			$data_infracciones = $this->Igtmodel->dataInfracciones($mes,$anio,$rut_guion);
+			$array_data["data_infracciones"] = array("data" => $data_infracciones , "meta" => 0);
+
 
 		/***********CALIDAD HFC*********************/
 
@@ -690,7 +704,7 @@ class Igt extends CI_Controller {
 
 		echo json_encode($array_data);
 
-	}
+		}
 
 		public function listaTrabajadoresIGT(){
 			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
@@ -701,6 +715,22 @@ class Igt extends CI_Controller {
 			$rut=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
 	 	    echo $this->Igtmodel->getProyectoTecnicoRut($rut);exit;
 		}
+
+
+		public function listaMax(){
+			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
+			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
+			$perfil_tecnico = $this->Igtmodel->getPerfilTecnico($trabajador);
+			
+			$rut_guion = substr_replace($trabajador, '-', -1, 0);
+			$fecha = getPeriodo($periodo);
+			$date = new DateTime($fecha);
+			$mes = $date->format('m'); // Obtener el mes
+			$anio = $date->format('Y'); // Obtener el año
+
+			echo json_encode($this->Igtmodel->listaMax($mes,$anio,$rut_guion));
+		}	
+
 
 
 	/*******CALIDAD*******/

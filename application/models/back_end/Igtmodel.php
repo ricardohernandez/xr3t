@@ -118,6 +118,7 @@ class Igtmodel extends CI_Model {
 		return FALSE;
 	}
 
+	
 	public function getProyectoTecnico($id){
 		$this->db->select('id_proyecto');
 		$this->db->where('id', $id);
@@ -398,6 +399,52 @@ class Igtmodel extends CI_Model {
 			}
 		}
 
+
+		public function dataInfracciones($mes,$anio,$rut){
+			$this->db->select("
+  				FORMAT(COUNT(*), 0) as infracciones,
+			");
+			$this->db->where('f.rut', $rut);
+			$this->db->where('MONTH(fecha)', $mes);
+			$this->db->where('YEAR(fecha)', $anio);
+			$res=$this->db->get('flota_gps as f');
+			
+			if($res->num_rows()>0){
+				foreach($res->result_array() as $key){
+					$temp = array();
+					$temp[] = array("Label","Value"); 
+					$temp[] = array("",(float)$key["infracciones"]); 
+			    	$filas = $temp;
+		    	}
+		    	return $filas;
+		
+			}else{						
+		    	return FALSE;
+			} 
+		}
+
+		public function listaMax($mes,$anio,$rut){
+			$this->db->select("
+				sha1(f.id) as hash,
+				f.patente,
+				f.fecha,
+				f.hora,
+				f.volumen as carga,
+				FORMAT(f.odometro,0) as max,
+			");
+
+			$this->db->where('f.rut_chofer', $rut);
+			$this->db->where('MONTH(f.fecha)', $mes);
+			$this->db->where('YEAR(f.fecha)', $anio);
+			$res=$this->db->get('flota_combustible as f');
+			if($res->num_rows()>0){
+				return $res->result_array();
+			}else{
+				return FALSE;
+			}
+		}
+
+
 		public function getDataAst($desde,$hasta,$trabajador){
 			$desde_str= date('d-m', strtotime($desde));
 			$hasta_str= date('d-m', strtotime($hasta));
@@ -491,7 +538,9 @@ class Igtmodel extends CI_Model {
 			$res = $this->db->get('tecnicos_indicadores');
 			if($res->num_rows()>0){
 				$row = $res->row_array();
-				return $row["porcentaje_produccion_nftt"];
+				/* return $row["porcentaje_produccion_nftt"]; */
+				return floor($row["porcentaje_produccion_nftt"] * 100) / 100;
+
 			}
 			return FALSE;
 		}
@@ -504,7 +553,7 @@ class Igtmodel extends CI_Model {
 			$res = $this->db->get('tecnicos_indicadores');
 			if($res->num_rows()>0){
 				$row = $res->row_array();
-				return $row["porcentaje_calidad_nftt"];
+				return floor($row["porcentaje_calidad_nftt"] * 100) / 100;
 			}
 			return FALSE;
 		}
@@ -520,7 +569,9 @@ class Igtmodel extends CI_Model {
 				foreach($res->result_array() as $key){
 					$temp = array();
 					$temp[] = array("Label","Value"); 
-					$temp[] = array("",(float)$key["calidad_nftt"]); 
+					/* $temp[] = array("",(float)$key["calidad_nftt"]);  */
+					$temp[] = array("", floor($key["calidad_nftt"] * 100) / 100);
+
 			    	$filas = $temp;
 		    	}
 

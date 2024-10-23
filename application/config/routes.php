@@ -91,7 +91,8 @@
 	$route['getIgtInicio'] = "back_end/igt/getIgtInicio";
 
 	$route['listaDetalleIgt'] = "back_end/igt/listaDetalleIgt";
-
+	$route['listaMaxIgt'] = "back_end/igt/listaMax";
+ 
 	$route['excel_detalle_prod_igt/(:any)/(:any)/(:any)'] = "back_end/igt/excel_detalle_prod_igt/$1/$2/$3";
 
 	$route['listaDetalleOtsDrive'] = "back_end/igt/listaDetalleOtsDrive";
