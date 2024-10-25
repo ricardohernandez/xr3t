@@ -185,7 +185,7 @@ class Inicio extends CI_Controller {
 									$this->session->set_userdata("verificacionJefe","0");	
 								}
 
-								echo json_encode(array("res" => "ok" ,  "tipo" => "ok" , "msg" => "Ingresando al sistema..."));exit;
+								echo json_encode(array("res" => "ok" ,  "tipo" => "ok" , "msg" => "Ingresando al sistema...","perfil"=>$this->session->userdata("id_perfil")));exit;
 							}
 
 						}else{
@@ -219,7 +219,7 @@ class Inicio extends CI_Controller {
 									$this->session->set_userdata("verificacionJefe","0");	
 								}
 
-								echo json_encode(array("res" => "ok" ,  "tipo" => "ok" , "msg" => "Ingresando al sistema..."));exit;
+								echo json_encode(array("res" => "ok" ,  "tipo" => "ok" , "msg" => "Ingresando al sistema...","perfil"=>$this->session->userdata("id_perfil")));exit;
 							}
 
 						}else{

@@ -109,13 +109,13 @@
 
 
     $.getJSON(base + "listaTrabajadoresIGT", { jefe : $("#jefe_det").val() } , function(data) {
-       response = data;
-       }).done(function() {
+      response = data;
+    }).done(function() {
 
       $("#trabajadores").select2({
-         placeholder: 'Seleccione Trabajador | Todos',
-         data: response,
-         width: 'resolve',
+          placeholder: 'Seleccione Trabajador | Todos',
+          data: response,
+          width: 'resolve',
       });
 
       if(perfil==4){
@@ -124,7 +124,6 @@
         $("#trabajadores").select2().val("13414632k").trigger("change");
       }
 
-    
     });
 
     if(perfil==4){
@@ -1319,32 +1318,18 @@
       })
     }
     
-    $(document).off('change', '#periodo_detalle').on('change', '#periodo_detalle', function(event) {
-      if($("#trabajadores").val()!=""){
-        dataGraficosIgt()
-        proyectoUsuario()
-          lista_detalle_calidad.ajax.reload()
-          lista_detalle_productividad.ajax.reload()
-           lista_dtv.ajax.reload()
-           lista_max.ajax.reload()
-           lista_infracciones.ajax.reload()
-           
-      }
-    }); 
-
-   
 
     /*****CALIDAD*****/   
         var lista_detalle_calidad = $('#lista_detalle_calidad').DataTable({
-         "aaSorting" : [[4,"desc"]],
-         "responsive":false,
-         "scrollY": "208px",
-         "scrollX": true,
-         "sAjaxDataProp": "result",        
-         "bDeferRender": true,
-         "select" : true,
-         // "columnDefs": [{ orderable: false, targets: 0 }  ],
-         "ajax": {
+        "aaSorting" : [[4,"desc"]],
+        "responsive":false,
+        "scrollY": "208px",
+        "scrollX": true,
+        "sAjaxDataProp": "result",        
+        "bDeferRender": true,
+        "select" : true,
+        // "columnDefs": [{ orderable: false, targets: 0 }  ],
+        "ajax": {
             "url":"<?php echo base_url();?>listaCalidadIGT",
             "dataSrc": function (json) {
               $(".btn_filtro_calidad").html('<i class="fa fa-cog fa-1x"></i><span class="sr-only"></span> Filtrar');
@@ -1398,7 +1383,7 @@
             }
           },    
 
-         
+        
           "columns": [
             { "data": "tecnico" ,"class":"margen-td centered"},
             { "data": "rut_tecnico" ,"class":"margen-td centered"},
@@ -1418,24 +1403,12 @@
           ]
         }); 
     
-        setTimeout( function () {
-          var lista_detalle_calidad = $.fn.dataTable.fnTables(true);
-          if ( lista_detalle_calidad.length > 0 ) {
-              $(lista_detalle_calidad).dataTable().fnAdjustColumnSizing();
-        }}, 200 ); 
-
-        setTimeout( function () {
-          var lista_detalle_calidad = $.fn.dataTable.fnTables(true);
-          if ( lista_detalle_calidad.length > 0 ) {
-              $(lista_detalle_calidad).dataTable().fnAdjustColumnSizing();
-        }}, 2000 ); 
-
-        setTimeout( function () {
-          var lista_detalle_calidad = $.fn.dataTable.fnTables(true);
-          if ( lista_detalle_calidad.length > 0 ) {
-              $(lista_detalle_calidad).dataTable().fnAdjustColumnSizing();
-          }
-        }, 4000 ); 
+        [200, 2000, 4000].forEach(retraso => {
+          setTimeout(() => {
+            const lista_detalle_calidad = $.fn.dataTable.fnTables(true);
+            if (lista_detalle_calidad.length) $(lista_detalle_calidad).dataTable().fnAdjustColumnSizing();
+          }, retraso);
+        });
 
         $(document).on('keyup paste', '#buscador_calidad', function() {
           lista_detalle_calidad.search($(this).val().trim()).draw();
@@ -1454,25 +1427,25 @@
           jefe = jefe=="" ? "-" : jefe;
 
           if(trabajador=="" || trabajador==undefined){
-             trabajador="-"
+            trabajador="-"
           }
 
           var periodo = $("#periodo_detalle").val()=="" ? "actual" : $("#periodo_detalle").val()
           window.location="excel_calidad/"+periodo+"/"+trabajador+"/-";
         });
-   
+  
     /*****PRODUCTIVIDAD*****/   
 
       var lista_detalle_productividad = $('#lista_detalle_productividad').DataTable({
-       "aaSorting" : [[1,"desc"]],
-       "responsive":false,
-       "scrollY": "248px",
-       "scrollX": true,
-       "sAjaxDataProp": "result",        
-       "bDeferRender": true,
-       "select" : true,
-       // "columnDefs": [{ orderable: false, targets: 0 }  ],
-       "ajax": {
+      "aaSorting" : [[1,"desc"]],
+      "responsive":false,
+      "scrollY": "248px",
+      "scrollX": true,
+      "sAjaxDataProp": "result",        
+      "bDeferRender": true,
+      "select" : true,
+      // "columnDefs": [{ orderable: false, targets: 0 }  ],
+      "ajax": {
           "url":"<?php echo base_url();?>listaDetalleIgt",
           "dataSrc": function (json) {
 
@@ -1493,7 +1466,7 @@
             }else{
               return false
             }
-           
+          
           },       
           data: function(param){
             
@@ -1507,8 +1480,8 @@
             }
           }
         },    
-       
-       "columns": [
+      
+      "columns": [
           { "data": "tecnico" ,"class":"margen-td centered"},
           { "data": "fecha" ,"class":"margen-td centered"},
           { "data": "direccion" ,"class":"margen-td centered"},
@@ -1529,31 +1502,15 @@
         lista_detalle_productividad.search($(this).val().trim()).draw();
       });
 
-      String.prototype.capitalize = function() {
-          return this.charAt(0).toUpperCase() + this.slice(1);
-      }
-
-      setTimeout( function () {
-        var lista_detalle_productividad = $.fn.dataTable.fnTables(true);
-        if ( lista_detalle_productividad.length > 0 ) {
-            $(lista_detalle_productividad).dataTable().fnAdjustColumnSizing();
-      }}, 200 ); 
-
-      setTimeout( function () {
-        var lista_detalle_productividad = $.fn.dataTable.fnTables(true);
-        if ( lista_detalle_productividad.length > 0 ) {
-            $(lista_detalle_productividad).dataTable().fnAdjustColumnSizing();
-      }}, 2000 ); 
-
-      setTimeout( function () {
-        var lista_detalle_productividad = $.fn.dataTable.fnTables(true);
-        if ( lista_detalle_productividad.length > 0 ) {
-            $(lista_detalle_productividad).dataTable().fnAdjustColumnSizing();
-        }
-      }, 4000 ); 
+      [200, 2000, 4000].forEach(retraso => {
+        setTimeout(() => {
+          const lista_detalle_productividad = $.fn.dataTable.fnTables(true);
+          if (lista_detalle_productividad.length) $(lista_detalle_productividad).dataTable().fnAdjustColumnSizing();
+        }, retraso);
+      });
 
       $(document).off('click', '.excel_productividad').on('click', '.excel_productividad',function(event) {
-         event.preventDefault();
+        event.preventDefault();
         // var hasta = $("#hasta_f").val();  
         if(perfil==4){
           trabajador = $("#trabajador").val()
@@ -1565,13 +1522,13 @@
         jefe = jefe=="" ? "-" : jefe;
 
         if(trabajador==""){
-           trabajador="-"
+          trabajador="-"
         }
 
         var periodo = $("#periodo_detalle").val();  
 
         if(periodo==""){
-           periodo="actual"
+          periodo="actual"
         }
 
         // window.location="excel_detalle/"+desde+"/"+hasta+"/"+trabajador;
@@ -1580,7 +1537,7 @@
       });
 
       $(document).off('click', '.excel_dtv').on('click', '.excel_dtv',function(event) {
-         event.preventDefault();
+        event.preventDefault();
         // var hasta = $("#hasta_f").val();  
         if(perfil==4){
           trabajador = $("#trabajador").val()
@@ -1592,13 +1549,13 @@
         jefe = jefe=="" ? "-" : jefe;
 
         if(trabajador==""){
-           trabajador="-"
+          trabajador="-"
         }
 
         var periodo = $("#periodo_detalle").val();  
 
         if(periodo==""){
-           periodo="actual"
+          periodo="actual"
         }
 
         // window.location="excel_detalle/"+desde+"/"+hasta+"/"+trabajador;
@@ -1607,131 +1564,18 @@
       })
 
 
-      $(document).off('change', '.file_cs').on('change', '.file_cs',function(event) {
-        var myFormData = new FormData();
-        myFormData.append('userfile', $('#userfile').prop('files')[0]);
-        $.ajax({
-            url: "formCargaMasivaIgt"+"?"+$.now(),  
-            type: 'POST',
-            data: myFormData,
-            cache: false,
-            tryCount : 0,
-            retryLimit : 3,
-            processData: false,
-            contentType : false,
-            dataType:"json",
-            beforeSend:function(){
-              $(".btn_file_cs").html('<i class="fa fa-cog fa-spin fa-1x fa-fw"></i><span class="sr-only"></span> Cargando...').prop("disabled",true);
-            },  
-            success: function (data) {
-               $(".btn_file_cs").html('<i class="fa fa-file-import"></i> Cargar base ').prop("disabled",false);
-                if(data.res=="ok"){
-                  $.notify(data.msg, {
-                      className:data.tipo,
-                      globalPosition: 'top center',
-                      autoHideDelay: 20000,
-                  });
-                  
-                }else{
-                  $.notify(data.msg, {
-                      className:data.tipo,
-                      globalPosition: 'top center',
-                      autoHideDelay: 10000,
-                  });
-                }
-
-                $("#userfile").val(null);
-
-            },
-            error : function(xhr, textStatus, errorThrown ) {
-              $("#userfile").val(null);
-              if (textStatus == 'timeout') {
-                  this.tryCount++;
-                  if (this.tryCount <= this.retryLimit) {
-                      $.notify("Reintentando...", {
-                        className:'info',
-                        globalPosition: 'top center'
-                      });
-                      $.ajax(this);
-                      $(".btn_file_cs").html('<i class="fa fa-file-import"></i> Cargar base productividad').prop("disabled",false);
-                      return;
-                  } else{
-                     $.notify("Problemas cargando el archivo, intente nuevamente.", {
-                        className:'warn',
-                        globalPosition: 'top center',
-                        autoHideDelay: 10000,
-                      });
-                  }    
-                  return;
-              }
-
-              if (xhr.status == 500) {
-                 $.notify("Problemas cargando el archivo, intente nuevamente.", {
-                    className:'warn',
-                    globalPosition: 'top center',
-                    autoHideDelay: 10000,
-                 });
-              $(".btn_file_cs").html('<i class="fa fa-file-import"></i> Cargar base').prop("disabled",false);
-              }
-          },timeout:120000
-        });
-      })
-
-      function actualizacionProductividad(){
-        $.ajax({
-            url: "actualizacionProductividad"+"?"+$.now(),  
-            type: 'POST',
-            cache: false,
-            tryCount : 0,
-            retryLimit : 3,
-            dataType:"json",
-            beforeSend:function(){
-            },
-            success: function (data) {
-              if(data.res=="ok"){
-                $(".actualizacion_productividad").html("<b>Última actualización planilla : "+data.datos+"</b>");
-              }
-            },
-            error : function(xhr, textStatus, errorThrown ) {
-              if (textStatus == 'timeout') {
-                  this.tryCount++;
-                  if (this.tryCount <= this.retryLimit) {
-                      $.notify("Reintentando...", {
-                        className:'info',
-                        globalPosition: 'top right'
-                      });
-                      $.ajax(this);
-                      return;
-                  } else{
-                     $.notify("Problemas en el servidor, intente nuevamente.", {
-                        className:'warn',
-                        globalPosition: 'top right'
-                      });     
-                  }    
-                  return;
-              }
-
-              if (xhr.status == 500) {
-                  $.notify("Problemas en el servidor, intente más tarde.", {
-                    className:'warn',
-                    globalPosition: 'top right'
-                  });
-              }
-            },timeout:120000
-        }); 
-      }
-
+    /*****DTV*****/ 
 
       var lista_dtv = $('#lista_dtv').DataTable({
-       "responsive":false,
-       "aaSorting" : [[1,"desc"]],
-       "scrollY": "168px",
-       "scrollX": true,
-       "sAjaxDataProp": "result",        
-       "bDeferRender": true,
-       "select" : true,
-       // "columnDefs": [{ orderable: false, targets: 0 }  ],
-       "ajax": {
+      "responsive":false,
+      "aaSorting" : [[1,"desc"]],
+      "scrollY": "168px",
+      "scrollX": true,
+      "sAjaxDataProp": "result",        
+      "bDeferRender": true,
+      "select" : true,
+      // "columnDefs": [{ orderable: false, targets: 0 }  ],
+      "ajax": {
           "url":"<?php echo base_url();?>listaDtv",
           "dataSrc": function (json) {
             var desde_actual="<?php echo $desde_actual_prod; ?>"
@@ -1740,7 +1584,7 @@
             var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
             var periodo =$("#periodo_detalle").val()
 
-           /* if(periodo=="actual"){
+          /* if(periodo=="actual"){
               $("#fecha_f").val(`${desde_actual.substring(0,5)} - ${hasta_actual.substring(0,5)}`);
             }else if(periodo=="anterior"){
               $("#fecha_f").val(`${desde_actual.substring(0,5)} - ${hasta_actual.substring(0,5)}`);
@@ -1764,8 +1608,8 @@
             }
           }
         },    
-       
-       "columns": [
+      
+      "columns": [
           { "data": "n_work_orden" ,"class":"margen-td centered"},
           { "data": "rut_tecnico" ,"class":"margen-td centered"},
           { "data": "nombre_tecnico" ,"class":"margen-td centered"},
@@ -1776,46 +1620,29 @@
           { "data": "estado" ,"class":"margen-td centered"},
         ]
       });
-
       
       $(document).on('keyup paste', '#buscador_dtv', function() {
               lista_dtv.search($(this).val().trim()).draw();
       });
 
-      String.prototype.capitalize = function() {
-          return this.charAt(0).toUpperCase() + this.slice(1);
-      }
+      [200, 2000, 4000].forEach(retraso => {
+        setTimeout(() => {
+          const lista_dtv = $.fn.dataTable.fnTables(true);
+          if (lista_dtv.length) $(lista_dtv).dataTable().fnAdjustColumnSizing();
+        }, retraso);
+      });
 
-      setTimeout( function () {
-        var lista_dtv = $.fn.dataTable.fnTables(true);
-        if (lista_dtv.length > 0 ) {
-            $(lista_dtv).dataTable().fnAdjustColumnSizing();
-      }}, 200 ); 
-
-      setTimeout( function () {
-        var lista_dtv = $.fn.dataTable.fnTables(true);
-        if (lista_dtv.length > 0 ) {
-            $(lista_dtv).dataTable().fnAdjustColumnSizing();
-      }}, 2000 ); 
-
-      setTimeout( function () {
-        var lista_dtv = $.fn.dataTable.fnTables(true);
-        if (lista_dtv.length > 0 ) {
-            $( lista_dtv).dataTable().fnAdjustColumnSizing();
-        }
-      }, 4000 ); 
-
-     
-    /*****DETALLE ODOMETRO*****/   
+    
+    /*****ODOMETRO*****/   
 
       var lista_max = $('#lista_max').DataTable({
-       "aaSorting" : [[1,"desc"]],
-       "responsive":false,
-       "scrollY": "248px",
-       "scrollX": true,
-       "sAjaxDataProp": "result",        
-       "bDeferRender": true,
-       "select" : true,
+      "aaSorting" : [[1,"desc"]],
+      "responsive":false,
+      "scrollY": "248px",
+      "scrollX": true,
+      "sAjaxDataProp": "result",        
+      "bDeferRender": true,
+      "select" : true,
         "ajax": {
           "dataSrc": function (json) {
 
@@ -1829,7 +1656,7 @@
             }else{
               return false
             }
-           
+          
           },       
           data: function(param){
             param.periodo = $("#periodo_detalle").val();
@@ -1852,108 +1679,215 @@
             { "data": "carga" ,"class":"margen-td centered"},
           ],
         });
-    
-        setTimeout( function () {
-          var lista_max = $.fn.dataTable.fnTables(true);
-          if (lista_max.length > 0 ) {
-              $(lista_max).dataTable().fnAdjustColumnSizing();
-        }}, 200 ); 
 
-        setTimeout( function () {
-          var lista_max = $.fn.dataTable.fnTables(true);
-          if (lista_max.length > 0 ) {
-              $(lista_max).dataTable().fnAdjustColumnSizing();
-        }}, 2000 ); 
-
-        setTimeout( function () {
-          var lista_max = $.fn.dataTable.fnTables(true);
-          if (lista_max.length > 0 ) {
-              $( lista_max).dataTable().fnAdjustColumnSizing();
-          }
-        }, 4000 ); 
-
-
-        var lista_infracciones = $('#lista_infracciones').DataTable({
-          "order":[[0,'desc']],
-          "responsive":false,
-          "scrollY": "248px",
-          "scrollX": true,
-          "sAjaxDataProp": "result",        
-          "bDeferRender": true,
-          "select" : true,
-          "ajax": {
-            "dataSrc": function (json) {
-              var desde_actual="<?php echo $desde_actual_prod; ?>"
-              var hasta_actual="<?php echo $hasta_actual_prod; ?>"
-              var desde_anterior="<?php echo $desde_anterior_prod; ?>"
-              var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
-              var periodo =$("#periodo_detalle").val()
-              if($("#trabajadores").val()!=""){
-                return json
-              }else{
-                return false
-              }
-            
-            },       
-            data: function(param){
-              param.periodo = $("#periodo_detalle").val();
-              param.jefe = $("#jefe_det").val();
-              if(perfil==4){
-                param.trabajador = $("#trabajador").val();
-              }else{
-                param.trabajador = $("#trabajadores").val();
-              }
-            },
-            "url":"<?php echo base_url();?>listaInfracciones",
-          },    
-          "columns": [
-            { "data": "fecha" ,"class":"margen-td centered"},
-            { "data": "patente" ,"class":"margen-td centered"},
-            { "data": "v_max" ,"class":"margen-td centered"},
-            { "data": "lim_v" ,"class":"margen-td centered"},
-            { "data": "hora_inicio" ,"class":"margen-td centered"},
-            { "data": "hora_fin" ,"class":"margen-td centered"},
-            { "data": "direccion_inicio" ,"class":"margen-td centered"},
-            { "data": "direccion_fin" ,"class":"margen-td centered"},
-            { "data": "duracion" ,"class":"margen-td centered"},
-          ],
+        [200, 2000, 4000].forEach(retraso => {
+          setTimeout(() => {
+            const lista_max = $.fn.dataTable.fnTables(true);
+            if (lista_max.length) $(lista_max).dataTable().fnAdjustColumnSizing();
+          }, retraso);
         });
     
-        setTimeout( function () {
-          var lista_infracciones = $.fn.dataTable.fnTables(true);
-          if (lista_infracciones.length > 0 ) {
-              $(lista_infracciones).dataTable().fnAdjustColumnSizing();
-        }}, 200 ); 
 
-        setTimeout( function () {
-          var lista_infracciones = $.fn.dataTable.fnTables(true);
-          if (lista_infracciones.length > 0 ) {
-              $(lista_infracciones).dataTable().fnAdjustColumnSizing();
-        }}, 2000 ); 
+  
+    /*****INFRACCIONES*****/ 
 
-        setTimeout( function () {
-          var lista_infracciones = $.fn.dataTable.fnTables(true);
-          if (lista_infracciones.length > 0 ) {
-              $( lista_infracciones).dataTable().fnAdjustColumnSizing();
+      var lista_infracciones = $('#lista_infracciones').DataTable({
+        "order":[[0,'desc']],
+        "responsive":false,
+        "scrollY": "248px",
+        "scrollX": true,
+        "sAjaxDataProp": "result",        
+        "bDeferRender": true,
+        "select" : true,
+        "ajax": {
+          "dataSrc": function (json) {
+            var desde_actual="<?php echo $desde_actual_prod; ?>"
+            var hasta_actual="<?php echo $hasta_actual_prod; ?>"
+            var desde_anterior="<?php echo $desde_anterior_prod; ?>"
+            var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
+            var periodo =$("#periodo_detalle").val()
+            if($("#trabajadores").val()!=""){
+              return json
+            }else{
+              return false
+            }
+          
+          },       
+          data: function(param){
+            param.periodo = $("#periodo_detalle").val();
+            param.jefe = $("#jefe_det").val();
+            if(perfil==4){
+              param.trabajador = $("#trabajador").val();
+            }else{
+              param.trabajador = $("#trabajadores").val();
+            }
+          },
+          "url":"<?php echo base_url();?>listaInfracciones",
+        },    
+        "columns": [
+          { "data": "fecha" ,"class":"margen-td centered"},
+          { "data": "patente" ,"class":"margen-td centered"},
+          { "data": "v_max" ,"class":"margen-td centered"},
+          { "data": "lim_v" ,"class":"margen-td centered"},
+          { "data": "hora_inicio" ,"class":"margen-td centered"},
+          { "data": "hora_fin" ,"class":"margen-td centered"},
+          { "data": "direccion_inicio" ,"class":"margen-td centered"},
+          { "data": "direccion_fin" ,"class":"margen-td centered"},
+          { "data": "duracion" ,"class":"margen-td centered"},
+        ],
+      });
+    
+      [200, 2000, 4000].forEach(retraso => {
+        setTimeout(() => {
+          const lista_infracciones = $.fn.dataTable.fnTables(true);
+          if (lista_infracciones.length) $(lista_infracciones).dataTable().fnAdjustColumnSizing();
+        }, retraso);
+      });
+
+
+
+    /*****FILTROS*****/ 
+
+        $(document).off('change', '#trabajadores').on('change', '#trabajadores', function(event) {
+          if($("#trabajadores").val()!=""){
+            dataGraficosIgt()
+            proyectoUsuario()
+              lista_detalle_calidad.ajax.reload()
+              lista_detalle_productividad.ajax.reload()
+              lista_dtv.ajax.reload()
+              lista_max.ajax.reload()
+              lista_infracciones.ajax.reload()
           }
-        }, 4000 ); 
+        }); 
 
+        $(document).off('change', '#periodo_detalle').on('change', '#periodo_detalle', function(event) {
+          if($("#trabajadores").val()!=""){
+            dataGraficosIgt()
+            proyectoUsuario()
+            lista_detalle_calidad.ajax.reload()
+            lista_detalle_productividad.ajax.reload()
+            lista_dtv.ajax.reload()
+            lista_max.ajax.reload()
+            lista_infracciones.ajax.reload()
+          }
+        }); 
 
-      actualizacionProductividad()
-      proyectoUsuario()
+        $(document).off('change', '.file_cs').on('change', '.file_cs',function(event) {
+          var myFormData = new FormData();
+          myFormData.append('userfile', $('#userfile').prop('files')[0]);
+          $.ajax({
+              url: "formCargaMasivaIgt"+"?"+$.now(),  
+              type: 'POST',
+              data: myFormData,
+              cache: false,
+              tryCount : 0,
+              retryLimit : 3,
+              processData: false,
+              contentType : false,
+              dataType:"json",
+              beforeSend:function(){
+                $(".btn_file_cs").html('<i class="fa fa-cog fa-spin fa-1x fa-fw"></i><span class="sr-only"></span> Cargando...').prop("disabled",true);
+              },  
+              success: function (data) {
+                $(".btn_file_cs").html('<i class="fa fa-file-import"></i> Cargar base ').prop("disabled",false);
+                  if(data.res=="ok"){
+                    $.notify(data.msg, {
+                        className:data.tipo,
+                        globalPosition: 'top center',
+                        autoHideDelay: 20000,
+                    });
+                    
+                  }else{
+                    $.notify(data.msg, {
+                        className:data.tipo,
+                        globalPosition: 'top center',
+                        autoHideDelay: 10000,
+                    });
+                  }
 
-      $(document).off('change', '#trabajadores').on('change', '#trabajadores', function(event) {
-      if($("#trabajadores").val()!=""){
-        dataGraficosIgt()
+                  $("#userfile").val(null);
+
+              },
+              error : function(xhr, textStatus, errorThrown ) {
+                $("#userfile").val(null);
+                if (textStatus == 'timeout') {
+                    this.tryCount++;
+                    if (this.tryCount <= this.retryLimit) {
+                        $.notify("Reintentando...", {
+                          className:'info',
+                          globalPosition: 'top center'
+                        });
+                        $.ajax(this);
+                        $(".btn_file_cs").html('<i class="fa fa-file-import"></i> Cargar base productividad').prop("disabled",false);
+                        return;
+                    } else{
+                      $.notify("Problemas cargando el archivo, intente nuevamente.", {
+                          className:'warn',
+                          globalPosition: 'top center',
+                          autoHideDelay: 10000,
+                        });
+                    }    
+                    return;
+                }
+
+                if (xhr.status == 500) {
+                  $.notify("Problemas cargando el archivo, intente nuevamente.", {
+                      className:'warn',
+                      globalPosition: 'top center',
+                      autoHideDelay: 10000,
+                  });
+                $(".btn_file_cs").html('<i class="fa fa-file-import"></i> Cargar base').prop("disabled",false);
+                }
+            },timeout:120000
+          });
+        })
+
+        function actualizacionProductividad(){
+          $.ajax({
+              url: "actualizacionProductividad"+"?"+$.now(),  
+              type: 'POST',
+              cache: false,
+              tryCount : 0,
+              retryLimit : 3,
+              dataType:"json",
+              beforeSend:function(){
+              },
+              success: function (data) {
+                if(data.res=="ok"){
+                  $(".actualizacion_productividad").html("<b>Última actualización planilla : "+data.datos+"</b>");
+                }
+              },
+              error : function(xhr, textStatus, errorThrown ) {
+                if (textStatus == 'timeout') {
+                    this.tryCount++;
+                    if (this.tryCount <= this.retryLimit) {
+                        $.notify("Reintentando...", {
+                          className:'info',
+                          globalPosition: 'top right'
+                        });
+                        $.ajax(this);
+                        return;
+                    } else{
+                      $.notify("Problemas en el servidor, intente nuevamente.", {
+                          className:'warn',
+                          globalPosition: 'top right'
+                        });     
+                    }    
+                    return;
+                }
+
+                if (xhr.status == 500) {
+                    $.notify("Problemas en el servidor, intente más tarde.", {
+                      className:'warn',
+                      globalPosition: 'top right'
+                    });
+                }
+              },timeout:120000
+          }); 
+        }
+
+        actualizacionProductividad()
         proyectoUsuario()
-          lista_detalle_calidad.ajax.reload()
-          lista_detalle_productividad.ajax.reload()
-          lista_dtv.ajax.reload()
-          lista_max.ajax.reload()
-          lista_infracciones.ajax.reload()
-      }
-    }); 
-
 
   })  
 </script>
@@ -1993,8 +1927,8 @@
             <span class="input-group-text" id=""><i class="fa fa-calendar-alt"></i> <span style="margin-left: 10px;font-size: 14px!important"> Periodo </span> </span> 
           </div>
           <select id="periodo_detalle" name="periodo" class="custom-select custom-select-sm" style="font-size: 1rem!important;">
-            <option value="actual" selected><?php echo $mes_actual ?></option>
-            <option value="anterior"><?php echo $mes_anterior ?></option>
+            <option value="actual" ><?php echo $mes_actual ?></option>
+            <option value="anterior" selected><?php echo $mes_anterior ?></option>
             <option value="anterior_2"><?php echo $mes_anterior2 ?></option>
           </select>
         </div>
