@@ -259,9 +259,26 @@
                 $(".validacion").fadeIn(1);
                 $("#btn_submit").html('<i class="fa fa-cog fa-spin fa-3x"></i>');  
                 $('.btn_submit_b').prop("disabled",false);
+              
+
                 setTimeout( function () {
-    		         window.location.replace("<?php echo base_url(); ?>inicio");
-    		        }, 1500);   
+                  var url = "<?php echo base_url();?>";
+                  var perfil = data.perfil
+
+                  /*  alert(perfil)
+                  return  */
+
+                  if(perfil==4){
+                    inicio = url + 'igt'
+                  }else if(perfil==1){
+                    inicio = url + 'inicio'
+                  }else {
+                    inicio = url + 'dashboard/dashboard_operaciones'
+                  }
+
+    		         window.location.replace(inicio);
+    		        }, 500);
+
               }else if(data.res == "error"){
               	$('.btn_submit_b').prop("disabled",false);
                 $(".validacion").hide();

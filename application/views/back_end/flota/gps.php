@@ -74,14 +74,30 @@
       /******* LISTA INFRACTOR ********/
 
         var lista_infractor = $('#lista_infractor').DataTable({
-        "responsive":false,
-        "aaSorting" : [[1,"desc"]],
-        "scrollY": "300px",
+          dom: "<'row'<'col-12 'f>>" + // Filtro
+        "<'row'<'col-12 '<'table-responsive't>>>" + 
+        "<'row d-none d-sm-flex '<'col-sm-4'l><'col-sm-4 text-center'i><'col-sm-4'p>>" + 
+        "<'row d-sm-none '<'col-12 text-center'p>>", 
+        "order":[[0,'desc']],
+        "scrollY": "35vh",
         "scrollX": true,
         "sAjaxDataProp": "result",        
         "bDeferRender": true,
-        "bInfo" : false,
+        "iDisplayLength":30, 
+        "paging":true,
+        "lengthChange": true,
+        "lengthMenu": [[5, 15, 30, -1], [5, 15, 30, "Todos"]],
+        info:false,
+        ordering:true,
+        searching:true,
+        bSort: true,
+        bFilter: true,
+        bProcessing: true,
+        pagingType: "simple" , 
+        bAutoWidth: true,
         "select" : true,
+        "autoWidth": true,
+
         // "columnDefs": [{ orderable: false, targets: 0 }  ],
         "ajax": {
             "url":"<?php echo base_url();?>listaGPS",    
@@ -126,16 +142,29 @@
       /******* LISTA DETALLE ********/
 
         var lista_detalle = $('#lista_detalle').DataTable({
-        "responsive":false,
-        "aaSorting" : [[0,"desc"]],
-        "scrollY": "300px",
+          dom: "<'row'<'col-12 'f>>" + // Filtro
+        "<'row'<'col-12 '<'table-responsive't>>>" + 
+        "<'row d-none d-sm-flex '<'col-sm-4'l><'col-sm-4 text-center'i><'col-sm-4'p>>" + 
+        "<'row d-sm-none '<'col-12 text-center'p>>", 
+        "order":[[0,'desc']],
+        "scrollY": "35vh",
         "scrollX": true,
         "sAjaxDataProp": "result",        
         "bDeferRender": true,
-        "bInfo" : false,
+        "iDisplayLength":30, 
+        "paging":true,
+        "lengthChange": true,
+        "lengthMenu": [[5, 15, 30, -1], [5, 15, 30, "Todos"]],
+        info:true,
+        ordering:true,
+        searching:true,
+        bSort: true,
+        bFilter: true,
+        bProcessing: true,
+        pagingType: "simple" , 
+        bAutoWidth: true,
         "select" : true,
-        "paginate" : true,
-        // "columnDefs": [{ orderable: false, targets: 0 }  ],
+        "autoWidth": true,
         "ajax": {
             "url":"<?php echo base_url();?>listaDetalleFlota",    
             "dataSrc": function (json) {
@@ -308,7 +337,7 @@
 
   <div class="body">
     <div class="form-row mt-2">
-      <div class="col-12 col-lg-3 mt-2">
+      <div class="col-12 col-lg-4 mt-2">
         <div class="card">
           <div class="col-12">
             <span class="title_section">Infractor</span>
@@ -324,7 +353,7 @@
           </div>
         </div>
       </div>
-      <div class="col-12 col-lg-9 mt-2">
+      <div class="col-12 col-lg-8 mt-2">
         <div class="card">
           <div class="col-12">
               <span class="title_section">Detalle de infracciones</span>

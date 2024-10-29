@@ -24,6 +24,27 @@ class Igtmodel extends CI_Model {
 		}
 		return FALSE;
 	}
+
+	public function getZonaTecnico($rut){
+		$this->db->select('
+		
+			CONCAT(CASE u.id_area
+				WHEN  1 THEN "metro"
+				WHEN  2 THEN "norte"
+				WHEN  3 THEN "sur"
+				WHEN  4 THEN "metro"
+			END) AS area');
+
+		$this->db->where('u.rut', $rut);
+		/* $this->db->where('u.estado', 1); */
+		$res = $this->db->get('usuarios u');
+		if($res->num_rows()>0){
+			$row = $res->row_array();
+			return $row["area"];
+		}
+		return FALSE;
+	}
+
 	public function getProyectoTecnicoRut($rut){
 		$this->db->select('id_proyecto');
 		$this->db->where('estado', 1);
@@ -118,6 +139,7 @@ class Igtmodel extends CI_Model {
 		return FALSE;
 	}
 
+	
 	public function getProyectoTecnico($id){
 		$this->db->select('id_proyecto');
 		$this->db->where('id', $id);
@@ -164,7 +186,7 @@ class Igtmodel extends CI_Model {
 		return FALSE;
 	}
 
-	public function getMetaIndicador($perfil_tecnico,$indicador,$periodo){
+	public function getMetaIndicador($perfil_tecnico,$indicador,$periodo,$zona){
 		if($periodo=="actual"){
 			$this->db->select('utn.meta_actual as meta');
 		}elseif($periodo=="anterior"){
@@ -173,6 +195,7 @@ class Igtmodel extends CI_Model {
 			$this->db->select('utn.meta_anterior as meta');
 		}
 
+		$this->db->where('zona', $zona);
 		$this->db->where('id_nivel', $perfil_tecnico);
 		$this->db->where('id_indicador', $indicador);
 		$res = $this->db->get('usuarios_tecnicos_niveles_metas utn');
@@ -398,6 +421,79 @@ class Igtmodel extends CI_Model {
 			}
 		}
 
+
+		public function dataInfracciones($mes,$anio,$rut){
+			$this->db->select("
+  				COUNT(*) as infracciones,
+			");
+			$this->db->where('f.rut', $rut);
+			$this->db->where('MONTH(fecha)', $mes);
+			$this->db->where('YEAR(fecha)', $anio);
+			$res=$this->db->get('flota_gps as f');
+			
+			if($res->num_rows()>0){
+				foreach($res->result_array() as $key){
+
+					$temp = array();
+					$temp[] = array("Label","Value"); 
+					$temp[] = array("",(float)$key["infracciones"]); 
+			    	$filas = $temp;
+		    	}
+		    	return $filas;
+		
+			}else{						
+		    	return FALSE;
+			} 
+		}
+
+		public function listaMax($mes,$anio,$rut){
+			$this->db->select("
+				sha1(f.id) as hash,
+				f.patente,
+				f.fecha,
+				f.hora,
+				f.volumen as carga,
+				FORMAT(f.odometro,0) as max,
+			");
+
+			$this->db->where('f.rut_chofer', $rut);
+			$this->db->where('MONTH(f.fecha)', $mes);
+			$this->db->where('YEAR(f.fecha)', $anio);
+			$res=$this->db->get('flota_combustible as f');
+			if($res->num_rows()>0){
+				return $res->result_array();
+			}else{
+				return FALSE;
+			}
+		}
+
+		public function listaInfracciones($mes,$anio,$rut){
+			$this->db->select("
+				sha1(f.id) as hash,
+				f.*,
+
+				(SELECT c.nombre_chofer 
+				FROM flota_combustible as c 
+				WHERE c.patente = f.patente 
+				ORDER BY c.fecha,c.hora DESC 
+				LIMIT 1) as nombre_chofer,
+
+				(SELECT c.rut_chofer 
+				FROM flota_combustible as c 
+				WHERE c.patente = f.patente 
+				ORDER BY c.fecha,c.hora DESC 
+				LIMIT 1) as rut
+			");	
+
+			$this->db->where('f.rut', $rut);
+			$this->db->where('MONTH(f.fecha)', $mes);
+			$this->db->where('YEAR(f.fecha)', $anio);
+
+			$this->db->order_by('v_max', 'desc');
+			$res=$this->db->get('flota_gps as f');
+			return $res->result_array();
+		}
+
 		public function getDataAst($desde,$hasta,$trabajador){
 			$desde_str= date('d-m', strtotime($desde));
 			$hasta_str= date('d-m', strtotime($hasta));
@@ -491,7 +587,9 @@ class Igtmodel extends CI_Model {
 			$res = $this->db->get('tecnicos_indicadores');
 			if($res->num_rows()>0){
 				$row = $res->row_array();
-				return $row["porcentaje_produccion_nftt"];
+				/* return $row["porcentaje_produccion_nftt"]; */
+				return floor($row["porcentaje_produccion_nftt"] * 100) / 100;
+
 			}
 			return FALSE;
 		}
@@ -504,7 +602,7 @@ class Igtmodel extends CI_Model {
 			$res = $this->db->get('tecnicos_indicadores');
 			if($res->num_rows()>0){
 				$row = $res->row_array();
-				return $row["porcentaje_calidad_nftt"];
+				return floor($row["porcentaje_calidad_nftt"] * 100) / 100;
 			}
 			return FALSE;
 		}
@@ -520,7 +618,9 @@ class Igtmodel extends CI_Model {
 				foreach($res->result_array() as $key){
 					$temp = array();
 					$temp[] = array("Label","Value"); 
-					$temp[] = array("",(float)$key["calidad_nftt"]); 
+					/* $temp[] = array("",(float)$key["calidad_nftt"]);  */
+					$temp[] = array("", floor($key["calidad_nftt"] * 100) / 100);
+
 			    	$filas = $temp;
 		    	}
 
@@ -1071,6 +1171,14 @@ class Igtmodel extends CI_Model {
 			empresa,u.id as id,rut,
 		    CONCAT(nombres,'  ',apellidos) as 'nombre_completo',
 		    utn.nivel as nivel,
+		   	
+			CONCAT(CASE u.id_area
+				WHEN  1 THEN 'metro'
+				WHEN  2 THEN 'norte'
+				WHEN  3 THEN 'sur'
+				WHEN  4 THEN 'metro'
+			END) AS zona,
+			
 		    CONCAT(SUBSTRING_INDEX(nombres, ' ', '1'),'  ',SUBSTRING_INDEX(SUBSTRING_INDEX(apellidos, ' ', '-2'), ' ', '1')) as 'nombre_corto',
 		");
 
@@ -1092,7 +1200,7 @@ class Igtmodel extends CI_Model {
 			foreach($res->result_array() as $key){
 				$temp=array();
 				$temp["id"]=$key["rut"];
-				$temp["text"]=$key["rut_format"]."  |  ".$key["nombre_corto"]."  |  ".$key["nivel"];
+				$temp["text"]=$key["rut_format"]."  |  ".$key["nombre_corto"]."  |  ".$key["nivel"]."  |  ".$key["zona"];
 				$array[]=$temp;
 			}
 			return json_encode($array);

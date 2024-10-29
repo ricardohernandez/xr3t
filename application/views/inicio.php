@@ -31,13 +31,7 @@
 	$(".loader").fadeIn('fast');
 	$('.loader-mask').fadeIn('fast');
 	var url = "<?php echo base_url();?>";
-	var perfil = "<?php echo $this->session->userdata('id_perfil');?>";
-	if(perfil==4){
-		window.location.href = url + 'igt'
-	}else{
-		window.location.href = url + 'dashboard/dashboard_operaciones'
-	}
-
+	 
 	$(function(){
 		
  		let modoActual = localStorage.getItem('modo');

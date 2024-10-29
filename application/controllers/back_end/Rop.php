@@ -382,7 +382,7 @@ class Rop extends CI_Controller {
 				$this->email->to($para);
 				$this->email->cc($copias);
 
-				//$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl","german.cortes@km-telecomunicaciones.cl"));
+				$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl"));
 				$this->email->subject($asunto); 
 				$this->email->message($html); 
 
