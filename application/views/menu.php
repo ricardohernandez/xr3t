@@ -840,7 +840,7 @@
                </button> 
 
             <!-- LOGO -->
-               <a href="<?php echo base_url() ?>" class="logo">
+               <a href="" class="logo">
                   <img class="logo_empresa logo_claro" src="<?php echo base_url();?>assets3/imagenes/logo_claro.png" alt="logo">
                   <img class="logo_empresa logo_oscuro " src="<?php echo base_url();?>assets3/imagenes/logo_blanco.png" alt="logo">
                </a>

@@ -265,8 +265,8 @@
                   var url = "<?php echo base_url();?>";
                   var perfil = data.perfil
 
-                  /* alert(perfil)
-                  return */
+                  /*  alert(perfil)
+                  return  */
 
                   if(perfil==4){
                     inicio = url + 'igt'

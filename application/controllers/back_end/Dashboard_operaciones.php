@@ -43,7 +43,7 @@ class Dashboard_operaciones extends CI_Controller {
 				redirect("./login");
 		}
 
-		if($this->session->userdata('id_perfil')>3){
+		if($this->session->userdata('id_perfil')==4){
 			redirect("./login");
 		}
 	}
