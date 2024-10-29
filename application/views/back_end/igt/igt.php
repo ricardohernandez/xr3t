@@ -389,7 +389,7 @@
 
             if(json.hasOwnProperty("data_asistencia") && json.data_asistencia.data!=false){
 
-              $("#asistencia").text(json.data_dias_hfc.data).show()
+              $("#asistencia").text(json.data_asistencia.data).show()
               $(".asistencia").show()
 
               var data_dias = google.visualization.arrayToDataTable(json.data_asistencia.data);
@@ -424,7 +424,7 @@
 
             if(json.hasOwnProperty("data_infracciones") && json.data_infracciones.data!=false){
 
-              $("#data_infracciones").text(json.data_dias_hfc.data).show()
+              $("#data_infracciones").text(json.data_infracciones.data).show()
               $(".data_infracciones").show()
 
               var data_dias = google.visualization.arrayToDataTable(json.data_infracciones.data);

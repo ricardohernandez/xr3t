@@ -350,6 +350,9 @@ class Igt extends CI_Controller {
 		$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
 		$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
 		$perfil_tecnico = $this->Igtmodel->getPerfilTecnico($trabajador);
+		$zona_tecnico = $this->Igtmodel->getZonaTecnico($trabajador);
+
+		/* echo $zona_tecnico;  */
 
 		$rut=str_replace('-', '', $trabajador);
         $id_tecnico = $this->Igtmodel->getIdTecnico($rut);	
@@ -359,7 +362,7 @@ class Igt extends CI_Controller {
 		
 		/***********PRODUCTIVIDAD NFTT*********************/
 
-			$meta_prom_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,13,$periodo);
+			$meta_prom_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,13,$periodo,$zona_tecnico);
 
 			if($meta_prom_nftt!="0"){
 				$data_prom_nftt = $this->Igtmodel->dataPromnftt(getPeriodo($periodo),$id_tecnico);
@@ -372,7 +375,7 @@ class Igt extends CI_Controller {
 
 		/***********CALIDAD NFTT*********************/
 
-			$meta_calidad_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,14,$periodo);
+			$meta_calidad_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,14,$periodo,$zona_tecnico);
 
 			if($meta_calidad_nftt!="0"){
 				$data_calidad_nftt = $this->Igtmodel->dataCalidadnftt(getPeriodo($periodo),$id_tecnico);
@@ -387,7 +390,7 @@ class Igt extends CI_Controller {
 
 		/***********PRODUCTIVIDAD PROM FTTH *********************/
 
-			$meta_prom_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,1,$periodo);
+			$meta_prom_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,1,$periodo,$zona_tecnico);
 
 			if($meta_prom_ftth!="0"){
 
@@ -401,7 +404,7 @@ class Igt extends CI_Controller {
 
 		/***********PRODUCTIVIDAD FTTH+HFC *********************/
 
-			$meta_prod_hfc_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo);
+			$meta_prod_hfc_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo,$zona_tecnico);
 
 			if($meta_prod_hfc_ftth!="0"){
 				$data_prod_hfc_ftth = $this->Igtmodel->dataProdHFCFTTH(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,$perfil_tecnico);
@@ -412,7 +415,7 @@ class Igt extends CI_Controller {
 
 		/***********PRODUCTIVIDAD PROM HFC *********************/
 
-			$meta_prom_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,3,$periodo);
+			$meta_prom_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,3,$periodo,$zona_tecnico);
 
 			if($meta_prom_hfc!="0"){
 				$data_prom_hfc = $this->Igtmodel->dataPromHFC(getPeriodo($periodo),$id_tecnico);
@@ -426,7 +429,7 @@ class Igt extends CI_Controller {
 
 		/***********DIAS TRABAJADOS**********************/
 
-			$meta_dias = $this->Igtmodel->getMetaIndicador($perfil_tecnico,4,$periodo);
+			$meta_dias = $this->Igtmodel->getMetaIndicador($perfil_tecnico,4,$periodo,$zona_tecnico);
 
 			if($meta_dias!="0"){
 
@@ -471,7 +474,10 @@ class Igt extends CI_Controller {
 
 		/***********CALIDAD HFC*********************/
 
-			$meta_calidad_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,5,$periodo);
+			$meta_calidad_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,5,$periodo,$zona_tecnico);
+
+			/* echo $meta_calidad_hfc;
+			exit; */
 
 			if($meta_calidad_hfc!="0"){
 				$data_calidad_hfc = $this->Igtmodel->dataCalidadHFC(getPeriodo($periodo),$id_tecnico);
@@ -485,7 +491,7 @@ class Igt extends CI_Controller {
 
 		/***********CALIDAD FTTH*********************/
 
-			$meta_calidad_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,6,$periodo);
+			$meta_calidad_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,6,$periodo,$zona_tecnico);
 
 			if($meta_calidad_ftth!="0"){
 				$calidad_ftth = $this->Igtmodel->dataCalidadFTTH(getPeriodo($periodo),$id_tecnico);
@@ -499,7 +505,7 @@ class Igt extends CI_Controller {
 
 		/***********DECLARACION OT *********************/
 
-			$meta_declaracion_ot = $this->Igtmodel->getMetaIndicador($perfil_tecnico,7,$periodo);
+			$meta_declaracion_ot = $this->Igtmodel->getMetaIndicador($perfil_tecnico,7,$periodo,$zona_tecnico);
 
 			if($meta_declaracion_ot!="0"){
 				$data_declaracion_ot = $this->Igtmodel->dataDeclaracionOT(getPeriodo($periodo),$id_tecnico);
@@ -552,7 +558,7 @@ class Igt extends CI_Controller {
 			    }
 			}
 
-			$meta_calidad_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,5,$periodo);
+			$meta_calidad_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,5,$periodo,$zona_tecnico);
 
 			if($meta_calidad_hfc!="0"){
 				if($data_calidad_hfc!=[]){
@@ -595,7 +601,7 @@ class Igt extends CI_Controller {
 			    }
 			}
 
-			$meta_calidad_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,6,$periodo);
+			$meta_calidad_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,6,$periodo,$zona_tecnico);
 
 			if($meta_calidad_ftth!="0"){
 				if($data_calidad_ftth!=[]){
@@ -606,7 +612,7 @@ class Igt extends CI_Controller {
 
 		/*******GRAFICO PRODUCTIVIDAD DIARIO************/
 
-			$meta_productividad_puntos = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo);
+			$meta_productividad_puntos = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo,$zona_tecnico);
 
 			if($meta_productividad_puntos!="0"){
 				$data_puntos_prod_diario = $this->Igtmodel->puntosPorFechas(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
@@ -620,7 +626,7 @@ class Igt extends CI_Controller {
 		
 			/*******WORK ORDEN************/
 
-			$meta_work_orden = $this->Igtmodel->getMetaIndicador($perfil_tecnico,8,$periodo);
+			$meta_work_orden = $this->Igtmodel->getMetaIndicador($perfil_tecnico,8,$periodo,$zona_tecnico);
 
 			if($meta_work_orden!="0"){
 
@@ -635,7 +641,7 @@ class Igt extends CI_Controller {
 
 			/*******CALIDAD SIN 30************/
 
-			$meta_calidad_sin_30 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,9,$periodo);
+			$meta_calidad_sin_30 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,9,$periodo,$zona_tecnico);
 
 			if($meta_calidad_sin_30!="0"){
 
@@ -651,7 +657,7 @@ class Igt extends CI_Controller {
 
 			/*******ENCUESTA 3 DE 3************/
 
-			$meta_encuesta_3_3 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,10,$periodo);
+			$meta_encuesta_3_3 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,10,$periodo,$zona_tecnico);
 
 			if($meta_encuesta_3_3!="0"){
 
@@ -666,7 +672,7 @@ class Igt extends CI_Controller {
 
 			/*******CICLE TIME************/
 
-			$meta_cicle_time = $this->Igtmodel->getMetaIndicador($perfil_tecnico,11,$periodo);
+			$meta_cicle_time = $this->Igtmodel->getMetaIndicador($perfil_tecnico,11,$periodo,$zona_tecnico);
 
 			if($meta_cicle_time!="0"){
 
@@ -681,7 +687,7 @@ class Igt extends CI_Controller {
 
 			/*******OPTIMUS************/
 
-			$meta_optimus = $this->Igtmodel->getMetaIndicador($perfil_tecnico,12,$periodo);
+			$meta_optimus = $this->Igtmodel->getMetaIndicador($perfil_tecnico,12,$periodo,$zona_tecnico);
 
 			if($meta_optimus!="0"){
 

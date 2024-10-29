@@ -24,6 +24,27 @@ class Igtmodel extends CI_Model {
 		}
 		return FALSE;
 	}
+
+	public function getZonaTecnico($rut){
+		$this->db->select('
+		
+			CONCAT(CASE u.id_area
+				WHEN  1 THEN "metro"
+				WHEN  2 THEN "norte"
+				WHEN  3 THEN "sur"
+				WHEN  4 THEN "metro"
+			END) AS area');
+
+		$this->db->where('u.rut', $rut);
+		/* $this->db->where('u.estado', 1); */
+		$res = $this->db->get('usuarios u');
+		if($res->num_rows()>0){
+			$row = $res->row_array();
+			return $row["area"];
+		}
+		return FALSE;
+	}
+
 	public function getProyectoTecnicoRut($rut){
 		$this->db->select('id_proyecto');
 		$this->db->where('estado', 1);
@@ -165,7 +186,7 @@ class Igtmodel extends CI_Model {
 		return FALSE;
 	}
 
-	public function getMetaIndicador($perfil_tecnico,$indicador,$periodo){
+	public function getMetaIndicador($perfil_tecnico,$indicador,$periodo,$zona){
 		if($periodo=="actual"){
 			$this->db->select('utn.meta_actual as meta');
 		}elseif($periodo=="anterior"){
@@ -174,6 +195,7 @@ class Igtmodel extends CI_Model {
 			$this->db->select('utn.meta_anterior as meta');
 		}
 
+		$this->db->where('zona', $zona);
 		$this->db->where('id_nivel', $perfil_tecnico);
 		$this->db->where('id_indicador', $indicador);
 		$res = $this->db->get('usuarios_tecnicos_niveles_metas utn');
@@ -1149,6 +1171,14 @@ class Igtmodel extends CI_Model {
 			empresa,u.id as id,rut,
 		    CONCAT(nombres,'  ',apellidos) as 'nombre_completo',
 		    utn.nivel as nivel,
+		   	
+			CONCAT(CASE u.id_area
+				WHEN  1 THEN 'metro'
+				WHEN  2 THEN 'norte'
+				WHEN  3 THEN 'sur'
+				WHEN  4 THEN 'metro'
+			END) AS zona,
+			
 		    CONCAT(SUBSTRING_INDEX(nombres, ' ', '1'),'  ',SUBSTRING_INDEX(SUBSTRING_INDEX(apellidos, ' ', '-2'), ' ', '1')) as 'nombre_corto',
 		");
 
@@ -1170,7 +1200,7 @@ class Igtmodel extends CI_Model {
 			foreach($res->result_array() as $key){
 				$temp=array();
 				$temp["id"]=$key["rut"];
-				$temp["text"]=$key["rut_format"]."  |  ".$key["nombre_corto"]."  |  ".$key["nivel"];
+				$temp["text"]=$key["rut_format"]."  |  ".$key["nombre_corto"]."  |  ".$key["nivel"]."  |  ".$key["zona"];
 				$array[]=$temp;
 			}
 			return json_encode($array);
