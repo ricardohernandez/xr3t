@@ -107,477 +107,1496 @@
     const base = "<?php echo base_url() ?>";
     const base_url = "<?php echo base_url() ?>";
 
+    /*****SELECTOR TRABAJADOR*****/  
+     
+      $.getJSON(base + "listaTrabajadoresIGT", { jefe : $("#jefe_det").val() } , function(data) {
+        response = data;
+      }).done(function() {
 
-    $.getJSON(base + "listaTrabajadoresIGT", { jefe : $("#jefe_det").val() } , function(data) {
-      response = data;
-    }).done(function() {
-
-      $("#trabajadores").select2({
-          placeholder: 'Seleccione Trabajador | Todos',
-          data: response,
-          width: 'resolve',
-      });
-
-      if(perfil==4){
-        $("#trabajadores").select2().val(r).trigger("change");
-      }else{
-        $("#trabajadores").select2().val("13414632k").trigger("change");
-      }
-
-      dataGraficosIgt()
-
-    /*****CALIDAD*****/   
-
-      var lista_detalle_calidad;
-      var lista_detalle_productividad;
-
-      function inicializarTablaCalidad() {
-        lista_detalle_calidad = $('#lista_detalle_calidad').DataTable({
-          "aaSorting" : [[4,"desc"]],
-            "responsive":false,
-            "scrollY": "208px",
-            "scrollX": true,
-            "sAjaxDataProp": "result",        
-            "bDeferRender": true,
-            "select" : true,
-            
-            "dataSrc": function (json) {
-              $(".btn_filtro_calidad").html('<i class="fa fa-cog fa-1x"></i><span class="sr-only"></span> Filtrar');
-              $(".btn_filtro_calidad").prop("disabled" , false);
-
-              var desde_actual_relojes ="<?php echo $desde_actual_relojes; ?>"
-              var hasta_actual_relojes ="<?php echo $hasta_actual_relojes; ?>"
-              var desde_anterior_relojes ="<?php echo $desde_anterior_relojes; ?>"
-              var hasta_anterior_relojes ="<?php echo $hasta_anterior_relojes; ?>"
-              var desde_anterior2_relojes ="<?php echo $desde_anterior2_relojes; ?>"
-              var hasta_anterior2_relojes ="<?php echo $hasta_anterior2_relojes; ?>"
-              var periodo =$("#periodo_detalle").val()
-
-              if(periodo=="actual"){
-                $("#fecha_f").val(`${desde_actual_relojes.substring(0,5)} - ${hasta_actual_relojes.substring(0,5)}` );
-              }else if(periodo=="anterior"){
-                $("#fecha_f").val(`${desde_anterior_relojes.substring(0,5)} - ${hasta_anterior_relojes.substring(0,5)}`);
-              }else if(periodo=="anterior_2"){
-                $("#fecha_f").val(`${desde_anterior2_relojes.substring(0,5)} - ${hasta_anterior2_relojes.substring(0,5)}`);
-              }
-
-              if($("#trabajadores").val()!=""){
-                return json
-              }else{
-                return false
-              }
-              
-            }, 
-
-            "data": response.calidad,  // Usa el array "calidad" del JSON
-            "columns": [
-              { "data": "tecnico" ,"class":"margen-td centered"},
-              { "data": "rut_tecnico" ,"class":"margen-td centered"},
-              { "data": "comuna" ,"class":"margen-td centered"},
-              { "data": "ot" ,"class":"margen-td centered"},
-              { "data": "fecha" ,"class":"margen-td centered"},
-              { "data": "descripcion" ,"class":"margen-td centered"},
-              { "data": "cierre" ,"class":"margen-td centered"},
-              { "data": "ot_2davisita" ,"class":"margen-td centered"},
-              { "data": "fecha_2davisita" ,"class":"margen-td centered"},
-              { "data": "descripcion_2davisita" ,"class":"margen-td centered"},
-              { "data": "cierre_2davisita" ,"class":"margen-td centered"},
-              { "data": "diferencia_dias" ,"class":"margen-td centered"},
-              { "data": "tipo_red" ,"class":"margen-td centered"},
-              { "data": "falla" ,"class":"margen-td centered"},
-              { "data": "ultima_actualizacion" ,"class":"margen-td centered"}
-            ]
-          });
-
-          [200, 2000, 4000].forEach(retraso => { 
-              setTimeout(() => {
-                  if ($.fn.dataTable.isDataTable('#lista_detalle_calidad')) {
-                      lista_detalle_calidad.columns.adjust(); 
-                  }
-              }, retraso);
-          });
-
-          $(document).on('keyup paste', '#buscador_calidad', function() {
-            if (lista_detalle_calidad) {   
-                lista_detalle_calidad.search($(this).val().trim()).draw();
-            }   
-          }); 
-      }
-
-      function inicializarTablaProductividad(){
-
-        lista_detalle_productividad = $('#lista_detalle_productividad').DataTable({
-          "aaSorting" : [[1,"desc"]],
-            "responsive":false,
-            "scrollY": "208px",
-            "scrollX": true,
-            "sAjaxDataProp": "result",        
-            "bDeferRender": true,
-            "select" : true,
-            
-            "dataSrc": function (json) {
-              $(".btn_filtro_calidad").html('<i class="fa fa-cog fa-1x"></i><span class="sr-only"></span> Filtrar');
-              $(".btn_filtro_calidad").prop("disabled" , false);
-
-              
-              if($("#trabajadores").val()!=""){
-                return json
-              }else{
-                return false
-              }
-              
-            }, 
-            "data": response.productividad,  // Usa el array "calidad" del JSON
-            "columns": [
-            { "data": "tecnico" ,"class":"margen-td centered"},
-            { "data": "fecha" ,"class":"margen-td centered"},
-            { "data": "direccion" ,"class":"margen-td centered"},
-            { "data": "tipo_actividad" ,"class":"margen-td centered"},
-            { "data": "comuna" ,"class":"margen-td centered"},
-            { "data": "estado" ,"class":"margen-td centered"},
-            { "data": "derivado" ,"class":"margen-td centered"},
-            { "data": "puntaje" ,"class":"margen-td centered"},
-            { "data": "ot" ,"class":"margen-td centered"},
-            { "data": "estado_ot" ,"class":"margen-td centered"},
-            { "data": "categoria" ,"class":"margen-td centered"},
-            { "data": "equivalente" ,"class":"margen-td centered"},
-            { "data": "tecnologia" ,"class":"margen-td centered"},
-            ]
-          });
-
-          [200, 2000, 4000].forEach(retraso => { 
-              setTimeout(() => {
-                  if ($.fn.dataTable.isDataTable('#lista_detalle_productividad')) {
-                    lista_detalle_productividad.columns.adjust();  // Usa directamente el ajuste de columnas
-                  }
-              }, retraso);
-          });
-
-          // Búsqueda en tiempo real
-          $(document).on('keyup paste', '#buscador_productividad', function() {
-            if (lista_detalle_productividad) {  // Verifica que esté inicializado
-              lista_detalle_productividad.search($(this).val().trim()).draw();
-            }   
-          });  
- 
-      }
-
-      function actualizarDatosTablas() {
+        $("#trabajadores").select2({
+            placeholder: 'Seleccione Trabajador | Todos',
+            data: response,
+            width: 'resolve',
+        });
 
         if(perfil==4){
-          trabajador = $("#trabajador").val();
+          $("#trabajadores").select2().val(r).trigger("change");
         }else{
-          trabajador = $("#trabajadores").val();
+          $("#trabajadores").select2().val("13414632k").trigger("change");
         }
 
-        $.ajax({
-          url: "<?php echo base_url(); ?>datosTablas",
-          data: {
-              periodo: $("#periodo_detalle").val(),
-              jefe: $("#jefe_det").val(),
-              trabajador: trabajador
-          },
-          dataType: "json",
-          success: function(response) {
-            if ($.fn.DataTable.isDataTable('#lista_detalle_calidad')) {
-                lista_detalle_calidad.clear().rows.add(response.calidad).draw();
-            } else {
-                inicializarTablaCalidad(); // Inicializa si no está
-                lista_detalle_calidad.clear().rows.add(response.calidad).draw();
-            }
+        /*****DATA TABLAS*****/   
 
-            if ($.fn.DataTable.isDataTable('#lista_detalle_productividad')) {
-                lista_detalle_productividad.clear().rows.add(response.productividad).draw();
-            } else {
-                inicializarTablaProductividad(); // Inicializa si no está
-                lista_detalle_productividad.clear().rows.add(response.productividad).draw();
-            }
-           
-           }
-       });
-      } 
+          var lista_detalle_calidad;
+          var lista_detalle_productividad;
+          var lista_max;
+          var lista_infracciones;
 
-      actualizarDatosTablas()
-       
-        $(document).off('click', '.excel_calidad').on('click', '.excel_calidad',function(event) {
-          event.preventDefault();
+          function inicializarTablaCalidad() {
+            lista_detalle_calidad = $('#lista_detalle_calidad').DataTable({
+              "aaSorting" : [[4,"desc"]],
+                "responsive":false,
+                "scrollY": "208px",
+                "scrollX": true,
+                "sAjaxDataProp": "result",        
+                "bDeferRender": true,
+                "select" : true,
+                
+                "dataSrc": function (json) {
+                  $(".btn_filtro_calidad").html('<i class="fa fa-cog fa-1x"></i><span class="sr-only"></span> Filtrar');
+                  $(".btn_filtro_calidad").prop("disabled" , false); 
+                  if($("#trabajadores").val()!=""){
+                    return json
+                  }else{
+                    return false
+                  }
+                  
+                }, 
 
-          if(perfil<=3){
-            trabajador = $("#trabajadores").val()
-          }else{
-            trabajador = $("#trabajador").val();
+                "data": response.calidad,  // Usa el array "calidad" del JSON
+                "columns": [
+                  { "data": "tecnico" ,"class":"margen-td centered"},
+                  { "data": "rut_tecnico" ,"class":"margen-td centered"},
+                  { "data": "comuna" ,"class":"margen-td centered"},
+                  { "data": "ot" ,"class":"margen-td centered"},
+                  { "data": "fecha" ,"class":"margen-td centered"},
+                  { "data": "descripcion" ,"class":"margen-td centered"},
+                  { "data": "cierre" ,"class":"margen-td centered"},
+                  { "data": "ot_2davisita" ,"class":"margen-td centered"},
+                  { "data": "fecha_2davisita" ,"class":"margen-td centered"},
+                  { "data": "descripcion_2davisita" ,"class":"margen-td centered"},
+                  { "data": "cierre_2davisita" ,"class":"margen-td centered"},
+                  { "data": "diferencia_dias" ,"class":"margen-td centered"},
+                  { "data": "tipo_red" ,"class":"margen-td centered"},
+                  { "data": "falla" ,"class":"margen-td centered"},
+                  { "data": "ultima_actualizacion" ,"class":"margen-td centered"}
+                ]
+              });
+
+              [200, 2000, 4000].forEach(retraso => { 
+                  setTimeout(() => {
+                      if ($.fn.dataTable.isDataTable('#lista_detalle_calidad')) {
+                          lista_detalle_calidad.columns.adjust(); 
+                      }
+                  }, retraso);
+              });
+
+              $(document).on('keyup paste', '#buscador_calidad', function() {
+                if (lista_detalle_calidad) {   
+                    lista_detalle_calidad.search($(this).val().trim()).draw();
+                }   
+              }); 
           }
 
-          var jefe = perfil<=3 ? $("#jefe_det").val() : "-";
-          jefe = jefe=="" ? "-" : jefe;
+          function inicializarTablaProductividad(){
 
-          if(trabajador=="" || trabajador==undefined){
-            trabajador="-"
-          }
+            lista_detalle_productividad = $('#lista_detalle_productividad').DataTable({
+              "aaSorting" : [[1,"desc"]],
+                "responsive":false,
+                "scrollY": "208px",
+                "scrollX": true,
+                "sAjaxDataProp": "result",        
+                "bDeferRender": true,
+                "select" : true,
+                
+                "dataSrc": function (json) {
+                  $(".btn_filtro_calidad").html('<i class="fa fa-cog fa-1x"></i><span class="sr-only"></span> Filtrar');
+                  $(".btn_filtro_calidad").prop("disabled" , false);
 
-          var periodo = $("#periodo_detalle").val()=="" ? "actual" : $("#periodo_detalle").val()
-          window.location="excel_calidad/"+periodo+"/"+trabajador+"/-";
-        });
+                  
+                  if($("#trabajadores").val()!=""){
+                    return json
+                  }else{
+                    return false
+                  }
+                  
+                }, 
+                "data": response.productividad,  // Usa el array "calidad" del JSON
+                "columns": [
+                { "data": "tecnico" ,"class":"margen-td centered"},
+                { "data": "fecha" ,"class":"margen-td centered"},
+                { "data": "direccion" ,"class":"margen-td centered"},
+                { "data": "tipo_actividad" ,"class":"margen-td centered"},
+                { "data": "comuna" ,"class":"margen-td centered"},
+                { "data": "estado" ,"class":"margen-td centered"},
+                { "data": "derivado" ,"class":"margen-td centered"},
+                { "data": "puntaje" ,"class":"margen-td centered"},
+                { "data": "ot" ,"class":"margen-td centered"},
+                { "data": "estado_ot" ,"class":"margen-td centered"},
+                { "data": "categoria" ,"class":"margen-td centered"},
+                { "data": "equivalente" ,"class":"margen-td centered"},
+                { "data": "tecnologia" ,"class":"margen-td centered"},
+                ]
+              });
+
+              [200, 2000, 4000].forEach(retraso => { 
+                  setTimeout(() => {
+                      if ($.fn.dataTable.isDataTable('#lista_detalle_productividad')) {
+                        lista_detalle_productividad.columns.adjust();  // Usa directamente el ajuste de columnas
+                      }
+                  }, retraso);
+              });
+
+              // Búsqueda en tiempo real
+              $(document).on('keyup paste', '#buscador_productividad', function() {
+                if (lista_detalle_productividad) {  // Verifica que esté inicializado
+                  lista_detalle_productividad.search($(this).val().trim()).draw();
+                }   
+              });  
     
-        $(document).off('click', '.excel_productividad').on('click', '.excel_productividad',function(event) {
-          event.preventDefault();
-          // var hasta = $("#hasta_f").val();  
-          if(perfil==4){
-            trabajador = $("#trabajador").val()
-          }else{
-            trabajador = $("#trabajadores").val();
           }
 
-          var jefe = perfil<=3 ? $("#jefe_det").val() : "-";
-          jefe = jefe=="" ? "-" : jefe;
+          function inicializarTablaMax() {
+            lista_max = $('#lista_max').DataTable({
+              "aaSorting" : [[1,"desc"]],
+              "responsive":false,
+              "scrollY": "248px",
+              "scrollX": true,
+              "sAjaxDataProp": "result",        
+              "bDeferRender": true,
+              "select" : true,
+              "dataSrc": function (json) {
+                var desde_actual="<?php echo $desde_actual_prod; ?>"
+                var hasta_actual="<?php echo $hasta_actual_prod; ?>"
+                var desde_anterior="<?php echo $desde_anterior_prod; ?>"
+                var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
+                var periodo =$("#periodo_detalle").val()
+                if($("#trabajadores").val()!=""){
+                  return json
+                }else{
+                  return false
+                }
 
-          if(trabajador==""){
-            trabajador="-"
+              },       
+
+              "data": response.max,   
+              "columns": [
+                { "data": "patente" ,"class":"margen-td centered"},
+                { "data": "fecha" ,"class":"margen-td centered"},
+                { "data": "hora" ,"class":"margen-td centered"},
+                { "data": "max" ,"class":"margen-td centered"},
+                { "data": "carga" ,"class":"margen-td centered"},
+              ],
+            });
+
+            [200, 2000, 4000].forEach(retraso => { 
+                setTimeout(() => {
+                    if ($.fn.dataTable.isDataTable('#lista_max')) {
+                      lista_max.columns.adjust(); 
+                    }
+                }, retraso);
+            });
+
           }
 
-          var periodo = $("#periodo_detalle").val();  
+          function inicializarTablaInfracciones(){
 
-          if(periodo==""){
-            periodo="actual"
-          }
+            lista_infracciones = $('#lista_infracciones').DataTable({
+              "order":[[0,'desc']],
+              "responsive":false,
+              "scrollY": "248px",
+              "scrollX": true,
+              "sAjaxDataProp": "result",        
+              "bDeferRender": true,
+              "select" : true,
+              "dataSrc": function (json) { 
+                if($("#trabajadores").val()!=""){
+                  return json
+                }else{
+                  return false
+                } 
+              },       
 
-          // window.location="excel_detalle/"+desde+"/"+hasta+"/"+trabajador;
-          window.location="excel_detalle_prod_igt/"+periodo+"/"+trabajador+"/-";
-
-        });
-
-        $(document).off('click', '.excel_dtv').on('click', '.excel_dtv',function(event) {
-          event.preventDefault();
-          // var hasta = $("#hasta_f").val();  
-          if(perfil==4){
-            trabajador = $("#trabajador").val()
-          }else{
-            trabajador = $("#trabajadores").val();
-          }
-
-          var jefe = perfil<=3 ? $("#jefe_det").val() : "-";
-          jefe = jefe=="" ? "-" : jefe;
-
-          if(trabajador==""){
-            trabajador="-"
-          }
-
-          var periodo = $("#periodo_detalle").val();  
-
-          if(periodo==""){
-            periodo="actual"
-          }
-
-          // window.location="excel_detalle/"+desde+"/"+hasta+"/"+trabajador;
-          window.location="excel_dtv/"+periodo+"/"+trabajador+"/-";
-
-        })
-
-
-      /*****DTV*****/ 
-
-        var lista_dtv = $('#lista_dtv').DataTable({
-        "responsive":false,
-        "aaSorting" : [[1,"desc"]],
-        "scrollY": "168px",
-        "scrollX": true,
-        "sAjaxDataProp": "result",        
-        "bDeferRender": true,
-        "select" : true,
-        // "columnDefs": [{ orderable: false, targets: 0 }  ],
-        "ajax": {
-            "url":"<?php echo base_url();?>listaDtv",
-            "dataSrc": function (json) {
-              var desde_actual="<?php echo $desde_actual_prod; ?>"
-              var hasta_actual="<?php echo $hasta_actual_prod; ?>"
-              var desde_anterior="<?php echo $desde_anterior_prod; ?>"
-              var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
-              var periodo =$("#periodo_detalle").val()
-
-            /* if(periodo=="actual"){
-                $("#fecha_f").val(`${desde_actual.substring(0,5)} - ${hasta_actual.substring(0,5)}`);
-              }else if(periodo=="anterior"){
-                $("#fecha_f").val(`${desde_actual.substring(0,5)} - ${hasta_actual.substring(0,5)}`);
-              }*/
-
-              if($("#trabajadores").val()!=""){
-                return json
-              }else{
-                return false
-              }
-            },       
-            data: function(param){
-              
-              param.periodo = $("#periodo_detalle").val();
-              param.jefe = $("#jefe_det").val();
-
-              if(perfil==4){
-                param.trabajador = $("#trabajador").val();
-              }else{
-                param.trabajador = $("#trabajadores").val();
-              }
-            }
-          },    
-        
-        "columns": [
-            { "data": "n_work_orden" ,"class":"margen-td centered"},
-            { "data": "rut_tecnico" ,"class":"margen-td centered"},
-            { "data": "nombre_tecnico" ,"class":"margen-td centered"},
-            { "data": "domicilio" ,"class":"margen-td centered"},
-            { "data": "ciudad" ,"class":"margen-td centered"},
-            { "data": "servicio" ,"class":"margen-td centered"},
-            { "data": "fecha_finalizacion" ,"class":"margen-td centered"},
-            { "data": "estado" ,"class":"margen-td centered"},
-          ]
-        });
-        
-        $(document).on('keyup paste', '#buscador_dtv', function() {
-                lista_dtv.search($(this).val().trim()).draw();
-        });
-
-        [200, 2000, 4000].forEach(retraso => {
-          setTimeout(() => {
-            const lista_dtv = $.fn.dataTable.fnTables(true);
-            if (lista_dtv.length) $(lista_dtv).dataTable().fnAdjustColumnSizing();
-          }, retraso);
-        });
-
-      
-      /*****ODOMETRO*****/   
-
-        var lista_max = $('#lista_max').DataTable({
-        "aaSorting" : [[1,"desc"]],
-        "responsive":false,
-        "scrollY": "248px",
-        "scrollX": true,
-        "sAjaxDataProp": "result",        
-        "bDeferRender": true,
-        "select" : true,
-          "ajax": {
-            "dataSrc": function (json) {
-
-              var desde_actual="<?php echo $desde_actual_prod; ?>"
-              var hasta_actual="<?php echo $hasta_actual_prod; ?>"
-              var desde_anterior="<?php echo $desde_anterior_prod; ?>"
-              var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
-              var periodo =$("#periodo_detalle").val()
-              if($("#trabajadores").val()!=""){
-                return json
-              }else{
-                return false
-              }
-            
-            },       
-            data: function(param){
-              param.periodo = $("#periodo_detalle").val();
-              param.jefe = $("#jefe_det").val();
-              if(perfil==4){
-                param.trabajador = $("#trabajador").val();
-              }else{
-                param.trabajador = $("#trabajadores").val();
-              }
-            },
-            "url":"<?php echo base_url();?>listaMaxIgt",
-
-          },    
-
-          "columns": [
-              { "data": "patente" ,"class":"margen-td centered"},
-              { "data": "fecha" ,"class":"margen-td centered"},
-              { "data": "hora" ,"class":"margen-td centered"},
-              { "data": "max" ,"class":"margen-td centered"},
-              { "data": "carga" ,"class":"margen-td centered"},
-            ],
-          });
-
-          [200, 2000, 4000].forEach(retraso => {
-            setTimeout(() => {
-              const lista_max = $.fn.dataTable.fnTables(true);
-              if (lista_max.length) $(lista_max).dataTable().fnAdjustColumnSizing();
-            }, retraso);
-          });
-      
-
-    
-      /*****INFRACCIONES*****/ 
-
-      var lista_infracciones = $('#lista_infracciones').DataTable({
-        "order":[[0,'desc']],
-        "responsive":false,
-        "scrollY": "248px",
-        "scrollX": true,
-        "sAjaxDataProp": "result",        
-        "bDeferRender": true,
-        "select" : true,
-        "ajax": {
-          "dataSrc": function (json) {
-            var desde_actual="<?php echo $desde_actual_prod; ?>"
-            var hasta_actual="<?php echo $hasta_actual_prod; ?>"
-            var desde_anterior="<?php echo $desde_anterior_prod; ?>"
-            var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
-            var periodo =$("#periodo_detalle").val()
-            if($("#trabajadores").val()!=""){
-              return json
-            }else{
-              return false
-            }
+              "data": response.infracciones,   
+              "columns": [
+                { "data": "fecha" ,"class":"margen-td centered"},
+                { "data": "patente" ,"class":"margen-td centered"},
+                { "data": "v_max" ,"class":"margen-td centered"},
+                { "data": "lim_v" ,"class":"margen-td centered"},
+                { "data": "hora_inicio" ,"class":"margen-td centered"},
+                { "data": "hora_fin" ,"class":"margen-td centered"},
+                { "data": "direccion_inicio" ,"class":"margen-td centered"},
+                { "data": "direccion_fin" ,"class":"margen-td centered"},
+                { "data": "duracion" ,"class":"margen-td centered"},
+              ],
+            });
           
-          },       
-          data: function(param){
-            param.periodo = $("#periodo_detalle").val();
-            param.jefe = $("#jefe_det").val();
+            [200, 2000, 4000].forEach(retraso => {
+              setTimeout(() => {
+                const lista_infracciones = $.fn.dataTable.fnTables(true);
+                if (lista_infracciones.length) $(lista_infracciones).dataTable().fnAdjustColumnSizing();
+              }, retraso);
+            });
+          }
+
+          function actualizarDatosTablas() {
+            var desde_actual_relojes ="<?php echo $desde_actual_relojes; ?>"
+            var hasta_actual_relojes ="<?php echo $hasta_actual_relojes; ?>"
+            var desde_anterior_relojes ="<?php echo $desde_anterior_relojes; ?>"
+            var hasta_anterior_relojes ="<?php echo $hasta_anterior_relojes; ?>"
+            var desde_anterior2_relojes ="<?php echo $desde_anterior2_relojes; ?>"
+            var hasta_anterior2_relojes ="<?php echo $hasta_anterior2_relojes; ?>"
+           
+            var periodo =$("#periodo_detalle").val()
+            var jefe =$("#jefe_det").val()
+
             if(perfil==4){
-              param.trabajador = $("#trabajador").val();
+              trabajador = $("#trabajador").val();
             }else{
-              param.trabajador = $("#trabajadores").val();
+              trabajador = $("#trabajadores").val();
             }
-          },
-          "url":"<?php echo base_url();?>listaInfracciones",
-        },    
-        "columns": [
-          { "data": "fecha" ,"class":"margen-td centered"},
-          { "data": "patente" ,"class":"margen-td centered"},
-          { "data": "v_max" ,"class":"margen-td centered"},
-          { "data": "lim_v" ,"class":"margen-td centered"},
-          { "data": "hora_inicio" ,"class":"margen-td centered"},
-          { "data": "hora_fin" ,"class":"margen-td centered"},
-          { "data": "direccion_inicio" ,"class":"margen-td centered"},
-          { "data": "direccion_fin" ,"class":"margen-td centered"},
-          { "data": "duracion" ,"class":"margen-td centered"},
-        ],
-      });
-    
-      [200, 2000, 4000].forEach(retraso => {
-        setTimeout(() => {
-          const lista_infracciones = $.fn.dataTable.fnTables(true);
-          if (lista_infracciones.length) $(lista_infracciones).dataTable().fnAdjustColumnSizing();
-        }, retraso);
-      });
 
-
-
-      /*****FILTROS*****/ 
-
-        $(document).off('change', '#periodo_detalle').on('change', '#periodo_detalle', function(event) {
-            if ($("#trabajadores").val() != "") {
-                dataGraficosIgt(); // Llama a la función adicional que necesites
-                actualizarDatosTablas(); // Llama a la función para actualizar las tablas
+            if(periodo=="actual"){
+              $("#fecha_f").val(`${desde_actual_relojes.substring(0,5)} - ${hasta_actual_relojes.substring(0,5)}` );
+            }else if(periodo=="anterior"){
+              $("#fecha_f").val(`${desde_anterior_relojes.substring(0,5)} - ${hasta_anterior_relojes.substring(0,5)}`);
+            }else if(periodo=="anterior_2"){
+              $("#fecha_f").val(`${desde_anterior2_relojes.substring(0,5)} - ${hasta_anterior2_relojes.substring(0,5)}`);
             }
-        });
+
+
+            $.ajax({
+              url: "<?php echo base_url(); ?>datosTablas",
+              data: {
+                  periodo: periodo,
+                  jefe: jefe,
+                  trabajador: trabajador
+              },
+              dataType: "json",
+              success: function(response) {
+
+                const tablas = [
+                    { id: '#lista_detalle_calidad', datos: response.calidad, inicializar: inicializarTablaCalidad },
+                    { id: '#lista_detalle_productividad', datos: response.productividad, inicializar: inicializarTablaProductividad },
+                    { id: '#lista_max', datos: response.max, inicializar: inicializarTablaMax },
+                    { id: '#lista_infracciones', datos: response.infracciones, inicializar: inicializarTablaInfracciones }
+                ];
+
+                tablas.forEach(({ id, datos, inicializar }) => {
+                    if ($.fn.DataTable.isDataTable(id)) {
+                        $(id).DataTable().clear().rows.add(datos).draw();
+                    } else {
+                        inicializar();
+                        $(id).DataTable().clear().rows.add(datos).draw();
+                    }
+                });
+
+              }
+          });
+          } 
+
+          dataGraficosIgt()
+          actualizarDatosTablas()
+
+        /*****GRAFICOS*****/ 
+
+          function dataGraficosIgt(){
+            var periodo = $("#periodo_detalle").val();
+            var trabajador = perfil <= 3 ? $("#trabajadores").val() : $("#trabajador").val();
+            var proyecto = ""
+
+            $.ajax({
+              url: base_url+"dataGraficosIgt"+"?"+$.now(),  
+              type: 'POST',
+              data:{periodo:periodo,trabajador:trabajador},
+              dataType:"json",
+              beforeSend:function(){
+                $("#load").show()
+                $(".body").hide()
+              },
+              success: function (json) {
+                $("#load").hide()
+                $(".body").fadeIn(500)
+
+                setTimeout( function () {
+                  $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
+                }, 500 );
+
+              //PRODUCTIVIDAD NFTT
+                if(json.hasOwnProperty("data_prom_nftt") && json.data_prom_nftt.meta!="0"){
+
+                  $("#prom_nftt").text(json.data_prom_nftt.data.promedio).show()
+                  $(".prom_nftt").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_nftt.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_prom_nftt.meta,
+                    redFrom:100,
+                    redTo:150,
+                    yellowFrom:150,
+                    yellowTo: json.data_prom_nftt.meta,
+                    greenFrom: json.data_prom_nftt.meta,
+                    greenTo:json.data_prom_nftt.meta+50,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_prom_nftt.data[1][1]
+                  const meta = json.data_prom_nftt.meta
+                  const cumplimiento = json.data_prom_nftt.cumplimiento
+
+                  $(".meta_prom_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_nftt'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".prom_nftt").show()
+                }else{
+                  $(".prom_nftt").hide()
+                }
+
+              //CALIDAD NFTT
+                if(json.hasOwnProperty("data_calidad_nftt") && json.data_calidad_nftt.meta!="0"){
+
+                  $("#calidad_nftt").text(json.data_calidad_nftt.data.calidad).show()
+                  $(".calidad_nftt").show()
+
+                  var calidad_nftt = google.visualization.arrayToDataTable(json.data_calidad_nftt.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
+                    redFrom:parseFloat(json.data_calidad_nftt.meta),
+                    redTo:parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
+                    greenFrom: 0,
+                    greenTo:parseFloat(json.data_calidad_nftt.meta),
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_calidad_nftt.data[1][1]
+                  const meta = json.data_calidad_nftt.meta
+                  const cumplimiento = json.data_calidad_nftt.cumplimiento
+
+                  $(".meta_calidad_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_nftt'));
+                  chart.draw(calidad_nftt, options);
+
+                  $(".calidad_nftt").show()
+
+                }else{
+                  $(".calidad_nftt").hide()
+                }
+
+
+              // GRAFICO PROMEDIO FTTH
+              
+                if(json.hasOwnProperty("data_prom_ftth") && json.data_prom_ftth.meta!="0"){
+                  
+                  $("#prom_ftth").text(json.data_prom_ftth.data.puntos).show()
+                  $(".prom_ftth").show()
+
+                  var data_prom_ftth = google.visualization.arrayToDataTable(json.data_prom_ftth.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_prom_ftth.meta,
+                    redFrom:1,
+                    redTo:2,
+                    yellowFrom:2,
+                    yellowTo: json.data_prom_ftth.meta,
+                    greenFrom: json.data_prom_ftth.meta,
+                    greenTo:json.data_prom_ftth.meta+1,
+                  };
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_ftth'));
+                  chart.draw(data_prom_ftth, options);
+
+                  const value = json.data_prom_ftth.data[1][1]
+                  const meta = json.data_prom_ftth.meta
+
+                  const cumplimiento = json.data_prom_ftth.cumplimiento
+
+                  $(".meta_prom_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                }else{
+                  $(".prom_ftth").hide()
+                }
+
+          
+            
+              // GRAFICO PROMEDIO PUNTOS HFC
+
+                if(json.hasOwnProperty("data_prom_hfc") && json.data_prom_hfc.meta!="0"){
+
+                  $("#prom_hfc").text(json.data_prom_hfc.data.promedio).show()
+                  $(".prom_hfc").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_hfc.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_prom_hfc.meta,
+                    redFrom:100,
+                    redTo:150,
+                    yellowFrom:150,
+                    yellowTo: json.data_prom_hfc.meta,
+                    greenFrom: json.data_prom_hfc.meta,
+                    greenTo:json.data_prom_hfc.meta+50,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_prom_hfc.data[1][1]
+                  const meta = json.data_prom_hfc.meta
+                  const cumplimiento = json.data_prom_hfc.cumplimiento
+
+                  $(".meta_prom_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_hfc'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".prom_hfc").show()
+                }else{
+                  $(".prom_hfc").hide()
+                }
+                
+
+        
+
+              // GRAFICO DIAS TRABAJADOS
+
+
+                if(json.hasOwnProperty("data_dias_hfc")  && json.data_dias_hfc.data!=false){
+
+                  $("#dias_trabajados_hfc").text(json.data_dias_hfc.data).show()
+                  $(".dias_trabajados_hfc").show()
+
+                  var data_dias = google.visualization.arrayToDataTable(json.data_dias_hfc.data);
+              
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_dias_hfc.meta,
+                    redFrom:15,
+                    redTo:18,
+                    yellowFrom:18,
+                    yellowTo: json.data_dias_hfc.meta,
+                    greenFrom: json.data_dias_hfc.meta,
+                    greenTo:json.data_dias_hfc.meta+1,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_dias_hfc.data[1][1]
+                  const meta = json.data_dias_hfc.meta
+                  
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_hfc'));
+                  chart.draw(data_dias, options);
+
+                  $(".dias_trabajados_hfc").show()
+                  
+                }else{
+                  $(".dias_trabajados_hfc").hide()
+                }
+
+
+                if(json.hasOwnProperty("data_dias_ftth") && json.data_dias_ftth.data!=false){
+
+                  $("#dias_trabajados_ftth").text(json.data_dias_ftth.data.dias).show()
+                  $(".dias_trabajados_ftth").show()
+
+                  var data_dias = google.visualization.arrayToDataTable(json.data_dias_ftth.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_dias_ftth.meta,
+                    redFrom:15,
+                    redTo:18,
+                    yellowFrom:18,
+                    yellowTo: json.data_dias_ftth.meta,
+                    greenFrom: json.data_dias_ftth.meta,
+                    greenTo:json.data_dias_ftth.meta+1,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_dias_ftth.data[1][1]
+                  const meta = json.data_dias_ftth.meta
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_ftth'));
+                  chart.draw(data_dias, options);
+
+                  $(".dias_trabajados_ftth").show()
+                  
+                }else{
+                  $(".dias_trabajados_ftth").hide()
+                }
+
+
+                if(json.hasOwnProperty("data_asistencia") && json.data_asistencia.data!=false){
+
+                  $("#asistencia").text(json.data_asistencia.data).show()
+                  $(".asistencia").show()
+
+                  var data_dias = google.visualization.arrayToDataTable(json.data_asistencia.data);
+              
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_asistencia.meta,
+                    redFrom:15,
+                    redTo:18,
+                    yellowFrom:18,
+                    yellowTo: json.data_asistencia.meta,
+                    greenFrom: json.data_asistencia.meta,
+                    greenTo:json.data_asistencia.meta+1,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_asistencia.data[1][1]
+                  const meta = json.data_asistencia.meta
+                  
+                  $(".meta_asistencia_green").html(`${value} <i class="fa-solid "></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_asistencia'));
+                  chart.draw(data_dias, options);
+
+                  $(".asistencia").show()
+                  
+                }else{
+                  $(".asistencia").hide()
+                }
+
+
+                if(json.hasOwnProperty("data_infracciones") && json.data_infracciones.data!=false){
+
+                  $("#data_infracciones").text(json.data_infracciones.data).show()
+                  $(".data_infracciones").show()
+
+                  var data_dias = google.visualization.arrayToDataTable(json.data_infracciones.data);
+
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: 10,
+                    redFrom:1,
+                    redTo:10,
+                    greenFrom: 0,
+                    greenTo:1,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_infracciones.data[1][1]
+                  const meta = json.data_infracciones.meta
+
+                  $(".meta_infracciones_green").html(`${value} <i class="fa-solid "></i>`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_infracciones'));
+                  chart.draw(data_dias, options);
+
+                  $(".infracciones").show()
+
+                }else{
+                    $(".infracciones").hide()
+                }
+
+              // GRAFICO CALIDAD HFC 
+
+                if(json.hasOwnProperty("data_calidad_hfc") && json.data_calidad_hfc.meta!="0"){
+
+                  $("#calidad_hfc").text(json.data_calidad_hfc.data.calidad).show()
+                  $(".calidad_hfc").show()
+
+                  var calidad_hfc = google.visualization.arrayToDataTable(json.data_calidad_hfc.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
+                    redFrom:parseFloat(json.data_calidad_hfc.meta),
+                    redTo:parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
+                    greenFrom: 0,
+                    greenTo:parseFloat(json.data_calidad_hfc.meta),
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_calidad_hfc.data[1][1]
+                  const meta = json.data_calidad_hfc.meta
+                  const cumplimiento = json.data_calidad_hfc.cumplimiento
+
+                  $(".meta_calidad_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_hfc'));
+                  chart.draw(calidad_hfc, options);
+
+                  $(".calidad_hfc").show()
+                  
+                }else{
+                  $(".calidad_hfc").hide()
+                }
+
+              // GRAFICO CALIDAD FTTH 
+
+                if(json.hasOwnProperty("data_calidad_ftth") && json.data_calidad_ftth.meta!="0"){
+
+                  $("#calidad_ftth").text(json.data_calidad_ftth.data.calidad).show()
+                  $(".calidad_ftth").show()
+
+                  var calidad_ftth = google.visualization.arrayToDataTable(json.data_calidad_ftth.data);
+                  var options = {
+
+                    height: 130,
+                    min: 0,
+                    max: parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
+                    redFrom:parseFloat(json.data_calidad_ftth.meta),
+                    redTo:parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
+                    greenFrom: 0,
+                    greenTo:parseFloat(json.data_calidad_ftth.meta),
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_calidad_ftth.data[1][1]
+                  const meta = json.data_calidad_ftth.meta
+
+                  const cumplimiento = json.data_calidad_ftth.cumplimiento
+
+                  $(".meta_calidad_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_ftth'));
+                  chart.draw(calidad_ftth, options);
+
+                  $(".calidad_ftth").show()
+          
+                }else{
+                  $(".calidad_ftth").hide()
+                }
+
+              // GRAFICO  DECLARACION OT 
+
+                if(json.hasOwnProperty("data_declaracion_ot") && json.data_declaracion_ot.data!=false){
+
+                  $("#declaracion_ot").text(json.data_declaracion_ot.data.declaracion).show()
+                  $(".declaracion_ot").show()
+
+                  var declaracion_ot = google.visualization.arrayToDataTable(json.data_declaracion_ot.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: 100,
+                    redFrom:50,
+                    redTo:75,
+                    yellowFrom:75,
+                    yellowTo: json.data_declaracion_ot.meta,
+                    greenFrom: json.data_declaracion_ot.meta,
+                    greenTo:101,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_declaracion_ot.data[1][1]
+                  const meta = json.data_declaracion_ot.meta
+
+                  $(".meta_declaracion_ot_green").html(`${value}% <i class="fa-solid "></i>`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_declaracion_ot'));
+                  chart.draw(declaracion_ot, options);
+
+                  $(".declaracion_ot").show()
+                  
+                }else{
+                  $(".declaracion_ot").hide()
+                }
+
+
+              // AST
+
+                if(json.hasOwnProperty("data_ast") && json.data_ast.data!=false){
+
+                $("#ast").text(json.data_ast.data.declaracion).show()
+                $(".ast").show()
+
+                var declaracion_ot = google.visualization.arrayToDataTable(json.data_ast.data);
+                var options = {
+                  height: 130,
+                    min: 0,
+                    max: json.data_ast.data[1],
+                  /*    greenFrom: 1,
+                    greenTo:json.data_ast.data[1], */
+                    minorTicks: 5,
+                };
+
+                const value = json.data_ast.data[1]
+                const meta = json.data_ast.meta
+                const porcentaje = json.data_ast.porcentaje
+
+                $(".meta_ast_green").html(`${porcentaje} <i class="fa-solid"></i>%`).show()
+
+                var chart = new google.visualization.Gauge(document.getElementById('grafico_ast'));
+                chart.draw(declaracion_ot, options);
+
+                $(".ast").show()
+
+                }else{
+                  $(".ast").hide()
+                }
+                
+              // FOTO
+
+                if(json.hasOwnProperty("foto")){
+                  $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(130).width(130);
+                  $(".foto_tecnico").show()
+                }else{
+                  $("#foto_tecnico").attr("src", `./assets3/imagenes/logo.png`).show().height(40).width(90);
+                  $(".foto_tecnico").hide()
+                }
+
+                $(".actualizacion_calidad").html("<b>Última actualización planilla : "+json.actualizacion_calidad+"</b>");
+                $(".actualizacion_productividad").html("<b>Última actualización planilla : "+json.actualizacion_productividad+"</b>");
+
+              // CALIDAD HFC
+
+                /* if(json.hasOwnProperty("data_calidad_hfc_periodos")){
+
+                  $("#graficoHFC").show()
+                  $(".graficoHFC").show()
+
+                  var graficoHFC = google.visualization.arrayToDataTable(json.data_calidad_hfc_periodos.data);
+                  graficoHFC.sort([{column: 4, desc: false}])
+
+                  var options = {
+                    isStacked: true,
+                    width: "100%",
+                    height: 330,
+                    is3D:true,
+                    colors:["#2f81f7","#DC3912"],
+                    fontName: 'ubuntu',
+                    bar: {groupWidth: "25%"},
+                    annotations: {
+                        textStyle: {
+                          fontSize: 12,
+                          color: '#808080',
+                          auraColor: 'transparent'
+                        },
+                        alwaysOutside: false,  
+                          stem:{
+                            color: 'transparent',
+                            length: 8
+                          },   
+                    },
+                    chartArea:{
+                    left:40,
+                    right:40,
+                    bottom:40,
+                    top:50,
+                    width:"100%",
+                    height:"100%",
+                    },
+
+                    backgroundColor: 'transparent',
+                    titleTextStyle: {
+                    color: '#808080',
+                    fontSize: 13, 
+                    fontWidth: 'normal',
+                    bold:true
+                    },
+
+                    legend: {
+                    'position':'top',
+                    'alignment':'center',
+                      textStyle: {
+                        fontSize: 12,
+                        bold:true,
+                        color:'#808080'
+                      }
+                    }, 
+
+                    hAxis: {
+                      textStyle:{
+                        color: '#808080', 
+                        fontSize: 12,
+                        bold:false,
+                      },
+                    },
+                    vAxis: {
+                      textStyle:{
+                        color: '#808080',
+                        bold:false,
+                        fontSize: 12
+                      },
+                    },
+
+                    tooltip:{textStyle:{fontSize:12},isHtml: true},
+
+                    vAxes: {
+                      0: 
+                        {
+                        textStyle:{color: '#808080',bold:false,fontSize: 12},
+                          gridlines: {color:'#808080', count:0},
+                          viewWindowMode:'explicit',
+                      
+                        },
+                        1: 
+                        {
+                          textStyle:{color: '#808080',bold:false,fontSize: 12},
+                            gridlines: {color:'transparent', count:0},
+                        
+                          }
+                    },
+
+                    isStacked: true,        
+                    seriesType:'bars',
+                    series: {
+                      0: {
+                        type: 'line',
+                        color: 'grey',
+                        curveType: 'function',
+                        lineWidth: 2,
+                        pointSize: 5,
+                        pointShape: 'square',
+                        targetAxisIndex:0,
+                        annotations: {
+                          stem:{
+                              length: 4
+                          },   
+                        }
+                      },
+                      1: {
+                        type: 'bars',
+                        color: '#1A56DB',
+                        targetAxisIndex:1,
+                        annotations: {
+                        style: 'line',
+                        textStyle: {
+                          fontSize: 12,
+                          color: 'black',
+                          strokeSize: 1,
+                          auraColor: 'transparent'
+                        },
+                        alwaysOutside: false,  
+                        stem:{
+                          color: 'transparent',
+                          length: 8
+                        },   
+                        }
+                      },
+                      2: {
+                        type: 'bars',
+                        color: '#ED7D31',
+                        targetAxisIndex:1,
+                        annotations: {
+                        style: 'line',
+                        textStyle: {
+                          fontSize: 12,
+                          color: 'black',
+                          strokeSize: 1,
+                          auraColor: 'transparent'
+                        },
+                        alwaysOutside: false,  
+                        stem:{
+                            color: 'transparent',
+                            length: 8
+                          },   
+                        }
+                      }
+                    },
+                  };
+
+                  var chart = new google.visualization.ComboChart(document.getElementById('graficoHFC'));
+                  chart.draw(graficoHFC, options);
+
+                }else{
+                  $(".graficoHFC").show()
+                  $("#graficoHFC").html("<span class='title_section p-3'>No aplica</span>").show()
+                } */
+
+              // CALIDAD FTTH
+
+              /*  if(json.hasOwnProperty("data_calidad_ftth_periodos")){
+
+                  $("#graficoFTTH").show()
+                  $(".graficoFTTH").show()
+
+                  var graficoFTTH = google.visualization.arrayToDataTable(json.data_calidad_ftth_periodos.data);
+                  graficoFTTH.sort([{column: 4, desc: false}])
+
+                  var options = {
+                    isStacked: true,
+                    width: "100%",
+                    height: 330,
+                    is3D:true,
+                    colors:["#1A56DB","#DC3912"],
+                    fontName: 'ubuntu',
+                    bar: {groupWidth: "25%"},
+                    annotations: {
+                        textStyle: {
+                          fontSize: 12,
+                          color: '#808080',
+                          auraColor: 'transparent'
+                        },
+                        alwaysOutside: false,  
+                          stem:{
+                            color: 'transparent',
+                            length: 8
+                          },   
+                    },
+                    chartArea:{
+                    left:40,
+                    right:40,
+                    bottom:40,
+                    top:50,
+                    width:"100%",
+                    height:"100%",
+                    },
+
+                    backgroundColor: 'transparent',
+                    titleTextStyle: {
+                    color: '#808080',
+                    fontSize: 13, 
+                    fontWidth: 'normal',
+                    bold:false
+                    },
+
+                    legend: {
+                    'position':'top',
+                    'alignment':'center',
+                      textStyle: {
+                        fontSize: 12,
+                        bold:false,
+                        color:'#808080'
+                      }
+                    }, 
+
+                    hAxis: {
+                      textStyle:{
+                        color: '#808080', 
+                        fontSize: 12,
+                        bold:false,
+                      },
+                    },
+                    vAxis: {
+                      textStyle:{
+                        color: '#808080',
+                        bold:false,
+                        fontSize: 12
+                      },
+                    },
+
+                    tooltip:{textStyle:{fontSize:12},isHtml: true},
+
+                    vAxes: {
+                      0: 
+                        {
+                        textStyle:{color: '#808080',bold:false,fontSize: 12},
+                          gridlines: {color:'#808080', count:0},
+                          viewWindowMode:'explicit',
+                  
+                        },
+                        1: 
+                        {
+                          textStyle:{color: '#808080',bold:false,fontSize: 12},
+                            gridlines: {color:'transparent', count:0},
+                          
+                          }
+                    },
+
+                    isStacked: true,        
+                    seriesType:'bars',
+                    series: {
+                      0: {
+                        type: 'line',
+                        color: 'grey',
+                        curveType: 'function',
+                        lineWidth: 2,
+                        pointSize: 5,
+                        pointShape: 'square',
+                        targetAxisIndex:0,
+                        annotations: {
+                          stem:{
+                              length: 4
+                          },   
+                        }
+                      },
+                      1: {
+                        type: 'bars',
+                        color: '#1A56DB',
+                        targetAxisIndex:1,
+                        annotations: {
+                        style: 'line',
+                        textStyle: {
+                          fontSize: 12,
+                          color: 'black',
+                          strokeSize: 1,
+                          auraColor: 'transparent'
+                        },
+                        alwaysOutside: false,  
+                        stem:{
+                          color: 'transparent',
+                          length: 8
+                        },   
+                        }
+                      },
+                      2: {
+                        type: 'bars',
+                        color: '#ED7D31',
+                        targetAxisIndex:1,
+                        annotations: {
+                        style: 'line',
+                        textStyle: {
+                          fontSize: 12,
+                          color: 'black',
+                          strokeSize: 1,
+                          auraColor: 'transparent'
+                        },
+                        alwaysOutside: false,  
+                        stem:{
+                            color: 'transparent',
+                            length: 8
+                          },   
+                        }
+                      }
+                    },
+                  };
+
+                  var chart = new google.visualization.ComboChart(document.getElementById('graficoFTTH'));
+                  chart.draw(graficoFTTH, options);
+
+
+                }else{
+                  $(".graficoFTTH").show()
+                  $("#graficoFTTH").html("<span class='title_section p-3'>No aplica</span>").show()
+                } */
+
+              // PRODUCTIVIDAD DIARIO
+
+                if(json.hasOwnProperty("data_puntos_prod_diario")){
+
+                  $("#graficoPuntosProductividadDiario").show()
+                  $(".graficoPuntosProductividadDiario").show()
+
+                  var graficoPuntosProductividadDiario = google.visualization.arrayToDataTable(json.data_puntos_prod_diario.data);
+                  graficoPuntosProductividadDiario.sort([{column: 3, desc: true}])
+                  var options = {
+                    title: '',
+                    width: "100%",
+                    height: 335,
+                    is3D:true,
+                    colors:["#1A56DB"],
+                    fontName: 'ubuntu',
+                    bar: {groupWidth: "50%"},
+
+                    annotations: {
+                      textStyle: {
+                        fontSize: 12,
+                        color: '#808080',
+                        auraColor: 'transparent'
+                      },
+                      alwaysOutside: false,  
+                      stem:{
+                        color: 'transparent',
+                        length: 28
+                      },   
+                    },
+
+                    chartArea:{
+                    left:50,
+                    right:10,
+                    bottom:50,
+                    top:20,
+                    width:"100%",
+                    height:"100%",
+                    },
+
+                    backgroundColor: 'transparent',
+
+                    titleTextStyle: {
+                    color: '#808080',
+                    fontSize: 12, 
+                    fontWidth: 'normal',
+                    bold:false
+                    },
+
+                    legend: {
+                    'position':'right',
+                    }, 
+
+                    hAxis: {
+                      direction: -1, 
+                      slantedText: false, 
+                      slantedTextAngle: 90,
+
+                      textStyle:{
+                        color: '#808080', 
+                        fontSize: 12,
+                        bold:false,
+                      },
+
+                      gridlines: {
+                      count:0
+                      },
+
+                    },
+
+                    vAxis: {
+                      textStyle:{
+                        color: '#808080',
+                        bold:false,
+                        fontSize: 12
+                      },
+                      gridlines: {
+                      count:0,
+                      color:"#808080"
+                    },
+                      
+                    },
+
+                    tooltip:{textStyle:{fontSize:12},isHtml: false},
+                  };
+
+                  var chart = new google.visualization.ColumnChart(document.getElementById('graficoPuntosProductividadDiario'));
+                  chart.draw(graficoPuntosProductividadDiario, options);
+
+                }else{
+                    $(".graficoPuntosProductividadDiario").hide()
+                    $("#graficoPuntosProductividadDiario").text("").hide()
+                }
+              
+              //DTV
+                //WORK ORDEN
+
+                /* if(json.hasOwnProperty("data_work_orden")){
+
+                  $("#work_orden").text(json.data_work_orden.data.promedio).show()
+                  $(".work_orden").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_work_orden.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_work_orden.meta,
+                    redFrom:json.data_work_orden.meta*2/5,
+                    redTo:json.data_work_orden.meta*3/5,
+                    yellowFrom:json.data_work_orden.meta*3/5,
+                    yellowTo: json.data_work_orden.meta*4/5,
+                    greenFrom: json.data_work_orden.meta*4/5,
+                    greenTo:json.data_work_orden.meta,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_work_orden.data[1][1]
+                  const meta = json.data_work_orden.meta
+                  const cumplimiento = json.data_work_orden.cumplimiento
+
+                  $(".meta_work_orden_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_work_orden'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".work_orden").show()
+                }else{
+                  $(".work_orden").hide()
+                }
+
+                //CALIDAD SIN 30
+
+                if(json.hasOwnProperty("data_calidad_sin_30")){
+
+                  $("#calidad_sin_30").text(json.data_calidad_sin_30.data.promedio).show()
+                  $(".calidad_sin_30").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_calidad_sin_30.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_calidad_sin_30.meta,
+                    redFrom:json.data_calidad_sin_30.meta*2/5,
+                    redTo:json.data_calidad_sin_30.meta*3/5,
+                    yellowFrom:json.data_calidad_sin_30.meta*3/5,
+                    yellowTo: json.data_calidad_sin_30.meta*4/5,
+                    greenFrom: json.data_calidad_sin_30.meta*4/5,
+                    greenTo:json.data_calidad_sin_30.meta,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_calidad_sin_30.data[1][1]
+                  const meta = json.data_calidad_sin_30.meta
+                  const cumplimiento = json.data_calidad_sin_30.cumplimiento
+
+                    $(".meta_calidad_sin_30_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_sin_30'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".calidad_sin_30").show()
+                }else{
+                  $(".calidad_sin_30").hide()
+                }
+
+                //ENCUESTA 3 DE 3
+
+                if(json.hasOwnProperty("data_encuesta_3_3")){
+
+                  $("#encuesta_3_3").text(json.data_encuesta_3_3.data.promedio).show()
+                  $(".encuesta_3_3").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_encuesta_3_3.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_encuesta_3_3.meta,
+                    redFrom:json.data_encuesta_3_3.meta*2/5,
+                    redTo:json.data_encuesta_3_3.meta*3/5,
+                    yellowFrom:json.data_encuesta_3_3.meta*3/5,
+                    yellowTo: json.data_encuesta_3_3.meta*4/5,
+                    greenFrom: json.data_encuesta_3_3.meta*4/5,
+                    greenTo:json.data_encuesta_3_3.meta,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_encuesta_3_3.data[1][1]
+                  const meta = json.data_encuesta_3_3.meta
+                  const cumplimiento = json.data_encuesta_3_3.cumplimiento
+
+                  $(".meta_encuesta_3_3_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_encuesta_3_3'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".encuesta_3_3").show()
+                }else{
+                  $(".encuesta_3_3").hide()
+                }
+
+                //CICLE TIME
+
+                if(json.hasOwnProperty("data_cicle_time")){
+
+                  $("#cicle_time").text(json.data_cicle_time.data.promedio).show()
+                  $(".cicle_time").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_cicle_time.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_cicle_time.meta,
+                    redFrom:json.data_cicle_time.meta*2/5,
+                    redTo:json.data_cicle_time.meta*3/5,
+                    yellowFrom:json.data_cicle_time.meta*3/5,
+                    yellowTo: json.data_cicle_time.meta*4/5,
+                    greenFrom: json.data_cicle_time.meta*4/5,
+                    greenTo:json.data_cicle_time.meta,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_cicle_time.data[1][1]
+                  const meta = json.data_cicle_time.meta
+                  const cumplimiento = json.data_cicle_time.cumplimiento
+
+                  $(".meta_cicle_time_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_cicle_time'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".cicle_time").show()
+                }else{
+                  $(".cicle_time").hide()
+                }
+
+                //OPTIMUS
+
+                if(json.hasOwnProperty("data_optimus")){
+
+                  $("#optimus").text(json.data_optimus.data.promedio).show()
+                  $(".optimus").show()
+
+                  var data_prom_periodo = google.visualization.arrayToDataTable(json.data_optimus.data);
+                  var options = {
+                    height: 130,
+                    min: 0,
+                    max: json.data_optimus.meta,
+                    redFrom:json.data_optimus.meta*2/5,
+                    redTo:json.data_optimus.meta*3/5,
+                    yellowFrom:json.data_optimus.meta*3/5,
+                    yellowTo: json.data_optimus.meta*4/5,
+                    greenFrom: json.data_optimus.meta*4/5,
+                    greenTo:json.data_optimus.meta,
+                    minorTicks: 5,
+                  };
+
+                  const value = json.data_optimus.data[1][1]
+                  const meta = json.data_optimus.meta
+                  const cumplimiento = json.data_optimus.cumplimiento
+
+                  $(".meta_optimus_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_optimus'));
+                  chart.draw(data_prom_periodo, options);
+                  $(".optimus").show()
+                }else{
+                  $(".optimus").hide()
+                } 
+
+                // PRODUCTIVIDAD DIARIO DTV
+
+                if(json.hasOwnProperty("data_puntos_prod_diario_dtv")){
+
+                  $("#graficoPuntosProductividadDiarioDTV").show()
+                  $(".graficoPuntosProductividadDiarioDTV").show()
+
+                  var graficoPuntosProductividadDiarioDTV = google.visualization.arrayToDataTable(json.data_puntos_prod_diario_dtv.data);
+                  graficoPuntosProductividadDiarioDTV.sort([{column: 3, desc: true}])
+                  var options = {
+                    title: '',
+                    width: "100%",
+                    height: 335,
+                    is3D:true,
+                    colors:["#1A56DB"],
+                    fontName: 'ubuntu',
+                    bar: {groupWidth: "50%"},
+
+                    annotations: {
+                      textStyle: {
+                        fontSize: 12,
+                        color: '#808080',
+                        auraColor: 'transparent'
+                      },
+                      alwaysOutside: false,  
+                      stem:{
+                        color: 'transparent',
+                        length: 28
+                      },   
+                    },
+
+                    chartArea:{
+                    left:50,
+                    right:10,
+                    bottom:50,
+                    top:20,
+                    width:"100%",
+                    height:"100%",
+                    },
+
+                    backgroundColor: 'transparent',
+
+                    titleTextStyle: {
+                    color: '#808080',
+                    fontSize: 12, 
+                    fontWidth: 'normal',
+                    bold:false
+                    },
+
+                    legend: {
+                    'position':'right',
+                    }, 
+
+                    hAxis: {
+                      direction: -1, 
+                      slantedText: false, 
+                      slantedTextAngle: 90,
+
+                      textStyle:{
+                        color: '#808080', 
+                        fontSize: 12,
+                        bold:false,
+                      },
+
+                      gridlines: {
+                      count:0
+                      },
+
+                    },
+
+                    vAxis: {
+                      textStyle:{
+                        color: '#808080',
+                        bold:false,
+                        fontSize: 12
+                      },
+                      gridlines: {
+                      count:0,
+                      color:"#808080"
+                    },
+                      
+                    },
+
+                    tooltip:{textStyle:{fontSize:12},isHtml: false},
+                  };
+
+                  var chart = new google.visualization.ColumnChart(document.getElementById('graficoPuntosProductividadDiarioDTV'));
+                  chart.draw(graficoPuntosProductividadDiarioDTV, options);
+
+                }else{
+                    $(".graficoPuntosProductividadDiarioDTV").hide()
+                    $("#graficoPuntosProductividadDiarioDTV").text("").hide()
+                } */
+
+              //ACTUALIZACIONES
+                $(".actualizacion_productividad").html("<b>Última actualización planilla : "+json.actualizacion_productividad+"</b>");
+                $(".actualizacion_calidad").html("<b>Última actualización planilla : "+json.actualizacion_calidad+"</b>");
+              
+              //GENERAL - DTV
+
+                $("#general").show();
+
+                /* if(json.dtv == 3){
+                  $("#general").hide();
+                  $("#dtv").show();
+                }
+                else{
+                  $("#dtv").hide();
+                  $("#general").show();
+                } */
+
+              }
+            })
+          }
+
+        /*****FILTROS*****/ 
+
+          $(document).off('change', '#periodo_detalle').on('change', '#periodo_detalle', function(event) {
+              if ($("#trabajadores").val() != "") {
+                  dataGraficosIgt(); 
+                  actualizarDatosTablas();
+              }
+          });
 
           $(document).off('change', '#trabajadores').on('change', '#trabajadores', function(event) {
             if($("#trabajadores").val()!=""){
                 dataGraficosIgt()
                 actualizarDatosTablas()
-               /* 
-                lista_dtv.ajax.reload()
-                lista_max.ajax.reload()
-                lista_infracciones.ajax.reload() */
             }
           }); 
 
-         
+          $(document).off('click', '.excel_calidad').on('click', '.excel_calidad',function(event) {
+            event.preventDefault();
 
+            if(perfil<=3){
+              trabajador = $("#trabajadores").val()
+            }else{
+              trabajador = $("#trabajador").val();
+            }
+
+            var jefe = perfil<=3 ? $("#jefe_det").val() : "-";
+            jefe = jefe=="" ? "-" : jefe;
+
+            if(trabajador=="" || trabajador==undefined){
+              trabajador="-"
+            }
+
+            var periodo = $("#periodo_detalle").val()=="" ? "actual" : $("#periodo_detalle").val()
+            window.location="excel_calidad/"+periodo+"/"+trabajador+"/-";
+          });
+      
+          $(document).off('click', '.excel_productividad').on('click', '.excel_productividad',function(event) {
+            event.preventDefault();
+            // var hasta = $("#hasta_f").val();  
+            if(perfil==4){
+              trabajador = $("#trabajador").val()
+            }else{
+              trabajador = $("#trabajadores").val();
+            }
+
+            var jefe = perfil<=3 ? $("#jefe_det").val() : "-";
+            jefe = jefe=="" ? "-" : jefe;
+
+            if(trabajador==""){
+              trabajador="-"
+            }
+
+            var periodo = $("#periodo_detalle").val();  
+
+            if(periodo==""){
+              periodo="actual"
+            }
+
+            // window.location="excel_detalle/"+desde+"/"+hasta+"/"+trabajador;
+            window.location="excel_detalle_prod_igt/"+periodo+"/"+trabajador+"/-";
+
+          });
+        
           $(document).off('change', '.file_cs').on('change', '.file_cs',function(event) {
             var myFormData = new FormData();
             myFormData.append('userfile', $('#userfile').prop('files')[0]);
@@ -648,1183 +1667,97 @@
             });
           })
 
+      });
+
+      //DTV
+        /* $(document).off('click', '.excel_dtv').on('click', '.excel_dtv',function(event) {
+          event.preventDefault();
+          // var hasta = $("#hasta_f").val();  
+          if(perfil==4){
+            trabajador = $("#trabajador").val()
+          }else{
+            trabajador = $("#trabajadores").val();
+          }
+
+          var jefe = perfil<=3 ? $("#jefe_det").val() : "-";
+          jefe = jefe=="" ? "-" : jefe;
+
+          if(trabajador==""){
+            trabajador="-"
+          }
+
+          var periodo = $("#periodo_detalle").val();  
+
+          if(periodo==""){
+            periodo="actual"
+          }
+
+          // window.location="excel_detalle/"+desde+"/"+hasta+"/"+trabajador;
+          window.location="excel_dtv/"+periodo+"/"+trabajador+"/-";
+
+        }) */
+ 
+        /*****DTV*****/ 
+
+        /* var lista_dtv = $('#lista_dtv').DataTable({
+        "responsive":false,
+        "aaSorting" : [[1,"desc"]],
+        "scrollY": "168px",
+        "scrollX": true,
+        "sAjaxDataProp": "result",        
+        "bDeferRender": true,
+        "select" : true,
+        // "columnDefs": [{ orderable: false, targets: 0 }  ],
+        "ajax": {
+            "url":"<?php echo base_url();?>listaDtv",
+            "dataSrc": function (json) {
+              var desde_actual="<?php echo $desde_actual_prod; ?>"
+              var hasta_actual="<?php echo $hasta_actual_prod; ?>"
+              var desde_anterior="<?php echo $desde_anterior_prod; ?>"
+              var hasta_anterior="<?php echo $hasta_anterior_prod; ?>"
+              var periodo =$("#periodo_detalle").val()
+
+              if($("#trabajadores").val()!=""){
+                return json
+              }else{
+                return false
+              }
+            },       
+            data: function(param){
+              
+              param.periodo = $("#periodo_detalle").val();
+              param.jefe = $("#jefe_det").val();
+
+              if(perfil==4){
+                param.trabajador = $("#trabajador").val();
+              }else{
+                param.trabajador = $("#trabajadores").val();
+              }
+            }
+          },    
+        
+        "columns": [
+            { "data": "n_work_orden" ,"class":"margen-td centered"},
+            { "data": "rut_tecnico" ,"class":"margen-td centered"},
+            { "data": "nombre_tecnico" ,"class":"margen-td centered"},
+            { "data": "domicilio" ,"class":"margen-td centered"},
+            { "data": "ciudad" ,"class":"margen-td centered"},
+            { "data": "servicio" ,"class":"margen-td centered"},
+            { "data": "fecha_finalizacion" ,"class":"margen-td centered"},
+            { "data": "estado" ,"class":"margen-td centered"},
+          ]
+        });
+        
+        $(document).on('keyup paste', '#buscador_dtv', function() {
+                lista_dtv.search($(this).val().trim()).draw();
         });
 
-        function dataGraficosIgt(){
-          var periodo = $("#periodo_detalle").val();
-          var trabajador = perfil <= 3 ? $("#trabajadores").val() : $("#trabajador").val();
-          var proyecto = ""
-
-          $.ajax({
-            url: base_url+"dataGraficosIgt"+"?"+$.now(),  
-            type: 'POST',
-            data:{periodo:periodo,trabajador:trabajador},
-            dataType:"json",
-            beforeSend:function(){
-              $("#load").show()
-              $(".body").hide()
-            },
-            success: function (json) {
-              $("#load").hide()
-              $(".body").fadeIn(500)
-
-              setTimeout( function () {
-                $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
-              }, 500 );
-
-            //PRODUCTIVIDAD NFTT
-              if(json.hasOwnProperty("data_prom_nftt") && json.data_prom_nftt.meta!="0"){
-
-                $("#prom_nftt").text(json.data_prom_nftt.data.promedio).show()
-                $(".prom_nftt").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_nftt.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_prom_nftt.meta,
-                  redFrom:100,
-                  redTo:150,
-                  yellowFrom:150,
-                  yellowTo: json.data_prom_nftt.meta,
-                  greenFrom: json.data_prom_nftt.meta,
-                  greenTo:json.data_prom_nftt.meta+50,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_prom_nftt.data[1][1]
-                const meta = json.data_prom_nftt.meta
-                const cumplimiento = json.data_prom_nftt.cumplimiento
-
-                $(".meta_prom_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_nftt'));
-                chart.draw(data_prom_periodo, options);
-                $(".prom_nftt").show()
-              }else{
-                $(".prom_nftt").hide()
-              }
-
-            //CALIDAD NFTT
-              if(json.hasOwnProperty("data_calidad_nftt") && json.data_calidad_nftt.meta!="0"){
-
-                $("#calidad_nftt").text(json.data_calidad_nftt.data.calidad).show()
-                $(".calidad_nftt").show()
-
-                var calidad_nftt = google.visualization.arrayToDataTable(json.data_calidad_nftt.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
-                  redFrom:parseFloat(json.data_calidad_nftt.meta),
-                  redTo:parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
-                  greenFrom: 0,
-                  greenTo:parseFloat(json.data_calidad_nftt.meta),
-                  minorTicks: 5,
-                };
-
-                const value = json.data_calidad_nftt.data[1][1]
-                const meta = json.data_calidad_nftt.meta
-                const cumplimiento = json.data_calidad_nftt.cumplimiento
-
-                $(".meta_calidad_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_nftt'));
-                chart.draw(calidad_nftt, options);
-
-                $(".calidad_nftt").show()
-
-              }else{
-                $(".calidad_nftt").hide()
-              }
-
-
-            // GRAFICO PROMEDIO FTTH
-            
-              if(json.hasOwnProperty("data_prom_ftth") && json.data_prom_ftth.meta!="0"){
-                
-                $("#prom_ftth").text(json.data_prom_ftth.data.puntos).show()
-                $(".prom_ftth").show()
-
-                var data_prom_ftth = google.visualization.arrayToDataTable(json.data_prom_ftth.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_prom_ftth.meta,
-                  redFrom:1,
-                  redTo:2,
-                  yellowFrom:2,
-                  yellowTo: json.data_prom_ftth.meta,
-                  greenFrom: json.data_prom_ftth.meta,
-                  greenTo:json.data_prom_ftth.meta+1,
-                };
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_ftth'));
-                chart.draw(data_prom_ftth, options);
-
-                const value = json.data_prom_ftth.data[1][1]
-                const meta = json.data_prom_ftth.meta
-
-                const cumplimiento = json.data_prom_ftth.cumplimiento
-
-                $(".meta_prom_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-              }else{
-                $(".prom_ftth").hide()
-              }
-
-        
-          
-            // GRAFICO PROMEDIO PUNTOS HFC
-
-              if(json.hasOwnProperty("data_prom_hfc") && json.data_prom_hfc.meta!="0"){
-
-                $("#prom_hfc").text(json.data_prom_hfc.data.promedio).show()
-                $(".prom_hfc").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_hfc.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_prom_hfc.meta,
-                  redFrom:100,
-                  redTo:150,
-                  yellowFrom:150,
-                  yellowTo: json.data_prom_hfc.meta,
-                  greenFrom: json.data_prom_hfc.meta,
-                  greenTo:json.data_prom_hfc.meta+50,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_prom_hfc.data[1][1]
-                const meta = json.data_prom_hfc.meta
-                const cumplimiento = json.data_prom_hfc.cumplimiento
-
-                $(".meta_prom_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_hfc'));
-                chart.draw(data_prom_periodo, options);
-                $(".prom_hfc").show()
-              }else{
-                $(".prom_hfc").hide()
-              }
-              
-
-      
-
-            // GRAFICO DIAS TRABAJADOS
-
-
-              if(json.hasOwnProperty("data_dias_hfc")  && json.data_dias_hfc.data!=false){
-
-                $("#dias_trabajados_hfc").text(json.data_dias_hfc.data).show()
-                $(".dias_trabajados_hfc").show()
-
-                var data_dias = google.visualization.arrayToDataTable(json.data_dias_hfc.data);
-            
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_dias_hfc.meta,
-                  redFrom:15,
-                  redTo:18,
-                  yellowFrom:18,
-                  yellowTo: json.data_dias_hfc.meta,
-                  greenFrom: json.data_dias_hfc.meta,
-                  greenTo:json.data_dias_hfc.meta+1,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_dias_hfc.data[1][1]
-                const meta = json.data_dias_hfc.meta
-                
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_hfc'));
-                chart.draw(data_dias, options);
-
-                $(".dias_trabajados_hfc").show()
-                
-              }else{
-                $(".dias_trabajados_hfc").hide()
-              }
-
-
-              if(json.hasOwnProperty("data_dias_ftth") && json.data_dias_ftth.data!=false){
-
-                $("#dias_trabajados_ftth").text(json.data_dias_ftth.data.dias).show()
-                $(".dias_trabajados_ftth").show()
-
-                var data_dias = google.visualization.arrayToDataTable(json.data_dias_ftth.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_dias_ftth.meta,
-                  redFrom:15,
-                  redTo:18,
-                  yellowFrom:18,
-                  yellowTo: json.data_dias_ftth.meta,
-                  greenFrom: json.data_dias_ftth.meta,
-                  greenTo:json.data_dias_ftth.meta+1,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_dias_ftth.data[1][1]
-                const meta = json.data_dias_ftth.meta
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_ftth'));
-                chart.draw(data_dias, options);
-
-                $(".dias_trabajados_ftth").show()
-                
-              }else{
-                $(".dias_trabajados_ftth").hide()
-              }
-
-
-              if(json.hasOwnProperty("data_asistencia") && json.data_asistencia.data!=false){
-
-                $("#asistencia").text(json.data_asistencia.data).show()
-                $(".asistencia").show()
-
-                var data_dias = google.visualization.arrayToDataTable(json.data_asistencia.data);
-            
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_asistencia.meta,
-                  redFrom:15,
-                  redTo:18,
-                  yellowFrom:18,
-                  yellowTo: json.data_asistencia.meta,
-                  greenFrom: json.data_asistencia.meta,
-                  greenTo:json.data_asistencia.meta+1,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_asistencia.data[1][1]
-                const meta = json.data_asistencia.meta
-                
-                $(".meta_asistencia_green").html(`${value} <i class="fa-solid "></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_asistencia'));
-                chart.draw(data_dias, options);
-
-                $(".asistencia").show()
-                
-              }else{
-                $(".asistencia").hide()
-              }
-
-
-              if(json.hasOwnProperty("data_infracciones") && json.data_infracciones.data!=false){
-
-                $("#data_infracciones").text(json.data_infracciones.data).show()
-                $(".data_infracciones").show()
-
-                var data_dias = google.visualization.arrayToDataTable(json.data_infracciones.data);
-
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: 10,
-                  redFrom:1,
-                  redTo:10,
-                  greenFrom: 0,
-                  greenTo:1,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_infracciones.data[1][1]
-                const meta = json.data_infracciones.meta
-
-                $(".meta_infracciones_green").html(`${value} <i class="fa-solid "></i>`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_infracciones'));
-                chart.draw(data_dias, options);
-
-                $(".infracciones").show()
-
-              }else{
-                  $(".infracciones").hide()
-              }
-
-            // GRAFICO CALIDAD HFC 
-
-              if(json.hasOwnProperty("data_calidad_hfc") && json.data_calidad_hfc.meta!="0"){
-
-                $("#calidad_hfc").text(json.data_calidad_hfc.data.calidad).show()
-                $(".calidad_hfc").show()
-
-                var calidad_hfc = google.visualization.arrayToDataTable(json.data_calidad_hfc.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
-                  redFrom:parseFloat(json.data_calidad_hfc.meta),
-                  redTo:parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
-                  greenFrom: 0,
-                  greenTo:parseFloat(json.data_calidad_hfc.meta),
-                  minorTicks: 5,
-                };
-
-                const value = json.data_calidad_hfc.data[1][1]
-                const meta = json.data_calidad_hfc.meta
-                const cumplimiento = json.data_calidad_hfc.cumplimiento
-
-                $(".meta_calidad_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_hfc'));
-                chart.draw(calidad_hfc, options);
-
-                $(".calidad_hfc").show()
-                
-              }else{
-                $(".calidad_hfc").hide()
-              }
-
-            // GRAFICO CALIDAD FTTH 
-
-              if(json.hasOwnProperty("data_calidad_ftth") && json.data_calidad_ftth.meta!="0"){
-
-                $("#calidad_ftth").text(json.data_calidad_ftth.data.calidad).show()
-                $(".calidad_ftth").show()
-
-                var calidad_ftth = google.visualization.arrayToDataTable(json.data_calidad_ftth.data);
-                var options = {
-
-                  height: 130,
-                  min: 0,
-                  max: parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
-                  redFrom:parseFloat(json.data_calidad_ftth.meta),
-                  redTo:parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
-                  greenFrom: 0,
-                  greenTo:parseFloat(json.data_calidad_ftth.meta),
-                  minorTicks: 5,
-                };
-
-                const value = json.data_calidad_ftth.data[1][1]
-                const meta = json.data_calidad_ftth.meta
-
-                const cumplimiento = json.data_calidad_ftth.cumplimiento
-
-                $(".meta_calidad_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_ftth'));
-                chart.draw(calidad_ftth, options);
-
-                $(".calidad_ftth").show()
-        
-              }else{
-                $(".calidad_ftth").hide()
-              }
-
-            // GRAFICO  DECLARACION OT 
-
-              if(json.hasOwnProperty("data_declaracion_ot") && json.data_declaracion_ot.data!=false){
-
-                $("#declaracion_ot").text(json.data_declaracion_ot.data.declaracion).show()
-                $(".declaracion_ot").show()
-
-                var declaracion_ot = google.visualization.arrayToDataTable(json.data_declaracion_ot.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: 100,
-                  redFrom:50,
-                  redTo:75,
-                  yellowFrom:75,
-                  yellowTo: json.data_declaracion_ot.meta,
-                  greenFrom: json.data_declaracion_ot.meta,
-                  greenTo:101,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_declaracion_ot.data[1][1]
-                const meta = json.data_declaracion_ot.meta
-
-                $(".meta_declaracion_ot_green").html(`${value}% <i class="fa-solid "></i>`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_declaracion_ot'));
-                chart.draw(declaracion_ot, options);
-
-                $(".declaracion_ot").show()
-                
-              }else{
-                $(".declaracion_ot").hide()
-              }
-
-
-            // AST
-  
-              if(json.hasOwnProperty("data_ast") && json.data_ast.data!=false){
-
-              $("#ast").text(json.data_ast.data.declaracion).show()
-              $(".ast").show()
-
-              var declaracion_ot = google.visualization.arrayToDataTable(json.data_ast.data);
-              var options = {
-                height: 130,
-                  min: 0,
-                  max: json.data_ast.data[1],
-                /*    greenFrom: 1,
-                  greenTo:json.data_ast.data[1], */
-                  minorTicks: 5,
-              };
-
-              const value = json.data_ast.data[1]
-              const meta = json.data_ast.meta
-              const porcentaje = json.data_ast.porcentaje
-
-              $(".meta_ast_green").html(`${porcentaje} <i class="fa-solid"></i>%`).show()
-
-              var chart = new google.visualization.Gauge(document.getElementById('grafico_ast'));
-              chart.draw(declaracion_ot, options);
-
-              $(".ast").show()
-
-              }else{
-                $(".ast").hide()
-              }
-              
-            // FOTO
-
-              if(json.hasOwnProperty("foto")){
-                $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(130).width(130);
-                $(".foto_tecnico").show()
-              }else{
-                $("#foto_tecnico").attr("src", `./assets3/imagenes/logo.png`).show().height(40).width(90);
-                $(".foto_tecnico").hide()
-              }
-
-              $(".actualizacion_calidad").html("<b>Última actualización planilla : "+json.actualizacion_calidad+"</b>");
-              $(".actualizacion_productividad").html("<b>Última actualización planilla : "+json.actualizacion_productividad+"</b>");
-
-            // CALIDAD HFC
-
-              /* if(json.hasOwnProperty("data_calidad_hfc_periodos")){
-
-                $("#graficoHFC").show()
-                $(".graficoHFC").show()
-
-                var graficoHFC = google.visualization.arrayToDataTable(json.data_calidad_hfc_periodos.data);
-                graficoHFC.sort([{column: 4, desc: false}])
-
-                var options = {
-                  isStacked: true,
-                  width: "100%",
-                  height: 330,
-                  is3D:true,
-                  colors:["#2f81f7","#DC3912"],
-                  fontName: 'ubuntu',
-                  bar: {groupWidth: "25%"},
-                  annotations: {
-                      textStyle: {
-                        fontSize: 12,
-                        color: '#808080',
-                        auraColor: 'transparent'
-                      },
-                      alwaysOutside: false,  
-                        stem:{
-                          color: 'transparent',
-                          length: 8
-                        },   
-                  },
-                  chartArea:{
-                  left:40,
-                  right:40,
-                  bottom:40,
-                  top:50,
-                  width:"100%",
-                  height:"100%",
-                  },
-
-                  backgroundColor: 'transparent',
-                  titleTextStyle: {
-                  color: '#808080',
-                  fontSize: 13, 
-                  fontWidth: 'normal',
-                  bold:true
-                  },
-
-                  legend: {
-                  'position':'top',
-                  'alignment':'center',
-                    textStyle: {
-                      fontSize: 12,
-                      bold:true,
-                      color:'#808080'
-                    }
-                  }, 
-
-                  hAxis: {
-                    textStyle:{
-                      color: '#808080', 
-                      fontSize: 12,
-                      bold:false,
-                    },
-                  },
-                  vAxis: {
-                    textStyle:{
-                      color: '#808080',
-                      bold:false,
-                      fontSize: 12
-                    },
-                  },
-
-                  tooltip:{textStyle:{fontSize:12},isHtml: true},
-
-                  vAxes: {
-                    0: 
-                      {
-                      textStyle:{color: '#808080',bold:false,fontSize: 12},
-                        gridlines: {color:'#808080', count:0},
-                        viewWindowMode:'explicit',
-                    
-                      },
-                      1: 
-                      {
-                        textStyle:{color: '#808080',bold:false,fontSize: 12},
-                          gridlines: {color:'transparent', count:0},
-                      
-                        }
-                  },
-
-                  isStacked: true,        
-                  seriesType:'bars',
-                  series: {
-                    0: {
-                      type: 'line',
-                      color: 'grey',
-                      curveType: 'function',
-                      lineWidth: 2,
-                      pointSize: 5,
-                      pointShape: 'square',
-                      targetAxisIndex:0,
-                      annotations: {
-                        stem:{
-                            length: 4
-                        },   
-                      }
-                    },
-                    1: {
-                      type: 'bars',
-                      color: '#1A56DB',
-                      targetAxisIndex:1,
-                      annotations: {
-                      style: 'line',
-                      textStyle: {
-                        fontSize: 12,
-                        color: 'black',
-                        strokeSize: 1,
-                        auraColor: 'transparent'
-                      },
-                      alwaysOutside: false,  
-                      stem:{
-                        color: 'transparent',
-                        length: 8
-                      },   
-                      }
-                    },
-                    2: {
-                      type: 'bars',
-                      color: '#ED7D31',
-                      targetAxisIndex:1,
-                      annotations: {
-                      style: 'line',
-                      textStyle: {
-                        fontSize: 12,
-                        color: 'black',
-                        strokeSize: 1,
-                        auraColor: 'transparent'
-                      },
-                      alwaysOutside: false,  
-                      stem:{
-                          color: 'transparent',
-                          length: 8
-                        },   
-                      }
-                    }
-                  },
-                };
-
-                var chart = new google.visualization.ComboChart(document.getElementById('graficoHFC'));
-                chart.draw(graficoHFC, options);
-
-              }else{
-                $(".graficoHFC").show()
-                $("#graficoHFC").html("<span class='title_section p-3'>No aplica</span>").show()
-              } */
-
-            // CALIDAD FTTH
-
-            /*  if(json.hasOwnProperty("data_calidad_ftth_periodos")){
-
-                $("#graficoFTTH").show()
-                $(".graficoFTTH").show()
-
-                var graficoFTTH = google.visualization.arrayToDataTable(json.data_calidad_ftth_periodos.data);
-                graficoFTTH.sort([{column: 4, desc: false}])
-
-                var options = {
-                  isStacked: true,
-                  width: "100%",
-                  height: 330,
-                  is3D:true,
-                  colors:["#1A56DB","#DC3912"],
-                  fontName: 'ubuntu',
-                  bar: {groupWidth: "25%"},
-                  annotations: {
-                      textStyle: {
-                        fontSize: 12,
-                        color: '#808080',
-                        auraColor: 'transparent'
-                      },
-                      alwaysOutside: false,  
-                        stem:{
-                          color: 'transparent',
-                          length: 8
-                        },   
-                  },
-                  chartArea:{
-                  left:40,
-                  right:40,
-                  bottom:40,
-                  top:50,
-                  width:"100%",
-                  height:"100%",
-                  },
-
-                  backgroundColor: 'transparent',
-                  titleTextStyle: {
-                  color: '#808080',
-                  fontSize: 13, 
-                  fontWidth: 'normal',
-                  bold:false
-                  },
-
-                  legend: {
-                  'position':'top',
-                  'alignment':'center',
-                    textStyle: {
-                      fontSize: 12,
-                      bold:false,
-                      color:'#808080'
-                    }
-                  }, 
-
-                  hAxis: {
-                    textStyle:{
-                      color: '#808080', 
-                      fontSize: 12,
-                      bold:false,
-                    },
-                  },
-                  vAxis: {
-                    textStyle:{
-                      color: '#808080',
-                      bold:false,
-                      fontSize: 12
-                    },
-                  },
-
-                  tooltip:{textStyle:{fontSize:12},isHtml: true},
-
-                  vAxes: {
-                    0: 
-                      {
-                      textStyle:{color: '#808080',bold:false,fontSize: 12},
-                        gridlines: {color:'#808080', count:0},
-                        viewWindowMode:'explicit',
-                
-                      },
-                      1: 
-                      {
-                        textStyle:{color: '#808080',bold:false,fontSize: 12},
-                          gridlines: {color:'transparent', count:0},
-                        
-                        }
-                  },
-
-                  isStacked: true,        
-                  seriesType:'bars',
-                  series: {
-                    0: {
-                      type: 'line',
-                      color: 'grey',
-                      curveType: 'function',
-                      lineWidth: 2,
-                      pointSize: 5,
-                      pointShape: 'square',
-                      targetAxisIndex:0,
-                      annotations: {
-                        stem:{
-                            length: 4
-                        },   
-                      }
-                    },
-                    1: {
-                      type: 'bars',
-                      color: '#1A56DB',
-                      targetAxisIndex:1,
-                      annotations: {
-                      style: 'line',
-                      textStyle: {
-                        fontSize: 12,
-                        color: 'black',
-                        strokeSize: 1,
-                        auraColor: 'transparent'
-                      },
-                      alwaysOutside: false,  
-                      stem:{
-                        color: 'transparent',
-                        length: 8
-                      },   
-                      }
-                    },
-                    2: {
-                      type: 'bars',
-                      color: '#ED7D31',
-                      targetAxisIndex:1,
-                      annotations: {
-                      style: 'line',
-                      textStyle: {
-                        fontSize: 12,
-                        color: 'black',
-                        strokeSize: 1,
-                        auraColor: 'transparent'
-                      },
-                      alwaysOutside: false,  
-                      stem:{
-                          color: 'transparent',
-                          length: 8
-                        },   
-                      }
-                    }
-                  },
-                };
-
-                var chart = new google.visualization.ComboChart(document.getElementById('graficoFTTH'));
-                chart.draw(graficoFTTH, options);
-
-
-              }else{
-                $(".graficoFTTH").show()
-                $("#graficoFTTH").html("<span class='title_section p-3'>No aplica</span>").show()
-              } */
-
-            // PRODUCTIVIDAD DIARIO
-
-              if(json.hasOwnProperty("data_puntos_prod_diario")){
-
-                $("#graficoPuntosProductividadDiario").show()
-                $(".graficoPuntosProductividadDiario").show()
-
-                var graficoPuntosProductividadDiario = google.visualization.arrayToDataTable(json.data_puntos_prod_diario.data);
-                graficoPuntosProductividadDiario.sort([{column: 3, desc: true}])
-                var options = {
-                  title: '',
-                  width: "100%",
-                  height: 335,
-                  is3D:true,
-                  colors:["#1A56DB"],
-                  fontName: 'ubuntu',
-                  bar: {groupWidth: "50%"},
-
-                  annotations: {
-                    textStyle: {
-                      fontSize: 12,
-                      color: '#808080',
-                      auraColor: 'transparent'
-                    },
-                    alwaysOutside: false,  
-                    stem:{
-                      color: 'transparent',
-                      length: 28
-                    },   
-                  },
-
-                  chartArea:{
-                  left:50,
-                  right:10,
-                  bottom:50,
-                  top:20,
-                  width:"100%",
-                  height:"100%",
-                  },
-
-                  backgroundColor: 'transparent',
-
-                  titleTextStyle: {
-                  color: '#808080',
-                  fontSize: 12, 
-                  fontWidth: 'normal',
-                  bold:false
-                  },
-
-                  legend: {
-                  'position':'right',
-                  }, 
-
-                  hAxis: {
-                    direction: -1, 
-                    slantedText: false, 
-                    slantedTextAngle: 90,
-
-                    textStyle:{
-                      color: '#808080', 
-                      fontSize: 12,
-                      bold:false,
-                    },
-
-                    gridlines: {
-                    count:0
-                    },
-
-                  },
-
-                  vAxis: {
-                    textStyle:{
-                      color: '#808080',
-                      bold:false,
-                      fontSize: 12
-                    },
-                    gridlines: {
-                    count:0,
-                    color:"#808080"
-                  },
-                    
-                  },
-
-                  tooltip:{textStyle:{fontSize:12},isHtml: false},
-                };
-
-                var chart = new google.visualization.ColumnChart(document.getElementById('graficoPuntosProductividadDiario'));
-                chart.draw(graficoPuntosProductividadDiario, options);
-
-              }else{
-                  $(".graficoPuntosProductividadDiario").hide()
-                  $("#graficoPuntosProductividadDiario").text("").hide()
-              }
-            
-            //DTV
-              //WORK ORDEN
-
-              if(json.hasOwnProperty("data_work_orden")){
-
-                $("#work_orden").text(json.data_work_orden.data.promedio).show()
-                $(".work_orden").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_work_orden.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_work_orden.meta,
-                  redFrom:json.data_work_orden.meta*2/5,
-                  redTo:json.data_work_orden.meta*3/5,
-                  yellowFrom:json.data_work_orden.meta*3/5,
-                  yellowTo: json.data_work_orden.meta*4/5,
-                  greenFrom: json.data_work_orden.meta*4/5,
-                  greenTo:json.data_work_orden.meta,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_work_orden.data[1][1]
-                const meta = json.data_work_orden.meta
-                const cumplimiento = json.data_work_orden.cumplimiento
-
-                /* $(".meta_work_orden").html(` Meta : ${json.data_work_orden.meta}`)   */
-                $(".meta_work_orden_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-              /* const diff = Math.abs(meta-value)
-
-                $(".meta_work_orden").html(` Meta : ${json.data_work_orden.meta}`)
-                if(value>=meta){
-                  $(".meta_work_orden_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                  $(".meta_work_orden_red").html("").hide()
-                }else{
-                  $(".meta_work_orden_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                  $(".meta_work_orden_green").html("").hide()
-                }*/
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_work_orden'));
-                chart.draw(data_prom_periodo, options);
-                $(".work_orden").show()
-              }else{
-                $(".work_orden").hide()
-              }
-
-              //CALIDAD SIN 30
-
-              if(json.hasOwnProperty("data_calidad_sin_30")){
-
-                $("#calidad_sin_30").text(json.data_calidad_sin_30.data.promedio).show()
-                $(".calidad_sin_30").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_calidad_sin_30.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_calidad_sin_30.meta,
-                  redFrom:json.data_calidad_sin_30.meta*2/5,
-                  redTo:json.data_calidad_sin_30.meta*3/5,
-                  yellowFrom:json.data_calidad_sin_30.meta*3/5,
-                  yellowTo: json.data_calidad_sin_30.meta*4/5,
-                  greenFrom: json.data_calidad_sin_30.meta*4/5,
-                  greenTo:json.data_calidad_sin_30.meta,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_calidad_sin_30.data[1][1]
-                const meta = json.data_calidad_sin_30.meta
-                const cumplimiento = json.data_calidad_sin_30.cumplimiento
-
-                /* $(".meta_calidad_sin_30").html(` Meta : ${json.data_calidad_sin_30.meta}`)   */
-                $(".meta_calidad_sin_30_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                /* const diff = Math.abs(meta-value)
-
-                $(".meta_calidad_sin_30").html(` Meta : ${json.data_calidad_sin_30.meta}`)
-                if(value>=meta){
-                  $(".meta_calidad_sin_30_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                  $(".meta_calidad_sin_30_red").html("").hide()
-                }else{
-                  $(".meta_calidad_sin_30_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                  $(".meta_calidad_sin_30_green").html("").hide()
-                }*/
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_calidad_sin_30'));
-                chart.draw(data_prom_periodo, options);
-                $(".calidad_sin_30").show()
-              }else{
-                $(".calidad_sin_30").hide()
-              }
-
-              //ENCUESTA 3 DE 3
-
-              if(json.hasOwnProperty("data_encuesta_3_3")){
-
-                $("#encuesta_3_3").text(json.data_encuesta_3_3.data.promedio).show()
-                $(".encuesta_3_3").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_encuesta_3_3.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_encuesta_3_3.meta,
-                  redFrom:json.data_encuesta_3_3.meta*2/5,
-                  redTo:json.data_encuesta_3_3.meta*3/5,
-                  yellowFrom:json.data_encuesta_3_3.meta*3/5,
-                  yellowTo: json.data_encuesta_3_3.meta*4/5,
-                  greenFrom: json.data_encuesta_3_3.meta*4/5,
-                  greenTo:json.data_encuesta_3_3.meta,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_encuesta_3_3.data[1][1]
-                const meta = json.data_encuesta_3_3.meta
-                const cumplimiento = json.data_encuesta_3_3.cumplimiento
-
-                /* $(".meta_encuesta_3_3").html(` Meta : ${json.data_encuesta_3_3.meta}`)   */
-                $(".meta_encuesta_3_3_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                /* const diff = Math.abs(meta-value)
-
-                $(".meta_encuesta_3_3").html(` Meta : ${json.data_encuesta_3_3.meta}`)
-                if(value>=meta){
-                  $(".meta_encuesta_3_3_green").html(`+${diff.toFixed(1)} <i class="fa-solid fa-up-long"></i>`).show()
-                  $(".meta_encuesta_3_3_red").html("").hide()
-                }else{
-                  $(".meta_encuesta_3_3_red").html(`-${diff.toFixed(1)} <i class="fa-solid fa-down-long"></i>`).show()
-                  $(".meta_encuesta_3_3_green").html("").hide()
-                }*/
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_encuesta_3_3'));
-                chart.draw(data_prom_periodo, options);
-                $(".encuesta_3_3").show()
-              }else{
-                $(".encuesta_3_3").hide()
-              }
-
-              //CICLE TIME
-
-              if(json.hasOwnProperty("data_cicle_time")){
-
-                $("#cicle_time").text(json.data_cicle_time.data.promedio).show()
-                $(".cicle_time").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_cicle_time.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_cicle_time.meta,
-                  redFrom:json.data_cicle_time.meta*2/5,
-                  redTo:json.data_cicle_time.meta*3/5,
-                  yellowFrom:json.data_cicle_time.meta*3/5,
-                  yellowTo: json.data_cicle_time.meta*4/5,
-                  greenFrom: json.data_cicle_time.meta*4/5,
-                  greenTo:json.data_cicle_time.meta,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_cicle_time.data[1][1]
-                const meta = json.data_cicle_time.meta
-                const cumplimiento = json.data_cicle_time.cumplimiento
-
-                $(".meta_cicle_time_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_cicle_time'));
-                chart.draw(data_prom_periodo, options);
-                $(".cicle_time").show()
-              }else{
-                $(".cicle_time").hide()
-              }
-
-              //OPTIMUS
-
-              if(json.hasOwnProperty("data_optimus")){
-
-                $("#optimus").text(json.data_optimus.data.promedio).show()
-                $(".optimus").show()
-
-                var data_prom_periodo = google.visualization.arrayToDataTable(json.data_optimus.data);
-                var options = {
-                  height: 130,
-                  min: 0,
-                  max: json.data_optimus.meta,
-                  redFrom:json.data_optimus.meta*2/5,
-                  redTo:json.data_optimus.meta*3/5,
-                  yellowFrom:json.data_optimus.meta*3/5,
-                  yellowTo: json.data_optimus.meta*4/5,
-                  greenFrom: json.data_optimus.meta*4/5,
-                  greenTo:json.data_optimus.meta,
-                  minorTicks: 5,
-                };
-
-                const value = json.data_optimus.data[1][1]
-                const meta = json.data_optimus.meta
-                const cumplimiento = json.data_optimus.cumplimiento
-
-                $(".meta_optimus_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
-
-                var chart = new google.visualization.Gauge(document.getElementById('grafico_optimus'));
-                chart.draw(data_prom_periodo, options);
-                $(".optimus").show()
-              }else{
-                $(".optimus").hide()
-              } 
-
-              // PRODUCTIVIDAD DIARIO DTV
-
-              if(json.hasOwnProperty("data_puntos_prod_diario_dtv")){
-
-                $("#graficoPuntosProductividadDiarioDTV").show()
-                $(".graficoPuntosProductividadDiarioDTV").show()
-
-                var graficoPuntosProductividadDiarioDTV = google.visualization.arrayToDataTable(json.data_puntos_prod_diario_dtv.data);
-                graficoPuntosProductividadDiarioDTV.sort([{column: 3, desc: true}])
-                var options = {
-                  title: '',
-                  width: "100%",
-                  height: 335,
-                  is3D:true,
-                  colors:["#1A56DB"],
-                  fontName: 'ubuntu',
-                  bar: {groupWidth: "50%"},
-
-                  annotations: {
-                    textStyle: {
-                      fontSize: 12,
-                      color: '#808080',
-                      auraColor: 'transparent'
-                    },
-                    alwaysOutside: false,  
-                    stem:{
-                      color: 'transparent',
-                      length: 28
-                    },   
-                  },
-
-                  chartArea:{
-                  left:50,
-                  right:10,
-                  bottom:50,
-                  top:20,
-                  width:"100%",
-                  height:"100%",
-                  },
-
-                  backgroundColor: 'transparent',
-
-                  titleTextStyle: {
-                  color: '#808080',
-                  fontSize: 12, 
-                  fontWidth: 'normal',
-                  bold:false
-                  },
-
-                  legend: {
-                  'position':'right',
-                  }, 
-
-                  hAxis: {
-                    direction: -1, 
-                    slantedText: false, 
-                    slantedTextAngle: 90,
-
-                    textStyle:{
-                      color: '#808080', 
-                      fontSize: 12,
-                      bold:false,
-                    },
-
-                    gridlines: {
-                    count:0
-                    },
-
-                  },
-
-                  vAxis: {
-                    textStyle:{
-                      color: '#808080',
-                      bold:false,
-                      fontSize: 12
-                    },
-                    gridlines: {
-                    count:0,
-                    color:"#808080"
-                  },
-                    
-                  },
-
-                  tooltip:{textStyle:{fontSize:12},isHtml: false},
-                };
-
-                var chart = new google.visualization.ColumnChart(document.getElementById('graficoPuntosProductividadDiarioDTV'));
-                chart.draw(graficoPuntosProductividadDiarioDTV, options);
-
-              }else{
-                  $(".graficoPuntosProductividadDiarioDTV").hide()
-                  $("#graficoPuntosProductividadDiarioDTV").text("").hide()
-              }
-
-            //ACTUALIZACIONES
-              $(".actualizacion_productividad").html("<b>Última actualización planilla : "+json.actualizacion_productividad+"</b>");
-              $(".actualizacion_calidad").html("<b>Última actualización planilla : "+json.actualizacion_calidad+"</b>");
-            
-            //GENERAL O DTV
-
-              if(json.dtv == 3){
-                $("#general").hide();
-                $("#dtv").show();
-              }
-              else{
-                $("#dtv").hide();
-                $("#general").show();
-              }
-
-            }
-          })
-        }
+        [200, 2000, 4000].forEach(retraso => {
+          setTimeout(() => {
+            const lista_dtv = $.fn.dataTable.fnTables(true);
+            if (lista_dtv.length) $(lista_dtv).dataTable().fnAdjustColumnSizing();
+          }, retraso);
+        }); */
  
   })  
 </script>
@@ -2137,80 +2070,80 @@
 
       <!-- DTV -->
 
-      <div class="col-6 col-lg work_orden mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           WORK ORDEN <span class="meta_work_orden"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_work_orden" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_work_orden_green green" style="display: none;"></span> 
-            <span class="meta_work_orden_red red2" style="display: none;"> </span> 
+       <!--  <div class="col-6 col-lg work_orden mb-2">
+          <div class="card text-center">
+            <div class="card-header card_dash">
+            WORK ORDEN <span class="meta_work_orden"></span>
+            </div>
+            <div class="card-body">
+              <center><div id="grafico_work_orden" class="gauge"></div></center>
+            </div>
+            <div class="card-footer card_dash">
+              <span class="meta_work_orden_green green" style="display: none;"></span> 
+              <span class="meta_work_orden_red red2" style="display: none;"> </span> 
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="col-6 col-lg calidad_sin_30 mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           CALIDAD SIN 30 <span class="meta_calidad_sin_30"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_calidad_sin_30" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_calidad_sin_30_green green" style="display: none;"></span> 
-            <span class="meta_calidad_sin_30_red red2" style="display: none;"> </span> 
+        <div class="col-6 col-lg calidad_sin_30 mb-2">
+          <div class="card text-center">
+            <div class="card-header card_dash">
+            CALIDAD SIN 30 <span class="meta_calidad_sin_30"></span>
+            </div>
+            <div class="card-body">
+              <center><div id="grafico_calidad_sin_30" class="gauge"></div></center>
+            </div>
+            <div class="card-footer card_dash">
+              <span class="meta_calidad_sin_30_green green" style="display: none;"></span> 
+              <span class="meta_calidad_sin_30_red red2" style="display: none;"> </span> 
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="col-6 col-lg encuesta_3_3 mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           ENCUESTA 3 DE 3 <span class="meta_encuesta_3_3"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_encuesta_3_3" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_encuesta_3_3_green green" style="display: none;"></span> 
-            <span class="meta_encuesta_3_3_red red2" style="display: none;"> </span> 
+        <div class="col-6 col-lg encuesta_3_3 mb-2">
+          <div class="card text-center">
+            <div class="card-header card_dash">
+            ENCUESTA 3 DE 3 <span class="meta_encuesta_3_3"></span>
+            </div>
+            <div class="card-body">
+              <center><div id="grafico_encuesta_3_3" class="gauge"></div></center>
+            </div>
+            <div class="card-footer card_dash">
+              <span class="meta_encuesta_3_3_green green" style="display: none;"></span> 
+              <span class="meta_encuesta_3_3_red red2" style="display: none;"> </span> 
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="col-6 col-lg cicle_time mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           CICLE TIME <span class="meta_cicle_time"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_cicle_time" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_cicle_time_green green" style="display: none;"></span> 
-            <span class="meta_cicle_time_red red2" style="display: none;"> </span> 
+        <div class="col-6 col-lg cicle_time mb-2">
+          <div class="card text-center">
+            <div class="card-header card_dash">
+            CICLE TIME <span class="meta_cicle_time"></span>
+            </div>
+            <div class="card-body">
+              <center><div id="grafico_cicle_time" class="gauge"></div></center>
+            </div>
+            <div class="card-footer card_dash">
+              <span class="meta_cicle_time_green green" style="display: none;"></span> 
+              <span class="meta_cicle_time_red red2" style="display: none;"> </span> 
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="col-6 col-lg optimus mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           OPTIMUS <span class="meta_optimus"></span>
+        <div class="col-6 col-lg optimus mb-2">
+          <div class="card text-center">
+            <div class="card-header card_dash">
+            OPTIMUS <span class="meta_optimus"></span>
+            </div>
+            <div class="card-body">
+              <center><div id="grafico_optimus" class="gauge"></div></center>
+            </div>
+            <div class="card-footer card_dash">
+              <span class="meta_optimus_green green" style="display: none;"></span> 
+              <span class="meta_optimus_red red2" style="display: none;"> </span> 
+            </div>
           </div>
-          <div class="card-body">
-            <center><div id="grafico_optimus" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_optimus_green green" style="display: none;"></span> 
-            <span class="meta_optimus_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
+        </div> -->
 
       <!-- <div class="col-6 col-lg foto_tecnico" style="display:none;">
         <div class="card text-center">
@@ -2430,13 +2363,10 @@
           </div>
 
         </div>
-
-       
-
       </div>
       </div>
 
-      <div id="dtv">
+      <!-- <div id="dtv">
         <div class="row p-1" >
           <div class="col-12 col-lg-12">
             <div class="card">
@@ -2497,14 +2427,9 @@
               </div>
             </div>
           </div>
-          
-          
         </div>
-
-
       </div>
-    
-    </div>
+    </div> -->
 
 
   </div>

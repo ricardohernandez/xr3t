@@ -352,8 +352,6 @@ class Igt extends CI_Controller {
 		$perfil_tecnico = $this->Igtmodel->getPerfilTecnico($trabajador);
 		$zona_tecnico = $this->Igtmodel->getZonaTecnico($trabajador);
 
-		/* echo $zona_tecnico;  */
-
 		$rut=str_replace('-', '', $trabajador);
         $id_tecnico = $this->Igtmodel->getIdTecnico($rut);	
 
@@ -626,7 +624,7 @@ class Igt extends CI_Controller {
 		
 			/*******WORK ORDEN************/
 
-				$meta_work_orden = $this->Igtmodel->getMetaIndicador($perfil_tecnico,8,$periodo,$zona_tecnico);
+				/* $meta_work_orden = $this->Igtmodel->getMetaIndicador($perfil_tecnico,8,$periodo,$zona_tecnico);
 
 				if($meta_work_orden!="0"){
 
@@ -637,11 +635,11 @@ class Igt extends CI_Controller {
 						$array_data["data_work_orden"] = array("data" => $data_work_orden , "meta" => $meta_work_orden, "cumplimiento" => $porcentaje_work_orden);
 					}
 
-				}
+				} */
 
 			/*******CALIDAD SIN 30************/
 
-				$meta_calidad_sin_30 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,9,$periodo,$zona_tecnico);
+				/* $meta_calidad_sin_30 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,9,$periodo,$zona_tecnico);
 
 				if($meta_calidad_sin_30!="0"){
 
@@ -653,11 +651,11 @@ class Igt extends CI_Controller {
 					
 					}
 
-				}
+				} */
 
 			/*******ENCUESTA 3 DE 3************/
 
-				$meta_encuesta_3_3 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,10,$periodo,$zona_tecnico);
+				/* $meta_encuesta_3_3 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,10,$periodo,$zona_tecnico);
 
 				if($meta_encuesta_3_3!="0"){
 
@@ -668,11 +666,11 @@ class Igt extends CI_Controller {
 						$array_data["data_encuesta_3_3"] = array("data" => $data_encuesta_3_3 , "meta" => $meta_encuesta_3_3, "cumplimiento" => $porcentaje_encuesta_3_3);
 					}
 
-				}
+				} */
 
 			/*******CICLE TIME************/
 
-				$meta_cicle_time = $this->Igtmodel->getMetaIndicador($perfil_tecnico,11,$periodo,$zona_tecnico);
+				/* $meta_cicle_time = $this->Igtmodel->getMetaIndicador($perfil_tecnico,11,$periodo,$zona_tecnico);
 
 				if($meta_cicle_time!="0"){
 
@@ -683,11 +681,11 @@ class Igt extends CI_Controller {
 						$array_data["data_cicle_time"] = array("data" => $data_cicle_time , "meta" => $meta_cicle_time, "cumplimiento" => $porcentaje_cicle_time);
 					}
 
-				}
+				} */
 
 			/*******OPTIMUS************/
 
-				$meta_optimus = $this->Igtmodel->getMetaIndicador($perfil_tecnico,12,$periodo,$zona_tecnico);
+				/* $meta_optimus = $this->Igtmodel->getMetaIndicador($perfil_tecnico,12,$periodo,$zona_tecnico);
 
 				if($meta_optimus!="0"){
 
@@ -698,96 +696,60 @@ class Igt extends CI_Controller {
 						$array_data["data_optimus"] = array("data" => $data_optimus , "meta" => $meta_optimus, "cumplimiento" => $porcentaje_optimus);
 					}
 
-				}
+				} */
 
 			/*******GRAFICO PRODUCTIVIDAD DIARIO DTV************/
 
-				$data_puntos_prod_diario_dtv = $this->Igtmodel->puntosPorFechasDTV(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
+				/* $data_puntos_prod_diario_dtv = $this->Igtmodel->puntosPorFechasDTV(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
 				if($data_puntos_prod_diario_dtv!=FALSE){
 					$array_data["data_puntos_prod_diario_dtv"] = array("data" => $data_puntos_prod_diario_dtv);
-				}
+				} */
 
 			/*******DTV************/
 
-			$array_data["dtv"] = $this->Igtmodel->getProyectoTecnicoRut($rut);
+				/* $array_data["dtv"] = $this->Igtmodel->getProyectoTecnicoRut($rut);
 
 
-			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
-			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
-			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
+					$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
+					$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
+					$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
 
-			if(date("d")>"24"){
-				if($periodo=="actual"){
-					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta = date('Y-m-d', strtotime(date('Y-m-24')));
-				}elseif($periodo=="anterior"){
-					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior_2"){
-					$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
-					$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
-				}
+					if(date("d")>"24"){
+						if($periodo=="actual"){
+							$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+							$hasta = date('Y-m-d', strtotime(date('Y-m-24')));
+						}elseif($periodo=="anterior"){
+							$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+							$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+						}elseif($periodo=="anterior_2"){
+							$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+							$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+						}
 
-			}else{
-				if($periodo=="actual"){
-					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior"){
-					$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
-					$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior_2"){
-					$desde = date('Y-m-d', strtotime('-4 month', strtotime(date('Y-m-25'))));
-					$hasta = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-24'))));
-				}
-			}
-
-			$array_data["calidad"] = $this->Calidadmodel->listaCalidad($desde,$hasta,$trabajador,$jefe);
-
-			echo json_encode($array_data);
-
-		}
-
-		public function listaTrabajadoresIGT(){
-			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
-	 	    echo $this->Igtmodel->listaTrabajadoresIGT($jefe);exit;
-		}
-
-		/* public function getProyectoTecnicoRut(){
-			$rut=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
-	 	    echo $this->Igtmodel->getProyectoTecnicoRut($rut);exit;
-		} */
-
-
-		public function listaMax(){
-			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
-			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
-			$perfil_tecnico = $this->Igtmodel->getPerfilTecnico($trabajador);
+					}else{
+						if($periodo=="actual"){
+							$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+							$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+						}elseif($periodo=="anterior"){
+							$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+							$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+						}elseif($periodo=="anterior_2"){
+							$desde = date('Y-m-d', strtotime('-4 month', strtotime(date('Y-m-25'))));
+							$hasta = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-24'))));
+						}
+					}
+ 				*/
 			
-			$rut_guion = substr_replace($trabajador, '-', -1, 0);
-			$fecha = getPeriodo($periodo);
-			$date = new DateTime($fecha);
-			$mes = $date->format('m'); // Obtener el mes
-			$anio = $date->format('Y'); // Obtener el año
+ 			echo json_encode($array_data);
 
-			echo json_encode($this->Igtmodel->listaMax($mes,$anio,$rut_guion));
-		}	
-		
-		public function listaInfracciones(){
-			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
-			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
-			$perfil_tecnico = $this->Igtmodel->getPerfilTecnico($trabajador);
+	}
 
-			$rut_guion = substr_replace($trabajador, '-', -1, 0);
-			$fecha = getPeriodo($periodo);
-			$date = new DateTime($fecha);
-			$mes = $date->format('m'); // Obtener el mes
-			$anio = $date->format('Y'); // Obtener el año
-			
-			echo json_encode($this->Igtmodel->listaInfracciones($mes,$anio,$rut_guion));
-		}	
+	public function listaTrabajadoresIGT(){
+		$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
+		echo $this->Igtmodel->listaTrabajadoresIGT($jefe);exit;
+	}
 
-
-	/*******CALIDAD*******/
+	/*******DATOS TABLAS*******/
 
 		public function datosTablas(){
 			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
@@ -845,9 +807,18 @@ class Igt extends CI_Controller {
 				}
 			}
 
+
+			$rut_guion = substr_replace($trabajador, '-', -1, 0);
+			$fecha = getPeriodo($periodo);
+			$date = new DateTime($fecha);
+			$mes = $date->format('m');  
+			$anio = $date->format('Y');  
+
 			echo json_encode(array(
 				"calidad"=>$this->Calidadmodel->listaCalidad($desde,$hasta,$trabajador,$jefe),
 				"productividad"=>$this->Igtmodel->listaDetalle($desde_prod,$hasta_prod,$trabajador,$jefe),
+				"max" => $this->Igtmodel->listaMax($mes,$anio,$rut_guion),
+				"infracciones" => $this->Igtmodel->listaInfracciones($mes,$anio,$rut_guion)
 			));
 		}	
 
@@ -956,44 +927,6 @@ class Igt extends CI_Controller {
 			}
 		}
 
-
-	/*******PRODUCTIVIDAD***/
-
-		public function listaDetalleIgt(){
-			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
-			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
-			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
-
-			if(date("d")>"24"){
-
-				if($periodo=="actual"){
-					$desde = date('Y-m-d', strtotime(date('Y-m-25')));
-					$hasta = date('Y-m-d', strtotime('+1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior"){
-					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime(date('Y-m-24')));
-				}elseif($periodo=="anterior_2"){
-					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}
-
-			}else{
-				if($periodo=="actual"){
-					$desde= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d');
-				}elseif($periodo=="anterior"){
-					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior_2"){
-					$desde= date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
-				}
-			}
-
-			echo json_encode($this->Igtmodel->listaDetalle($desde,$hasta,$trabajador,$jefe));
-
-		}	
-
 		public function excel_detalle_prod_igt(){
 			$periodo=$this->uri->segment(2);
 			$trabajador=$this->uri->segment(3);
@@ -1099,142 +1032,9 @@ class Igt extends CI_Controller {
 		}
 
 
-	/******DETALLE OTS DRIVE******/
-
-		public function listaDetalleOtsDrive(){
-			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
-			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
-			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
-
-			if(date("d")>"24"){
-
-				if($periodo=="actual"){
-					$desde = date('Y-m-d', strtotime(date('Y-m-25')));
-					$hasta = date('Y-m-d', strtotime('+1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior"){
-					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime(date('Y-m-24')));
-				}elseif($periodo=="anterior_2"){
-					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}
-
-			}else{
-				if($periodo=="actual"){
-					$desde= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d');
-				}elseif($periodo=="anterior"){
-					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior_2"){
-					$desde= date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
-				}
-			}
-
-			echo json_encode($this->Igtmodel->listaDetalleOtsDrive($desde,$hasta,$trabajador,$jefe));
-		}	
-
-		public function excel_detalle_ots_drive(){
-			$periodo=$this->uri->segment(2);
-			$trabajador=$this->uri->segment(3);
-			$jefe=$this->uri->segment(4);
-			
-			if($trabajador=="-"){
-				$trabajador="";
-			}
-
-			if($jefe=="-"){
-				$jefe="";
-			}
-
-			if(date("d")>"24"){
-				if($periodo=="actual"){
-					$desde = date('Y-m-d', strtotime(date('Y-m-25')));
-					$hasta = date('Y-m-d', strtotime('+1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior"){
-					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime(date('Y-m-24')));
-				}elseif($periodo=="anterior_2"){
-					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}
-				
-			}else{
-				if($periodo=="actual"){
-					$desde= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d');
-				}elseif($periodo=="anterior"){
-					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
-				}elseif($periodo=="anterior_2"){
-					$desde= date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
-					$hasta= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
-				}
-			}
-
-
-			$data=$this->Igtmodel->listaDetalleOtsDrive($desde,$hasta,$trabajador,$jefe);
-
-			if(!$data){
-				echo "Sin datos disponibles.";
-				return FALSE;
-			}else{
-
-				$nombre="reporte-ots-nodetectadas".date("d-m-Y",strtotime($desde))."-".date("d-m-Y",strtotime($hasta)).".xls";
-				header("Content-type: application/vnd.ms-excel;  charset=utf-8");
-				header("Content-Disposition: attachment; filename=$nombre");
-				?>
-				<style type="text/css">
-				.head{font-size:13px;height: 30px; background-color:#32477C;color:#fff; font-weight:bold;padding:10px;margin:10px;vertical-align:middle;}
-				td{font-size:12px;text-align:center;   vertical-align:middle;}
-				
-				</style>
-				<h3>Reporte OTS no detectadas en drive <?php echo date("d-m-Y",strtotime($desde)); ?> - <?php echo date("d-m-Y",strtotime($hasta)); ?></h3>
-					<table align='center' border="1"> 
-				        <tr style="background-color:#F9F9F9">
-			                <th class="head">T&eacute;cnico</th> 
-				            <th class="head">Fecha</th> 
-				            <th class="head">Dirección</th> 
-				            <th class="head">Tipo actividad</th> 
-				            <th class="head">Comuna</th> 
-				            <th class="head">Estado</th> 
-				            <th class="head">Derivado</th> 
-				            <th class="head">Puntaje</th> 
-				            <th class="head">Orden de Trabajo</th> 
-				            <th class="head">Digitalizaci&oacute;n OT</th>  
-				        </tr>
-				        </thead>	
-						<tbody>
-				        <?php 
-				        	if($data !=FALSE){
-					      		foreach($data as $d){
-				      			?>
-				      			 <tr>
-									 <td><?php echo utf8_decode($d["tecnico"]); ?></td>
-									 <td><?php echo utf8_decode($d["fecha"]); ?></td>
-									 <td><?php echo utf8_decode($d["direccion"]); ?></td>
-									 <td><?php echo utf8_decode($d["tipo_actividad"]); ?></td>
-									 <td><?php echo utf8_decode($d["comuna"]); ?></td>
-									 <td><?php echo utf8_decode($d["estado"]); ?></td>
-									 <td><?php echo utf8_decode($d["derivado"]); ?></td>
-									 <td><?php echo utf8_decode($d["puntaje"]); ?></td>
-									 <td><?php echo utf8_decode($d["ot"]); ?></td>
-									 <td><?php echo utf8_decode($d["estado_ot"]); ?></td>
-								 </tr>
-				      			<?php
-				      			}
-				      		}
-				          ?>
-				        </tbody>
-			        </table>
-			    <?php
-			}
-		}
-
 	/****** DTV ********/
 
-		public function listaDtv(){
+		/* public function listaDtv(){
 			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
 			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
 			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
@@ -1359,7 +1159,7 @@ class Igt extends CI_Controller {
 					</table>
 				<?php
 			}
-		}
+		} */
 
 
 }
