@@ -282,7 +282,7 @@
 
       $.post("<?php echo base_url()?>"+'dataMenu'+"?"+$.now(),function(data) {
          if(data.res=="ok"){
-            const  href = base + "archivos_turnos/" + data.archivo.archivo
+            const  href = base + "archivos_turnos/" + data.archivo
             $('.menu_archivo_turnos').attr('href', href);
          }else{
             $('.menu_archivo_turnos').attr('href', "#!");

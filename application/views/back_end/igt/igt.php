@@ -997,7 +997,7 @@
 
               // CALIDAD FTTH
 
-              /*  if(json.hasOwnProperty("data_calidad_ftth_periodos")){
+                /*  if(json.hasOwnProperty("data_calidad_ftth_periodos")){
 
                   $("#graficoFTTH").show()
                   $(".graficoFTTH").show()
@@ -1798,7 +1798,7 @@
           </div>
           <select id="periodo_detalle" name="periodo" class="custom-select custom-select-sm" style="font-size: 1rem!important;">
             <option value="actual" ><?php echo $mes_actual ?></option>
-            <option value="anterior" selected><?php echo $mes_anterior ?></option>
+            <option value="anterior"><?php echo $mes_anterior ?></option>
             <option value="anterior_2"><?php echo $mes_anterior2 ?></option>
           </select>
         </div>
