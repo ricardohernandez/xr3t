@@ -288,7 +288,7 @@
         },"json");
       });
 
-      $.getJSON(base + "listaUsuariosInicio",{}, function(data) {
+      /* $.getJSON(base + "listaUsuariosInicio",{}, function(data) {
          response = data;
          }).done(function() {
             $("#buscador_usuario").select2({
@@ -310,7 +310,7 @@
             allowClear:true,
             templateResult: formatUsuarioOption,
          });
-      });
+      }); */
 
       function formatUsuarioOption(data) {
 
@@ -975,7 +975,7 @@
                            </ul>
                         </li>  
                         
-                        <?php if($perfil<=2){ ?>
+                       <!--  <?php if($perfil<=2){ ?>
 
                         <li class="nav__dropdown ">
                            <a href="#">Buscador de usuarios</a>
@@ -1013,7 +1013,7 @@
                                  }
                               ?>
                            </ul>
-                        </li>
+                        </li> -->
 
                         <?php } ?> 
 

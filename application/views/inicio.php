@@ -31,9 +31,22 @@
 	$(".loader").fadeIn('fast');
 	$('.loader-mask').fadeIn('fast');
 	var url = "<?php echo base_url();?>";
-	 
-	$(function(){
+
+	var perfil = "<?php echo $this->session->userdata("id_perfil")?>"
+ 
+	if(perfil==4){
+		inicio = url + 'igt'
+		window.location.replace(inicio);
 		
+	}else if(perfil!=1){
+		inicio = url + 'dashboard/dashboard_operaciones'
+		window.location.replace(inicio);
+	}
+
+	$(function(){
+
+		
+
  		let modoActual = localStorage.getItem('modo');
 
 		if (!modoActual) {

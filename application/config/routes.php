@@ -111,7 +111,8 @@
 	$route['listaTrabajadoresIGT'] = "back_end/igt/listaTrabajadoresIGT";
 
 	$route['listaCalidadIGT'] = "back_end/igt/listaCalidadIGT";
-
+	$route['datosTablas'] = "back_end/igt/datosTablas";
+	
 	$route['getProyectoTecnicoRut'] = "back_end/igt/getProyectoTecnicoRut";
 
 	$route['dataGraficosIgt'] = "back_end/igt/dataGraficosIgt";

@@ -614,101 +614,136 @@ class Igt extends CI_Controller {
 
 			$meta_productividad_puntos = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo,$zona_tecnico);
 
-			if($meta_productividad_puntos!="0"){
+			/* if($meta_productividad_puntos!="0"){ */
 				$data_puntos_prod_diario = $this->Igtmodel->puntosPorFechas(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
 				if($data_puntos_prod_diario!=FALSE){
 					$array_data["data_puntos_prod_diario"] = array("data" => $data_puntos_prod_diario , "meta" => $meta_productividad_puntos);
 				}
 
-			}
+			/* } */
 
 		/***** DTV *****/
 		
 			/*******WORK ORDEN************/
 
-			$meta_work_orden = $this->Igtmodel->getMetaIndicador($perfil_tecnico,8,$periodo,$zona_tecnico);
+				$meta_work_orden = $this->Igtmodel->getMetaIndicador($perfil_tecnico,8,$periodo,$zona_tecnico);
 
-			if($meta_work_orden!="0"){
+				if($meta_work_orden!="0"){
 
-				$data_work_orden = $this->Igtmodel->dataWorkOrden(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
-				$porcentaje_work_orden = $this->Igtmodel->porcentajeWorkOrden(getPeriodo($periodo),$id_tecnico,$periodo);
+					$data_work_orden = $this->Igtmodel->dataWorkOrden(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
+					$porcentaje_work_orden = $this->Igtmodel->porcentajeWorkOrden(getPeriodo($periodo),$id_tecnico,$periodo);
 
-				if($data_work_orden!=FALSE){
-					$array_data["data_work_orden"] = array("data" => $data_work_orden , "meta" => $meta_work_orden, "cumplimiento" => $porcentaje_work_orden);
+					if($data_work_orden!=FALSE){
+						$array_data["data_work_orden"] = array("data" => $data_work_orden , "meta" => $meta_work_orden, "cumplimiento" => $porcentaje_work_orden);
+					}
+
 				}
-
-			}
 
 			/*******CALIDAD SIN 30************/
 
-			$meta_calidad_sin_30 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,9,$periodo,$zona_tecnico);
+				$meta_calidad_sin_30 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,9,$periodo,$zona_tecnico);
 
-			if($meta_calidad_sin_30!="0"){
+				if($meta_calidad_sin_30!="0"){
 
-				$data_calidad_sin_30 = $this->Igtmodel->dataCalidadsin30(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
-				$porcentaje_calidad_sin_30 = $this->Igtmodel->porcentajeCalidadsin30(getPeriodo($periodo),$id_tecnico,$periodo);
-				
-				if($data_calidad_sin_30!=FALSE){
-					$array_data["data_calidad_sin_30"] = array("data" => $data_calidad_sin_30 , "meta" => $meta_calidad_sin_30, "cumplimiento" => $porcentaje_calidad_sin_30);
-				
+					$data_calidad_sin_30 = $this->Igtmodel->dataCalidadsin30(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
+					$porcentaje_calidad_sin_30 = $this->Igtmodel->porcentajeCalidadsin30(getPeriodo($periodo),$id_tecnico,$periodo);
+					
+					if($data_calidad_sin_30!=FALSE){
+						$array_data["data_calidad_sin_30"] = array("data" => $data_calidad_sin_30 , "meta" => $meta_calidad_sin_30, "cumplimiento" => $porcentaje_calidad_sin_30);
+					
+					}
+
 				}
-
-			}
 
 			/*******ENCUESTA 3 DE 3************/
 
-			$meta_encuesta_3_3 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,10,$periodo,$zona_tecnico);
+				$meta_encuesta_3_3 = $this->Igtmodel->getMetaIndicador($perfil_tecnico,10,$periodo,$zona_tecnico);
 
-			if($meta_encuesta_3_3!="0"){
+				if($meta_encuesta_3_3!="0"){
 
-				$data_encuesta_3_3 = $this->Igtmodel->dataencuesta_3_3(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
-				$porcentaje_encuesta_3_3 = $this->Igtmodel->porcentajeEncuesta_3_3(getPeriodo($periodo),$id_tecnico,$periodo);
-				
-				if($data_encuesta_3_3!=FALSE){
-					$array_data["data_encuesta_3_3"] = array("data" => $data_encuesta_3_3 , "meta" => $meta_encuesta_3_3, "cumplimiento" => $porcentaje_encuesta_3_3);
+					$data_encuesta_3_3 = $this->Igtmodel->dataencuesta_3_3(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
+					$porcentaje_encuesta_3_3 = $this->Igtmodel->porcentajeEncuesta_3_3(getPeriodo($periodo),$id_tecnico,$periodo);
+					
+					if($data_encuesta_3_3!=FALSE){
+						$array_data["data_encuesta_3_3"] = array("data" => $data_encuesta_3_3 , "meta" => $meta_encuesta_3_3, "cumplimiento" => $porcentaje_encuesta_3_3);
+					}
+
 				}
-
-			}
 
 			/*******CICLE TIME************/
 
-			$meta_cicle_time = $this->Igtmodel->getMetaIndicador($perfil_tecnico,11,$periodo,$zona_tecnico);
+				$meta_cicle_time = $this->Igtmodel->getMetaIndicador($perfil_tecnico,11,$periodo,$zona_tecnico);
 
-			if($meta_cicle_time!="0"){
+				if($meta_cicle_time!="0"){
 
-				$data_cicle_time = $this->Igtmodel->dataCicleTime(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
-				$porcentaje_cicle_time = $this->Igtmodel->porcentajeCicleTime(getPeriodo($periodo),$id_tecnico,$periodo);
-				
-				if($data_cicle_time!=FALSE){
-					$array_data["data_cicle_time"] = array("data" => $data_cicle_time , "meta" => $meta_cicle_time, "cumplimiento" => $porcentaje_cicle_time);
+					$data_cicle_time = $this->Igtmodel->dataCicleTime(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
+					$porcentaje_cicle_time = $this->Igtmodel->porcentajeCicleTime(getPeriodo($periodo),$id_tecnico,$periodo);
+					
+					if($data_cicle_time!=FALSE){
+						$array_data["data_cicle_time"] = array("data" => $data_cicle_time , "meta" => $meta_cicle_time, "cumplimiento" => $porcentaje_cicle_time);
+					}
+
 				}
-
-			}
 
 			/*******OPTIMUS************/
 
-			$meta_optimus = $this->Igtmodel->getMetaIndicador($perfil_tecnico,12,$periodo,$zona_tecnico);
+				$meta_optimus = $this->Igtmodel->getMetaIndicador($perfil_tecnico,12,$periodo,$zona_tecnico);
 
-			if($meta_optimus!="0"){
+				if($meta_optimus!="0"){
 
-				$data_optimus = $this->Igtmodel->dataOptimus(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
-				$porcentaje_optimus = $this->Igtmodel->porcentajeOptimus(getPeriodo($periodo),$id_tecnico,$periodo);
-				
-				if($data_optimus!=FALSE){
-					$array_data["data_optimus"] = array("data" => $data_optimus , "meta" => $meta_optimus, "cumplimiento" => $porcentaje_optimus);
+					$data_optimus = $this->Igtmodel->dataOptimus(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
+					$porcentaje_optimus = $this->Igtmodel->porcentajeOptimus(getPeriodo($periodo),$id_tecnico,$periodo);
+					
+					if($data_optimus!=FALSE){
+						$array_data["data_optimus"] = array("data" => $data_optimus , "meta" => $meta_optimus, "cumplimiento" => $porcentaje_optimus);
+					}
+
 				}
-
-			}
 
 			/*******GRAFICO PRODUCTIVIDAD DIARIO DTV************/
 
-			$data_puntos_prod_diario_dtv = $this->Igtmodel->puntosPorFechasDTV(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
-			if($data_puntos_prod_diario_dtv!=FALSE){
-				$array_data["data_puntos_prod_diario_dtv"] = array("data" => $data_puntos_prod_diario_dtv);
+				$data_puntos_prod_diario_dtv = $this->Igtmodel->puntosPorFechasDTV(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
+				if($data_puntos_prod_diario_dtv!=FALSE){
+					$array_data["data_puntos_prod_diario_dtv"] = array("data" => $data_puntos_prod_diario_dtv);
+				}
+
+			/*******DTV************/
+
+			$array_data["dtv"] = $this->Igtmodel->getProyectoTecnicoRut($rut);
+
+
+			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
+			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
+			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
+
+			if(date("d")>"24"){
+				if($periodo=="actual"){
+					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime(date('Y-m-24')));
+				}elseif($periodo=="anterior"){
+					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+				}elseif($periodo=="anterior_2"){
+					$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+				}
+
+			}else{
+				if($periodo=="actual"){
+					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+				}elseif($periodo=="anterior"){
+					$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+				}elseif($periodo=="anterior_2"){
+					$desde = date('Y-m-d', strtotime('-4 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-24'))));
+				}
 			}
 
+			$array_data["calidad"] = $this->Calidadmodel->listaCalidad($desde,$hasta,$trabajador,$jefe);
 
-		echo json_encode($array_data);
+			echo json_encode($array_data);
 
 		}
 
@@ -717,10 +752,10 @@ class Igt extends CI_Controller {
 	 	    echo $this->Igtmodel->listaTrabajadoresIGT($jefe);exit;
 		}
 
-		public function getProyectoTecnicoRut(){
+		/* public function getProyectoTecnicoRut(){
 			$rut=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
 	 	    echo $this->Igtmodel->getProyectoTecnicoRut($rut);exit;
-		}
+		} */
 
 
 		public function listaMax(){
@@ -754,7 +789,7 @@ class Igt extends CI_Controller {
 
 	/*******CALIDAD*******/
 
-		public function listaCalidadIGT(){
+		public function datosTablas(){
 			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
 			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
 			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
@@ -784,7 +819,36 @@ class Igt extends CI_Controller {
 				}
 			}
 
-			echo json_encode($this->Calidadmodel->listaCalidad($desde,$hasta,$trabajador,$jefe));
+			if(date("d")>"24"){
+
+				if($periodo=="actual"){
+					$desde_prod = date('Y-m-d', strtotime(date('Y-m-25')));
+					$hasta_prod = date('Y-m-d', strtotime('+1 month', strtotime(date('Y-m-24'))));
+				}elseif($periodo=="anterior"){
+					$desde_prod = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+					$hasta_prod= date('Y-m-d', strtotime(date('Y-m-24')));
+				}elseif($periodo=="anterior_2"){
+					$desde_prod= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta_prod= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+				}
+
+			}else{
+				if($periodo=="actual"){
+					$desde_prod= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+					$hasta_prod= date('Y-m-d');
+				}elseif($periodo=="anterior"){
+					$desde_prod= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta_prod= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+				}elseif($periodo=="anterior_2"){
+					$desde_prod= date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+					$hasta_prod= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+				}
+			}
+
+			echo json_encode(array(
+				"calidad"=>$this->Calidadmodel->listaCalidad($desde,$hasta,$trabajador,$jefe),
+				"productividad"=>$this->Igtmodel->listaDetalle($desde_prod,$hasta_prod,$trabajador,$jefe),
+			));
 		}	
 
 
