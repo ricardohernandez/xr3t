@@ -62,14 +62,18 @@ class Inicio extends CI_Controller {
 			$this->load->view('login',$datos);
 		}
 
-		public function getArchivoTurnos(){
+		public function dataMenu(){
 			if($this->input->is_ajax_request()){
-				$data=$this->Iniciomodel->getArchivoTurnos();
-				if($data){
-					echo json_encode(array('res'=>"ok", 'archivo' => $data));exit;
-				}else{
-					echo json_encode(array('res'=>"error", 'msg' => ERROR_MSG));exit;
-				}	
+				$archivo=$this->Iniciomodel->getArchivoTurnos();
+				$usuarios = $this->Iniciomodel->listaUsuarios();
+				$jefes = $this->Iniciomodel->listaJefatura();
+
+			    echo json_encode(array('res'=>"ok", 
+					'archivo' => $archivo,
+					'usuarios' => $usuarios,
+					'jefes' => $jefes
+				));exit;
+			
 			}else{
 				exit('No direct script access allowed');
 			}
@@ -453,14 +457,7 @@ class Inicio extends CI_Controller {
 		        echo json_encode(array("res" => "error","msg" => "No se han encontrado resultados"));exit;
 			}
 		}
-
-		public function listaUsuarios(){
-			 echo $this->Iniciomodel->listaUsuarios();exit;
-		}
-		public function listaJefatura(){
-			 echo $this->Iniciomodel->listaJefatura();exit;
-		}
-		
+ 
 
 		public function verComo(){
 		      $perfil=$this->security->xss_clean(strip_tags($this->input->post("p")));

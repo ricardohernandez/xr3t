@@ -139,20 +139,11 @@
 
       const base = "<?php echo base_url() ?>";
 
-      $("#mantenedor_archivo_turno").click(function(event) {
+      $(document).off('click', '#mantenedor_archivo_turno').on('click', '#mantenedor_archivo_turno',function(event) {
          $("#modal_archivo_turno").modal('toggle'); 
          $('#formArchivoTurno')[0].reset();
       });
-
-      $.post("<?php echo base_url()?>"+'getArchivoTurnos'+"?"+$.now(),function(data) {
-         if(data.res=="ok"){
-            const  href = base + "archivos_turnos/" + data.archivo
-            $('.menu_archivo_turnos').attr('href', href);
-         }else{
-            $('.menu_archivo_turnos').attr('href', "#!");
-         }
-      },"json");
-
+ 
       $(document).off('submit', '#formArchivoTurno').on('submit', '#formArchivoTurno',function(event) {
          var url="<?php echo base_url()?>";
          var formElement = document.querySelector("#formArchivoTurno");
@@ -288,29 +279,32 @@
         },"json");
       });
 
-      /* $.getJSON(base + "listaUsuariosInicio",{}, function(data) {
-         response = data;
-         }).done(function() {
-            $("#buscador_usuario").select2({
-               placeholder: 'Usuarios',
-               data: response,
-               width: 'resolve',
-               allowClear:true,
-               templateResult: formatUsuarioOption,
-            });
-      });
 
-      $.getJSON(base + "listaJefaturaInicio",{}, function(data) {
-         response = data;
-      }).done(function() {
-         $("#buscador_jefatura").select2({
-            placeholder: 'Jefaturas',
-            data: response,
+      $.post("<?php echo base_url()?>"+'dataMenu'+"?"+$.now(),function(data) {
+         if(data.res=="ok"){
+            const  href = base + "archivos_turnos/" + data.archivo.archivo
+            $('.menu_archivo_turnos').attr('href', href);
+         }else{
+            $('.menu_archivo_turnos').attr('href', "#!");
+         }
+
+         $("#buscador_usuario").select2({
+            placeholder: 'Usuarios',
+            data: data.usuarios,
             width: 'resolve',
             allowClear:true,
             templateResult: formatUsuarioOption,
          });
-      }); */
+
+         $("#buscador_jefatura").select2({
+            placeholder: 'Jefaturas',
+            data: data.jefes,
+            width: 'resolve',
+            allowClear:true,
+            templateResult: formatUsuarioOption,
+         });
+
+      },"json");
 
       function formatUsuarioOption(data) {
 
@@ -331,8 +325,6 @@
          }
          return $usuarioOption;
       }
-
-
 
       $(document).off('change', '#buscador_usuario').on('change', '#buscador_usuario', function(event) {
 
@@ -975,7 +967,7 @@
                            </ul>
                         </li>  
                         
-                       <!--  <?php if($perfil<=2){ ?>
+                        <?php if($perfil<=2){ ?>
 
                         <li class="nav__dropdown ">
                            <a href="#">Buscador de usuarios</a>
@@ -1013,7 +1005,7 @@
                                  }
                               ?>
                            </ul>
-                        </li> -->
+                        </li>  
 
                         <?php } ?> 
 

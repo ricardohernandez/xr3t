@@ -619,7 +619,7 @@ class Igt extends CI_Controller {
 				}
 
 			/* } */
-
+				
 		/***** DTV *****/
 		
 			/*******WORK ORDEN************/

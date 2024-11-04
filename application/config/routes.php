@@ -46,7 +46,7 @@
 
 	$route['recuperarPass'] = "inicio/recuperarPass";
 	$route['archivoTurnos'] = "inicio/archivoTurnos";
-	$route['getArchivoTurnos'] = "inicio/getArchivoTurnos";
+	$route['dataMenu'] = "inicio/dataMenu";
 	
 	
 
