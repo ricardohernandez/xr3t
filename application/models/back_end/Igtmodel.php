@@ -1175,8 +1175,8 @@ class Igtmodel extends CI_Model {
 			CONCAT(CASE u.id_area
 				WHEN  1 THEN 'metro'
 				WHEN  2 THEN 'norte'
-				WHEN  3 THEN 'sur'
-				WHEN  4 THEN 'metro'
+				WHEN  4 THEN 'sur'
+				WHEN  3 THEN 'metro'
 			END) AS zona,
 			
 		    CONCAT(SUBSTRING_INDEX(nombres, ' ', '1'),'  ',SUBSTRING_INDEX(SUBSTRING_INDEX(apellidos, ' ', '-2'), ' ', '1')) as 'nombre_corto',
