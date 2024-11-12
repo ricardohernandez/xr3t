@@ -199,6 +199,46 @@
         },
 
         3: {
+          type: 'bars',
+          color: 'teal',
+          targetAxisIndex:1,
+          annotations: {
+          style: 'line',
+          textStyle: {
+            fontSize: 12,
+            color: '#fff',
+            strokeSize: 1,
+            auraColor: 'transparent'
+          },
+          alwaysOutside: false,  
+          stem:{
+            color: 'transparent',
+            length: 8
+          },   
+          }
+        },
+
+        4: {
+          type: 'bars',
+          color: 'red',
+          targetAxisIndex:1,
+          annotations: {
+          style: 'line',
+          textStyle: {
+            fontSize: 12,
+            color: '#fff',
+            strokeSize: 1,
+            auraColor: 'transparent'
+          },
+          alwaysOutside: false,  
+          stem:{
+            color: 'transparent',
+            length: 8
+          },   
+          }
+        },
+
+        5: {
           type: 'line',
           color: '#414FB1',
           lineDashStyle: [4, 4], 
@@ -224,7 +264,7 @@
           }
         },
 
-        4: {
+        6: {
           type: 'line',
           color: 'purple',//#FFFF60
           targetAxisIndex:1,
@@ -250,7 +290,59 @@
           }
         },
 
-        5: {
+        7: {
+          type: 'line',
+          lineDashStyle: [4, 4], 
+          color: 'yellow',
+
+          lineWidth: 2,
+          pointSize: 5,
+          pointShape: 'cirle',
+          targetAxisIndex:0,
+          
+          annotations: {
+          style: 'line',
+          textStyle: {
+            fontSize: 12,
+            color: '808080',
+            strokeSize: 1,
+            auraColor: 'transparent'
+          },
+          alwaysOutside: false,  
+          stem:{
+              color: 'transparent',
+              length: 8
+            },   
+          }
+        },
+
+        8: {
+          type: 'line',
+          lineDashStyle: [4, 4], 
+          color: '',
+
+          lineWidth: 2,
+          pointSize: 5,
+          pointShape: 'cirle',
+          targetAxisIndex:0,
+          
+          annotations: {
+          style: 'line',
+          textStyle: {
+            fontSize: 12,
+            color: '808080',
+            strokeSize: 1,
+            auraColor: 'transparent'
+          },
+          alwaysOutside: false,  
+          stem:{
+              color: 'transparent',
+              length: 8
+            },   
+          }
+        },
+
+        9: {
           type: 'line',
           lineDashStyle: [4, 4], 
           color: 'red',
@@ -276,7 +368,7 @@
           }
         },
 
-        6: {
+        10: {
           type: 'line',
           lineDashStyle: [4, 4], 
           color: 'brown',//
@@ -303,7 +395,7 @@
           }
         },
 
-        7: {
+        11: {
           type: 'line',
           color: 'green',
 
@@ -329,7 +421,7 @@
           }
         },
 
-        8: {
+        12: {
           type: 'line',
           color: '#6C007A',
           lineWidth: 2,

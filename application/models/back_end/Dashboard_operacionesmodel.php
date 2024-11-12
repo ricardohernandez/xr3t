@@ -209,29 +209,22 @@ class Dashboard_operacionesmodel extends CI_Model {
 			}else{
 
 				$cabeceras = ["mes", 
-					"Promedio Sur", ['role' => 'annotation'], 
-					"Promedio Norte", ['role' => 'annotation'], 
-					"Promedio Claro", ['role' => 'annotation'], 
+					"Prom. Sur", ['role' => 'annotation'], 
+					"Prom. Sur aust.", ['role' => 'annotation'], 
+					"Prom. Sur central	", ['role' => 'annotation'], 
+					"Prom. Norte", ['role' => 'annotation'], 
+					"Prom. Claro", ['role' => 'annotation'], 
 					"FTE Sur", ['role' => 'annotation'], 
-					"Total Operativo", ['role' => 'annotation'], 
+					"FTE Sur aust.", ['role' => 'annotation'], 
+					"FTE Sur central", ['role' => 'annotation'], 
+					"Total Op.", ['role' => 'annotation'], 
 					"FTE Norte", ['role' => 'annotation'], 
 					"Total Mov FTE", ['role' => 'annotation'], 
 					"ACC", ['role' => 'annotation'], 
-					"Operativo Claro", ['role' => 'annotation'], 
+					"Oper. Claro", ['role' => 'annotation'], 
 					['role' => 'annotationText']];
 			} 
-
-			/* $cabeceras = ["mes", 
-					"Promedio Sur", ['role' => 'annotation'], 
-					"Promedio Norte", ['role' => 'annotation'], 
-					"Claro", ['role' => 'annotation'], 
-					"FTE Sur", ['role' => 'annotation'], 
-					"Total Operativo", ['role' => 'annotation'], 
-					"FTE Norte", ['role' => 'annotation'], 
-					"Total Mov FTE", ['role' => 'annotation'], 
-					"ACC", ['role' => 'annotation'], 
-					['role' => 'annotationText']];
- 			*/
+ 
 			
 			$array[] = $cabeceras;
 
@@ -245,40 +238,28 @@ class Dashboard_operacionesmodel extends CI_Model {
 						
 						$temp[] = ($key["promedio_norte"] != 0) ? (float)$key["promedio_norte"] : 0;
 						$temp[] = ($key["promedio_norte"] != 0) ? (float)$key["promedio_norte"] : 0;
-					
-						/* $temp[] = 0;
-						$temp[] = 0;
-
-						$temp[] = 0;
-						$temp[] = 0;
-
-						$temp[] = 0;
-						$temp[] = 0;
-
-						$temp[] = 0;
-						$temp[] = 0;
-
-						$temp[] = 0;
-						$temp[] = 0;
-
-						$temp[] = 0;
-						$temp[] = 0;
-
-						$temp[] = 0;
-						$temp[] = 0;
- 						*/
-
-
+					 
 					}elseif($tipo=="sur"){
 	
 						$temp[] = ($key["promedio_sur"] != 0) ? (float)$key["promedio_sur"] : 0;
 						$temp[] = ($key["promedio_sur"] != 0) ? (float)$key["promedio_sur"] : 0;
-	
+						
+						$temp[] = ($key["promedio_sur_austral"] != 0) ? (float)$key["promedio_sur_austral"] : 0;
+						$temp[] = ($key["promedio_sur_austral"] != 0) ? (float)$key["promedio_sur_austral"] : 0;
+						$temp[] = ($key["promedio_sur_central"] != 0) ? (float)$key["promedio_sur_central"] : 0;
+						$temp[] = ($key["promedio_sur_central"] != 0) ? (float)$key["promedio_sur_central"] : 0;
+				
+
 					}elseif($tipo=="fte"){
 	
 						$temp[] = ($key["fte_sur"] != 0) ? (float)$key["fte_sur"] : 0;
 						$temp[] = ($key["fte_sur"] != 0) ? (float)$key["fte_sur"] : 0;
 
+						$temp[] = ($key["fte_sur_austral"] != 0) ? (float)$key["fte_sur_austral"] : 0;
+						$temp[] = ($key["fte_sur_austral"] != 0) ? (float)$key["fte_sur_austral"] : 0;
+						$temp[] = ($key["fte_sur_central"] != 0) ? (float)$key["fte_sur_central"] : 0;
+						$temp[] = ($key["fte_sur_central"] != 0) ? (float)$key["fte_sur_central"] : 0;
+				
 						$temp[] = ($key["fte_norte"] != 0) ? (float)$key["fte_norte"] : 0;
 						$temp[] = ($key["fte_norte"] != 0) ? (float)$key["fte_norte"] : 0;
 					}
@@ -288,6 +269,12 @@ class Dashboard_operacionesmodel extends CI_Model {
 					$temp[] = ($key["promedio_sur"] != 0) ? (float)$key["promedio_sur"] : 0;
 					$temp[] = ($key["promedio_sur"] != 0) ? (float)$key["promedio_sur"] : 0;
 
+					$temp[] = ($key["promedio_sur_austral"] != 0) ? (float)$key["promedio_sur_austral"] : 0;
+					$temp[] = ($key["promedio_sur_austral"] != 0) ? (float)$key["promedio_sur_austral"] : 0;
+					$temp[] = ($key["promedio_sur_central"] != 0) ? (float)$key["promedio_sur_central"] : 0;
+					$temp[] = ($key["promedio_sur_central"] != 0) ? (float)$key["promedio_sur_central"] : 0;
+
+
 					$temp[] = ($key["promedio_norte"] != 0) ? (float)$key["promedio_norte"] : 0;
 					$temp[] = ($key["promedio_norte"] != 0) ? (float)$key["promedio_norte"] : 0;
 					
@@ -296,6 +283,12 @@ class Dashboard_operacionesmodel extends CI_Model {
 									
 					$temp[] = ($key["fte_sur"] != 0) ? (float)$key["fte_sur"] : 0;
 					$temp[] = ($key["fte_sur"] != 0) ? (float)$key["fte_sur"] : 0;
+
+					$temp[] = ($key["fte_sur_austral"] != 0) ? (float)$key["fte_sur_austral"] : 0;
+					$temp[] = ($key["fte_sur_austral"] != 0) ? (float)$key["fte_sur_austral"] : 0;
+
+					$temp[] = ($key["fte_sur_central"] != 0) ? (float)$key["fte_sur_central"] : 0;
+					$temp[] = ($key["fte_sur_central"] != 0) ? (float)$key["fte_sur_central"] : 0;
 
 					$temp[] = ($key["total_operativo"] != 0) ? (float)$key["total_operativo"] : 0;
 					$temp[] = ($key["total_operativo"] != 0) ? (float)$key["total_operativo"] : 0;

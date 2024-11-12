@@ -362,6 +362,8 @@ class Igt extends CI_Controller {
 
 			$meta_prom_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,13,$periodo,$zona_tecnico);
 
+			/* echo $meta_prom_nftt;exit;*/
+			
 			if($meta_prom_nftt!="0"){
 				$data_prom_nftt = $this->Igtmodel->dataPromnftt(getPeriodo($periodo),$id_tecnico);
 				$porcentajeProduccionnftt = $this->Igtmodel->porcentajeProduccionnftt(getPeriodo($periodo),$id_tecnico);

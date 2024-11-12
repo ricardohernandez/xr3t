@@ -51,14 +51,14 @@
      },
     });
 
-    $("#menu_materiales").addClass('disabled_sub');
+    $("#menu_graficos").addClass('disabled_sub');
     $(".contenedor_app").html("<center><i id='processingIcon' class='fa-solid fa-circle-notch fa-spin fa-2x'></i></center>");
     $(".menu_lista li").removeClass('menuActivo');       
-    $("#menu_materiales").addClass('menuActivo');  
+    $("#menu_graficos").addClass('menuActivo');  
 
-    $.get("vistaMaterialesDetalle", function( data ) {
+    $.get("vistaGraficosMateriales", function( data ) {
       $(".contenedor_app").html(data);    
-      $("#menu_materiales").removeClass('disabled_sub');
+      $("#menu_graficos").removeClass('disabled_sub');
     });
 
     $(document).off('click', '#menu_materiales').on('click', '#menu_materiales',function(event) {
@@ -113,6 +113,20 @@
       });
     });
 
+    $(document).off('click', '#menu_graficos').on('click', '#menu_graficos',function(event) {
+      event.preventDefault();
+      $("#menu_graficos").addClass('disabled_sub');
+      $(".contenedor_app").html("<center><i id='processingIcon' class='fa-solid fa-circle-notch fa-spin fa-2x'></i></center>");
+      $(".menu_lista li").removeClass('menuActivo');       
+      $("#menu_graficos").addClass('menuActivo');  
+
+      $.get("vistaGraficosMateriales", function( data ) {
+        $(".contenedor_app").html(data);    
+        $("#menu_graficos").removeClass('disabled_sub');
+      });
+    });
+
+
     // $(document).off('click', '#menu_calidad').on('click', '#menu_calidad',function(event) {
     //   event.preventDefault();
     //   $("#menu_calidad").addClass('disabled_sub');
@@ -142,10 +156,11 @@
     <div class="scrollable-menu">
 
        <ul class="nav nav-tabs navbar-left nav-tabs-int menu_lista">
-       <li id="menu_materiales" class="active"><a> <i class="fa fa-list-alt"></i> Detalle Materiales </a></li>   
-       <!-- <li id="menu_tecnico" class="active"><a> <i class="fa fa-list-alt"></i> Por técnico </a></li>   
-       <li id="menu_material" class="active"><a> <i class="fa fa-list-alt"></i> Por material </a></li>    -->
-       <li id="menu_series" class="active"><a> <i class="fa fa-list-alt"></i> Series por técnico </a></li>   
+        <li id="menu_graficos" class="active"><a> <i class="fa fa-list-alt"></i> Graficos </a></li>   
+        <li id="menu_materiales" class="active"><a> <i class="fa fa-list-alt"></i> Detalle Materiales </a></li>   
+        <!-- <li id="menu_tecnico" class="active"><a> <i class="fa fa-list-alt"></i> Por técnico </a></li>   
+        <li id="menu_material" class="active"><a> <i class="fa fa-list-alt"></i> Por material </a></li>    -->
+        <li id="menu_series" class="active"><a> <i class="fa fa-list-alt"></i> Series por técnico </a></li>   
       </ul>  
       </div> 
       </div> 

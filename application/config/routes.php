@@ -756,7 +756,9 @@
 
 	$route['excel_detalle_materiales/(:any)/(:any)'] = "back_end/materiales/excel_detalle_materiales/$1/$2";
 
+	$route['vistaGraficosMateriales'] = "back_end/materiales/vistaGraficosMateriales";
 
+	
 
 	$route['vistaMaterialesPorTecnico'] = "back_end/materiales/vistaMaterialesPorTecnico";
 

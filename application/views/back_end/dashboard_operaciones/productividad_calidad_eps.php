@@ -73,6 +73,25 @@
         crearGraficoEps('calidadsur', response.calidadsur, 'bar');
         crearGraficoEps('calidadHFCsur', response.calidadHFCsur, 'bar');
         crearGraficoEps('calidadFTTHsur', response.calidadFTTHsur, 'bar');
+
+        crearGraficoEps('productividad_suraustral_emetel', response.productividad_suraustral_emetel, 'line');
+        crearGraficoEps('calidad_suraustral_emetel', response.calidad_suraustral_emetel, 'bar');
+
+        crearGraficoEps('productividad_suraustralhfc_emetel', response.productividad_suraustralhfc_emetel, 'bar');
+        crearGraficoEps('calidad_suraustralhfc_emetel', response.calidad_suraustralhfc_emetel, 'bar');
+
+        crearGraficoEps('productividad_suraustralftth_emetel', response.productividad_suraustralftth_emetel, 'bar');
+        crearGraficoEps('calidad_suraustralftth_emetel', response.calidad_suraustralftth_emetel, 'bar');
+
+        crearGraficoEps('productividad_surcentralemetel', response.productividad_surcentralemetel, 'bar');
+        crearGraficoEps('calidad_surcentralemetel', response.calidad_surcentralemetel, 'bar');
+
+        crearGraficoEps('productividad_surcentralhfcemetel', response.productividad_surcentralhfcemetel, 'bar');
+        crearGraficoEps('calidad_surcentralhfcemetel', response.calidad_surcentralhfcemetel, 'bar');
+
+        crearGraficoEps('productividad_surcentralftthemetel', response.productividad_surcentralftthemetel, 'bar');
+        crearGraficoEps('calidad_surcentralftthemetel', response.calidad_surcentralftthemetel, 'bar');
+   
       },
       error: function (error) {
           console.log(error);
@@ -471,5 +490,136 @@
         </div>
       </div>
 
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad sur austral EMETEL</p>
+                  <canvas class="canvas" id="productividad_suraustral_emetel" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad sur austral EMETEL</p>
+                <canvas class="canvas" id="calidad_suraustral_emetel" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad sur austral HFC EMETEL</p>
+                  <canvas class="canvas" id="productividad_suraustralhfc_emetel" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad sur austral HFC EMETEL</p>
+                <canvas class="canvas" id="calidad_suraustralhfc_emetel" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad sur austral FTTH EMETEL</p>
+                  <canvas class="canvas" id="productividad_suraustralftth_emetel" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad sur austral FTTH EMETEL</p>
+                <canvas class="canvas" id="calidad_suraustralftth_emetel" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad sur central FTTH EMETEL</p>
+                  <canvas class="canvas" id="productividad_surcentralemetel" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad sur central  EMETEL</p>
+                <canvas class="canvas" id="calidad_surcentralemetel" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad sur central HFC EMETEL</p>
+                  <canvas class="canvas" id="productividad_surcentralhfcemetel" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad sur central HFC EMETEL</p>
+                <canvas class="canvas" id="calidad_surcentralhfcemetel" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="contenedor_sur 6 mt-2">
+        <div class="row">
+          <div class="col-6">
+          <div class="card graff">
+          <div class="card-body">
+                  <p class="titulo_grafico">Productividad sur central FTTH EMETEL</p>
+                  <canvas class="canvas" id="productividad_surcentralftthemetel" style="width:100%!important;"></canvas>
+                  </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+            <div class="card graff">
+                <div class="card-body">
+                <p class="titulo_grafico">Calidad sur central FTTH EMETEL</p>
+                <canvas class="canvas" id="calidad_surcentralftthemetel" style="width:100%!important;"></canvas>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
      
   </div>

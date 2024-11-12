@@ -267,7 +267,6 @@ class Dashboard_operaciones extends CI_Controller {
 			$this->load->view('back_end/dashboard_operaciones/productividad_calidad_eps',$datos);
 		}
 
-
 		public function graficosProductividadEps(){
 			$mes_inicio=$this->security->xss_clean(strip_tags($this->input->get_post("mes_inicio_eps")));
 			$mes_termino=$this->security->xss_clean(strip_tags($this->input->get_post("mes_termino_eps")));
@@ -347,7 +346,82 @@ class Dashboard_operaciones extends CI_Controller {
 					"campos" => ['xr3_x_eps_ftth_sur', 'jr_x_eps_ftth_sur', 'emetel_x_eps_ftth_sur','meta_ftth_epps'],
 					"cabeceras" => ["mes", "XR3", "JR", "EMETEL", "Meta"]
 				],
-			 
+				
+				"productividad_suraustral_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_suraustral_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
+				"productividad_suraustralhfc_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_suraustralhfc_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
+
+				"productividad_suraustral_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_suraustral_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
+				"productividad_suraustralhfc_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral_hfc', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_suraustralhfc_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral_hfc', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
+
+				"productividad_suraustralftth_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral_ftth', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_suraustralftth_emetel" => [
+					"campos" => ['emetel_x_eps_sur_austral_ftth', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				
+				
+				"productividad_surcentralemetel" => [
+					"campos" => ['emetel_x_eps_sur_central', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_surcentralemetel" => [
+					"campos" => ['emetel_x_eps_sur_central', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
+				"productividad_surcentralhfcemetel" => [
+					"campos" => ['emetel_x_eps_sur_central_hfc', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_surcentralhfcemetel" => [
+					"campos" => ['emetel_x_eps_sur_central_hfc', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
+				"productividad_surcentralftthemetel" => [
+					"campos" => ['emetel_x_eps_sur_central_ftth', 'meta'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+				"calidad_surcentralftthemetel" => [
+					"campos" => ['emetel_x_eps_sur_central_ftth', 'meta_px_epps'],
+					"cabeceras" => ["mes","EMETEL", "Meta"]
+				],
+
 			];	
 			
 			$datos = array(
@@ -372,6 +446,24 @@ class Dashboard_operaciones extends CI_Controller {
 				'calidadHFCsur' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["cal_hfcsur"], $mes_inicio, $mes_termino),
 				'calidadFTTHsur' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["cal_ftthsur"], $mes_inicio, $mes_termino),
 
+				'productividad_suraustral_emetel' => $this->Dashboard_operacionesmodel->getDataProductividadEPS($campos["productividad_suraustral_emetel"], $mes_inicio, $mes_termino),
+				'calidad_suraustral_emetel' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["calidad_suraustral_emetel"], $mes_inicio, $mes_termino),
+
+				'productividad_suraustralhfc_emetel' => $this->Dashboard_operacionesmodel->getDataProductividadEPS($campos["productividad_suraustralhfc_emetel"], $mes_inicio, $mes_termino),
+				'calidad_suraustralhfc_emetel' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["calidad_suraustralhfc_emetel"], $mes_inicio, $mes_termino),
+
+				'productividad_suraustralftth_emetel' => $this->Dashboard_operacionesmodel->getDataProductividadEPS($campos["productividad_suraustralftth_emetel"], $mes_inicio, $mes_termino),
+				'calidad_suraustralftth_emetel' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["calidad_suraustralftth_emetel"], $mes_inicio, $mes_termino),
+
+				'productividad_surcentralemetel' => $this->Dashboard_operacionesmodel->getDataProductividadEPS($campos["productividad_surcentralemetel"], $mes_inicio, $mes_termino),
+				'calidad_surcentralemetel' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["calidad_surcentralemetel"], $mes_inicio, $mes_termino),
+
+				'productividad_surcentralhfcemetel' => $this->Dashboard_operacionesmodel->getDataProductividadEPS($campos["productividad_surcentralhfcemetel"], $mes_inicio, $mes_termino),
+				'calidad_surcentralhfcemetel' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["calidad_surcentralhfcemetel"], $mes_inicio, $mes_termino),
+
+				'productividad_surcentralftthemetel' => $this->Dashboard_operacionesmodel->getDataProductividadEPS($campos["productividad_surcentralftthemetel"], $mes_inicio, $mes_termino),
+				'calidad_surcentralftthemetel' => $this->Dashboard_operacionesmodel->getDataCalidadEPS($campos["calidad_surcentralftthemetel"], $mes_inicio, $mes_termino),
+				
 			);
 			echo json_encode($datos);
 		}
@@ -712,7 +804,14 @@ class Dashboard_operaciones extends CI_Controller {
 						'emetel_x_eps_hfc_sur', 'xr3_x_eps_ftth_sur', 'jr_x_eps_ftth_sur', 'emetel_x_eps_ftth_sur',
 						'meta',
 
-						'sur_austral','sur_austral_hfc','sur_austral_ftth','sur_central','sur_central_hfc','sur_central_ftth','metro','metro_hfc','metro_ftth'
+						'sur_austral','sur_austral_hfc','sur_austral_ftth','sur_central','sur_central_hfc','sur_central_ftth','metro','metro_hfc','metro_ftth',
+						
+						'emetel_x_eps_sur_austral',
+						'emetel_x_eps_sur_austral_hfc',
+						'emetel_x_eps_sur_austral_ftth',
+						'emetel_x_eps_sur_central',
+						'emetel_x_eps_sur_central_hfc',
+						'emetel_x_eps_sur_central_ftth'
 
 					);
 			
@@ -760,8 +859,14 @@ class Dashboard_operaciones extends CI_Controller {
 						"meta_hfc_nor","meta_ftth_nor","meta_hfc_sur","meta_ftth_sur",
 						"meta_hfc_epps","meta_ftth_epps","meta_px_epps",
 
-						'sur_austral','sur_austral_hfc','sur_austral_ftth','sur_central','sur_central_hfc','sur_central_ftth','metro','metro_hfc','metro_ftth'
+						'sur_austral','sur_austral_hfc','sur_austral_ftth','sur_central','sur_central_hfc','sur_central_ftth','metro','metro_hfc','metro_ftth',
 
+						'emetel_x_eps_sur_austral',
+						'emetel_x_eps_sur_austral_hfc',
+						'emetel_x_eps_sur_austral_ftth',
+						'emetel_x_eps_sur_central',
+						'emetel_x_eps_sur_central_hfc',
+						'emetel_x_eps_sur_central_ftth'
 					];
 					
 					$mes = '';
@@ -804,8 +909,10 @@ class Dashboard_operaciones extends CI_Controller {
 					$datos = array();
 			
 					$columnas_dotacion = [
-						"mes", "anio", "n_mes", "promedio_sur", "promedio_norte",
-						"total_operativo", "fte_sur", "fte_norte", "total_mov_fte",
+						"mes", "anio", "n_mes", "promedio_sur", "promedio_sur_austral", "promedio_sur_central", 
+						"promedio_norte",
+						"total_operativo", "fte_sur", "fte_sur_central", "fte_sur_austral", 
+						"fte_norte", "total_mov_fte",
 						"acc", "claro","promedio_claro"
 					];
 			

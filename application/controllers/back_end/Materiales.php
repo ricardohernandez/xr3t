@@ -592,4 +592,18 @@ class Materiales extends CI_Controller {
 
 		}
 		
+
+
+		public function vistaGraficosMateriales(){
+			$this->visitas("graficos materiales");
+			if($this->input->is_ajax_request()){
+			
+				$datos = array(	
+					
+			    );
+
+				$this->load->view('back_end/materiales/graficos',$datos);
+			}
+		}
+
 	}

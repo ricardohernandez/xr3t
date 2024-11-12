@@ -31,8 +31,8 @@ class Igtmodel extends CI_Model {
 			CONCAT(CASE u.id_area
 				WHEN  1 THEN "metro"
 				WHEN  2 THEN "norte"
-				WHEN  3 THEN "sur"
-				WHEN  4 THEN "metro"
+				WHEN  3 THEN "metro"
+				WHEN  4 THEN "sur"
 			END) AS area');
 
 		$this->db->where('u.rut', $rut);
@@ -199,7 +199,8 @@ class Igtmodel extends CI_Model {
 		$this->db->where('id_nivel', $perfil_tecnico);
 		$this->db->where('id_indicador', $indicador);
 		$res = $this->db->get('usuarios_tecnicos_niveles_metas utn');
-
+		/* echo $this->db->last_query(); */
+		
 		if($res->num_rows()>0){
 			$row = $res->row_array();
 			return $row["meta"];
