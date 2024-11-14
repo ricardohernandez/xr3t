@@ -985,6 +985,29 @@ div.dataTables_wrapper div.dataTables_info{
   height: 34px;
 }
 
+
+
+.select2-search .select2-search--inline{
+  padding-left: 10px;
+}
+
+.select2-container .select2-search--inline .select2-search__field{
+  padding-left: 10px!important;
+}
+
+.select2-results__options {
+  padding: 10px!important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice{
+  margin-top: 0px!important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__clear{
+  margin-top: 0px!important;
+}
+
+
 .select2-container .select2-selection--single {
   box-sizing: border-box;
   cursor: pointer;

@@ -997,11 +997,16 @@
 
 /*********SELECT2*******/
 
-    .select2-container--default .select2-selection--single {
+    .select2-container--default .select2-selection--single ,  .select2-container--default .select2-selection--multiple{
         height: 34px;
     }
 
-    .select2-container .select2-selection--single {
+    .select2-selection__choice{
+        background-color: var(--input-bg)!important;
+        color:var(--text-color)!important;
+
+    }
+    .select2-container .select2-selection--single ,.select2-container--default .select2-selection--multiple{
         box-sizing: border-box;
         cursor: pointer;
         display: block;
@@ -1010,20 +1015,42 @@
         -webkit-user-select: none;
     }
 
-    .select2-container--default .select2-selection--single .select2-selection__rendered {
+    .select2-search .select2-search--inline{
+        padding-left: 10px;
+    }
+
+    .select2-container .select2-search--inline .select2-search__field{
+        padding-left: 10px!important;
+    }
+
+    .select2-results__options {
+        padding: 10px!important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice{
+        margin-top: 0px!important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__clear{
+        margin-top: 0px!important;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered ,.select2-container--default .select2-selection--multiple .select2-selection__rendered{
         background-color: var(--input-bg)!important;
         line-height: 34px!important;
         font-size: 13px;
+        position: relative;
+        z-index: 999999999;
         border: 1px solid var(--input-border-color);
         border-radius: 0.25rem;
     
     }
 
-    .select2-container--default .select2-selection--single .select2-selection__rendered{
+    .select2-container--default .select2-selection--single .select2-selection__rendered, .select2-container--default .select2-selection--multiple .select2-selection__rendered {
         color:var(--text-color)!important;
     } 
 
-    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    .select2-container--default .select2-selection--single .select2-selection__placeholder , .select2-container--default .select2-selection--multiple .select2-selection__placeholder{
         color: var(--text-color)!important;
     }
 
@@ -1043,7 +1070,7 @@
         color: var(--text-color);
     }
     
-    .select2-container--default .select2-selection--single .select2-selection__clear {
+    .select2-container--default .select2-selection--single .select2-selection__clear ,  .select2-container--default .select2-selection--multiple .select2-selection__clear {
         color:var(--button-text-color);
         font-size: 22px;
     }
@@ -1054,7 +1081,7 @@
     }
     
     
-    .select2-container--default .select2-selection--single {
+    .select2-container--default .select2-selection--single ,.select2-container--default .select2-selection--multiple{
         background-color: var(--input-bg)!important;
         border: 1px solid var(--border-color)!important;
         border-radius: 3px!important;
@@ -1062,14 +1089,14 @@
 
    
     @media (min-width: 768px){
-        .select2-container--default .select2-selection--single .select2-selection__rendered {
+        .select2-container--default .select2-selection--single .select2-selection__rendered ,  .select2-container--default .select2-selection--multiple .select2-selection__rendered {
             font-size: 13px;
         }
         .select2-results__option {
             padding: 1px!important; 
             font-size: 13px; 
         }
-        .select2-container--default .select2-selection--single .select2-selection__rendered {
+        .select2-container--default .select2-selection--single .select2-selection__rendered,.select2-container--default .select2-selection--multiple .select2-selection__rendered  {
             font-size: 13px;
         }
     }
@@ -1081,7 +1108,7 @@
             padding: 5px!important; 
             font-size: 13px; 
         }
-        .select2-container--default .select2-selection--single .select2-selection__rendered {
+        .select2-container--default .select2-selection--single .select2-selection__rendered , .select2-container--default .select2-selection--multiple .select2-selection__rendered {
             font-size: 13px;
         }
         .select2-selection__clear{

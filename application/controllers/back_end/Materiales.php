@@ -596,14 +596,44 @@ class Materiales extends CI_Controller {
 
 		public function vistaGraficosMateriales(){
 			$this->visitas("graficos materiales");
+ 
 			if($this->input->is_ajax_request()){
 			
 				$datos = array(	
-					
-			    );
+ 			    );
 
 				$this->load->view('back_end/materiales/graficos',$datos);
 			}
+		}
+
+		public function dataSelectoresMateriales(){
+			if($this->input->is_ajax_request()){
+				$usuarios = $this->Materialesmodel->listaUsuarios();
+				$materiales = $this->Materialesmodel->listaMateriales();
+				
+			    echo json_encode(array('res'=>"ok", 
+				'usuarios' => $usuarios,
+				'materiales' => $materiales,
+			));exit;
+			
+			}else{
+				exit('No direct script access allowed');
+			}
+		}
+
+		public function graficoMateriales(){
+			$tipo = $this->input->post("tipo");
+			$tecnico = $this->input->post("tecnico");
+			$material = $this->input->post("material");
+		
+			$tipo = ($tipo && in_array("all", $tipo)) ? [] : $tipo;
+			$tecnico = ($tecnico && in_array("all", $tecnico)) ? [] : $tecnico;
+			$material = ($material && in_array("all", $material)) ? [] : $material;
+ 
+			echo json_encode(array(
+				'res' => "ok",
+				'data' => $this->Materialesmodel->graficoMateriales($tipo,$tecnico,$material)
+			)); 
 		}
 
 	}
