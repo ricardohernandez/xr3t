@@ -23,8 +23,17 @@
   $.post("<?php echo base_url()?>"+'dataSelectoresMateriales'+"?"+$.now(),function(data) {
    
     $("#tecnico_g").select2({
-      placeholder: 'Usuarios',
+      placeholder: 'Técnicos',
       data: data.usuarios,
+      width: 'resolve',
+      allowClear:true,
+      multiple: true
+
+    });
+
+    $("#supervisor_g").select2({
+      placeholder: 'Supervisores',
+      data: data.supervisores,
       width: 'resolve',
       allowClear:true,
       multiple: true
@@ -46,6 +55,7 @@
   function cargarGrafico () {
     const tipo = $("#tipo_g").val()
     const material = $("#material_g").val()
+    const supervisor = $("#supervisor_g").val()
     const tecnico = $("#tecnico_g").val()
     
     $.ajax({
@@ -54,7 +64,8 @@
         data: { 
           'tipo': tipo,
           'material': material,
-          'tecnico': tecnico
+          'tecnico': tecnico,
+          'supervisor': supervisor
         },
         dataType: "json",
         beforeSend:function(){
@@ -167,7 +178,7 @@
           fontSize: 13,
           color: '#808080',
           auraColor: 'none'
-        }
+     }
       },
       avoidOverlappingGridLines: true,
       legend: {
@@ -194,7 +205,7 @@
           viewWindowMode:'explicit',
           viewWindow: {
             min: 0,
-            max: 50,
+            max: 60,
            
           },
         },
@@ -202,23 +213,11 @@
 
     };
 
-    options.series =
-      {
-        0: {
-          lineDashStyle: [4, 4], 
-          color: '#12239E',
-           lineWidth: 1,
-          pointSize: 1,
-          pointShape: 'square',
-          targetAxisIndex: 1,
-        }
-      }
-
     var chart = new google.visualization.ColumnChart(document.getElementById("graficoXComuna"));
     chart.draw(data, options);
   }
 
-  $(document).off('change', '#tecnico_g,#tipo_g, #material_g').on('change', '#tecnico_g,#tipo_g, #material_g', function (event) {
+  $(document).off('change', '#tecnico_g,#tipo_g, #material_g,#supervisor_g').on('change', '#tecnico_g,#tipo_g, #material_g,#supervisor_g', function (event) {
     cargarGrafico();
   });
 
@@ -228,16 +227,23 @@
   
 <div class="form-row" id="contenedor_filtros_c">
  
-  <div class="col-12 col-lg-5">
+  <div class="col-12 col-lg-3">
     <div class="form-group">
     <select id="tecnico_g" name="tecnico_g" style="width:100%;">
      </select> 
     </div>
   </div>
 
-  <div class="col-12 col-lg-5">
+  <div class="col-12 col-lg-4">
     <div class="form-group">
     <select id="material_g" name="material_g" class="custom-select custom-select-sm">
+     </select>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-3">
+    <div class="form-group">
+    <select id="supervisor_g" name="supervisor_g" class="custom-select custom-select-sm">
      </select>
     </div>
   </div>
@@ -260,7 +266,7 @@
 </div>
 
 <div class="body">
-  <div class="form-row mt-2 contenedor_graficos" id="contenedor_graficos">
+  <div class="form-row contenedor_graficos" id="contenedor_graficos" style="margin-top:70px;">
     <div class="col-12">
       <div class="card">
         <div class="col-12">

@@ -610,10 +610,12 @@ class Materiales extends CI_Controller {
 			if($this->input->is_ajax_request()){
 				$usuarios = $this->Materialesmodel->listaUsuarios();
 				$materiales = $this->Materialesmodel->listaMateriales();
+				$supervisores = $this->Materialesmodel->listaSupervisores();
 				
 			    echo json_encode(array('res'=>"ok", 
 				'usuarios' => $usuarios,
 				'materiales' => $materiales,
+				'supervisores' => $supervisores,
 			));exit;
 			
 			}else{
@@ -625,14 +627,16 @@ class Materiales extends CI_Controller {
 			$tipo = $this->input->post("tipo");
 			$tecnico = $this->input->post("tecnico");
 			$material = $this->input->post("material");
-		
+			$supervisor = $this->input->post("supervisor");
+			
 			$tipo = ($tipo && in_array("all", $tipo)) ? [] : $tipo;
 			$tecnico = ($tecnico && in_array("all", $tecnico)) ? [] : $tecnico;
 			$material = ($material && in_array("all", $material)) ? [] : $material;
+			$supervisor = ($supervisor && in_array("all", $supervisor)) ? [] : $supervisor;
  
 			echo json_encode(array(
 				'res' => "ok",
-				'data' => $this->Materialesmodel->graficoMateriales($tipo,$tecnico,$material)
+				'data' => $this->Materialesmodel->graficoMateriales($tipo,$tecnico,$material,$supervisor)
 			)); 
 		}
 

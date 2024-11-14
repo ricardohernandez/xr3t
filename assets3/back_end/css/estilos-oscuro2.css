@@ -1039,8 +1039,8 @@
         background-color: var(--input-bg)!important;
         line-height: 34px!important;
         font-size: 13px;
-        position: relative;
-        z-index: 999999999;
+       /*  position: relative;
+        z-index: 999999999; */
         border: 1px solid var(--input-border-color);
         border-radius: 0.25rem;
     

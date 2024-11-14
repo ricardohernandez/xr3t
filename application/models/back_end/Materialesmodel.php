@@ -241,7 +241,7 @@ class Materialesmodel extends CI_Model {
 		    return $row["ultima_actualizacion"];
 		}
 
-		public function graficoMateriales($tipo,$tecnico,$material){
+		public function graficoMateriales($tipo,$tecnico,$material,$supervisor){
 			
 			$this->db->select("
 				CONCAT(SUBSTRING_INDEX(CONCAT(u.nombres, ' ', u.apellidos), ' ', 1), ' ', u.apellidos) as 'tecnico',
@@ -263,6 +263,10 @@ class Materialesmodel extends CI_Model {
 				$this->db->where_in('m.material', $material);
 			}
 
+			if (!empty($supervisor)) {
+				$this->db->where_in('u.id_jefe', $supervisor);
+			}
+
 		    $this->db->join('usuarios u', 'u.id = m.id_tecnico', 'left');
 			$this->db->group_by('u.id');
 			$this->db->order_by('u.nombres', 'asc');
@@ -272,7 +276,8 @@ class Materialesmodel extends CI_Model {
 			$this->db->order_by('recuperar', 'desc'); */
 
 			$res = $this->db->get('materiales m');
-
+			/* echo $this->db->last_query(); */
+			
 			$array = [];
 
 			$cabeceras = [
@@ -304,20 +309,65 @@ class Materialesmodel extends CI_Model {
 
 		public function listaUsuarios(){
 			$this->db->select("concat(substr(replace(rut,'-',''),1,char_length(replace(rut,'-',''))-1),'-',substr(replace(rut,'-',''),char_length(replace(rut,'-','')))) as 'rut_format',
-				empresa,(id) as 'id',rut,
-			    CONCAT(nombres,'  ',apellidos) as 'nombre_completo',
- 			    CONCAT(SUBSTRING_INDEX(nombres, ' ', '1'),'  ',SUBSTRING_INDEX(SUBSTRING_INDEX(apellidos, ' ', '-2'), ' ', '1')) as 'nombre_corto'");
-
-			$this->db->where('estado',"1");
-
-			$this->db->order_by('nombres', 'asc');
-			$res=$this->db->get("usuarios");
+				empresa,u.id as id,rut,
+				CONCAT(nombres,'  ',apellidos) as 'nombre_completo',
+				utn.nivel as nivel,
+				   
+				CONCAT(CASE u.id_area
+					WHEN  1 THEN 'metro'
+					WHEN  2 THEN 'norte'
+					WHEN  4 THEN 'sur'
+					WHEN  3 THEN 'metro'
+				END) AS zona,
+				
+				CONCAT(SUBSTRING_INDEX(nombres, ' ', '1'),'  ',SUBSTRING_INDEX(SUBSTRING_INDEX(apellidos, ' ', '-2'), ' ', '1')) as 'nombre_corto',
+			");
+	
+			$this->db->join('usuarios_tecnicos_niveles utn', 'utn.id = u.id_nivel_tecnico', 'left');
+	
+			$this->db->where('u.estado', "1");
+			if($this->session->userdata('id_perfil')==4){
+				$this->db->where('rut', $this->session->userdata('rut'));
+			}else{
+				 $this->db->where('(id_perfil=4 or id_perfil=3)');
+			}
+	
+			$this->db->where('(u.id_nivel_tecnico<>"" and u.id_nivel_tecnico<>"5")');
+	
+			$this->db->order_by('u.nombres', 'asc');
+			$res=$this->db->get("usuarios u");
 			if($res->num_rows()>0){
 				$array=array();
 				foreach($res->result_array() as $key){
 					$temp=array();
 					$temp["id"]=$key["id"];
-					$temp["text"]=$key["nombre_completo"];
+					$temp["text"]=$key["nombre_corto"]." | ".$key["zona"];
+					$array[]=$temp;
+				}
+				return ($array);
+			}
+			return FALSE;
+		}
+
+		public function listaSupervisores(){
+			$this->db->select("concat(substr(replace(rut,'-',''),1,char_length(replace(rut,'-',''))-1),'-',substr(replace(rut,'-',''),char_length(replace(rut,'-','')))) as 'rut_format',
+				empresa,(u.id) as 'id',rut,uj.id as id_jefe,
+			    CONCAT(nombres,'  ',apellidos) as 'nombre_completo',
+ 			    CONCAT(SUBSTRING_INDEX(nombres, ' ', '1'),'  ',SUBSTRING_INDEX(SUBSTRING_INDEX(apellidos, ' ', '-2'), ' ', '1')) as 'nombre_corto'");
+
+			$this->db->where('u.estado',"1");
+			$this->db->where('u.id_perfil', 3);
+			
+			$this->db->order_by('u.nombres', 'asc');
+			$this->db->join('usuarios_jefes uj', 'uj.id_jefe = u.id', 'left');
+			
+			$res=$this->db->get("usuarios u");
+			if($res->num_rows()>0){
+				$array=array();
+				foreach($res->result_array() as $key){
+					$temp=array();
+					$temp["id"]=$key["id_jefe"];
+					$temp["text"]=$key["nombre_corto"];
  					$array[]=$temp;
 				}
 				return ($array);

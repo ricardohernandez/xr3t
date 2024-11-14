@@ -100,11 +100,11 @@
         
         loadCSS(url + 'assets3/back_end/css/estilos_menu_oscuro11.css');
         loadCSS(url + 'assets3/back_end/css/bootstrap-night.css');
-        loadCSS(url + 'assets3/back_end/css/estilos-oscuro.css');
+        loadCSS(url + 'assets3/back_end/css/estilos-oscuro2.css');
         
         unloadCSS(url + 'assets3/back_end/css/estilos_menu_claro11.css');
         unloadCSS(url + 'assets3/back_end/css/bootstrap.min.css');
-        unloadCSS(url + 'assets3/back_end/css/estilos-claro.css');
+        unloadCSS(url + 'assets3/back_end/css/estilos-claro2.css');
         $("body").css("display", "")
         $("body").show()
         $(".contenido").show()
@@ -119,11 +119,11 @@
         
         loadCSS(url + 'assets3/back_end/css/estilos_menu_claro11.css');
         loadCSS(url + 'assets3/back_end/css/bootstrap.min.css');
-        loadCSS(url + 'assets3/back_end/css/estilos-claro.css');
+        loadCSS(url + 'assets3/back_end/css/estilos-claro2.css');
         
         unloadCSS(url + 'assets3/back_end/css/estilos_menu_oscuro11.css');
         unloadCSS(url + 'assets3/back_end/css/bootstrap-night.css');
-        unloadCSS(url + 'assets3/back_end/css/estilos-oscuro.css');
+        unloadCSS(url + 'assets3/back_end/css/estilos-oscuro2.css');
         $("body").css("display", "")
         $("body").show()
         $(".contenido").show()
