@@ -51,15 +51,22 @@
      },
     });
 
-    $("#menu_graficos").addClass('disabled_sub');
-    $(".contenedor_app").html("<center><i id='processingIcon' class='fa-solid fa-circle-notch fa-spin fa-2x'></i></center>");
-    $(".menu_lista li").removeClass('menuActivo');       
-    $("#menu_graficos").addClass('menuActivo');  
 
-    $.get("vistaGraficosMateriales", function( data ) {
-      $(".contenedor_app").html(data);    
-      $("#menu_graficos").removeClass('disabled_sub');
-    });
+    if(perfil<4){
+      $("#menu_graficos").addClass('disabled_sub');
+      $(".contenedor_app").html("<center><i id='processingIcon' class='fa-solid fa-circle-notch fa-spin fa-2x'></i></center>");
+      $(".menu_lista li").removeClass('menuActivo');       
+      $("#menu_graficos").addClass('menuActivo');  
+
+      $.get("vistaGraficosMateriales", function( data ) {
+        $(".contenedor_app").html(data);    
+        $("#menu_graficos").removeClass('disabled_sub');
+      });
+    }else{
+
+    }
+
+  
 
     $(document).off('click', '#menu_materiales').on('click', '#menu_materiales',function(event) {
       event.preventDefault();
@@ -156,7 +163,14 @@
     <div class="scrollable-menu">
 
        <ul class="nav nav-tabs navbar-left nav-tabs-int menu_lista">
-        <li id="menu_graficos" class="active"><a> <i class="fa fa-list-alt"></i> Graficos </a></li>   
+
+       <?php 
+        if($this->session->userdata('id_perfil')<4){
+          ?>
+            <li id="menu_graficos" class="active"><a> <i class="fa fa-list-alt"></i> Graficos </a></li>   
+          <?php
+        }
+       ?>
         <li id="menu_materiales" class="active"><a> <i class="fa fa-list-alt"></i> Detalle Materiales </a></li>   
         <!-- <li id="menu_tecnico" class="active"><a> <i class="fa fa-list-alt"></i> Por técnico </a></li>   
         <li id="menu_material" class="active"><a> <i class="fa fa-list-alt"></i> Por material </a></li>    -->
