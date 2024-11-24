@@ -62,6 +62,7 @@
               return json;
             },       
             data: function(param){
+              param.estado = $("#estado_fm").val();
             }
           },    
           "columns": [

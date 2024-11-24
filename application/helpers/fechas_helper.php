@@ -1,5 +1,45 @@
 <?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
+function formatearFecha($desde, $hasta) {
+	// Formato para los meses
+	$meses = [
+		'01' => 'enero', '02' => 'febrero', '03' => 'marzo', 
+		'04' => 'abril', '05' => 'mayo', '06' => 'junio',
+		'07' => 'julio', '08' => 'agosto', '09' => 'septiembre',
+		'10' => 'octubre', '11' => 'noviembre', '12' => 'diciembre'
+	];
+
+	// Separar las partes de la fecha
+	list($anoInicio, $mesInicio, $diaInicio) = explode('-', $desde);
+	list($anoFin, $mesFin, $diaFin) = explode('-', $hasta);
+
+	// Convertir los números de los meses a nombres
+	$nombreMesInicio = $meses[$mesInicio];
+	$nombreMesFin = $meses[$mesFin];
+
+	// Formato final
+	return "$diaInicio  $nombreMesInicio - $diaFin  $nombreMesFin";
+}
+
+function obtenerMesAnioConArray($hasta) {
+	// Array de los meses en español
+	$meses = [
+		'01' => 'Enero', '02' => 'Febrero', '03' => 'Marzo', 
+		'04' => 'Abril', '05' => 'Mayo', '06' => 'Junio',
+		'07' => 'Julio', '08' => 'Agosto', '09' => 'Septiembre',
+		'10' => 'Octubre', '11' => 'Noviembre', '12' => 'Diciembre'
+	];
+	
+
+	// Obtener el mes y el año de la fecha
+	$mes = date('m', strtotime($hasta)); // Extraemos el mes
+	$anio = date('Y', strtotime($hasta)); // Extraemos el año
+
+	// Obtener el nombre del mes en español desde el array
+	$mesEnEspanol = $meses[$mes];
+	return $mesEnEspanol . '-' . $anio;
+}
+
 function meses($mes){
 	switch ($mes) {
 		case '1':$mes="Enero";break;

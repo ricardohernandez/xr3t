@@ -269,7 +269,7 @@
                   return  */
 
                   if(perfil==4){
-                    inicio = url + 'igt'
+                    inicio = url + 'unlogin'
                   }else if(perfil==1){
                     inicio = url + 'inicio'
                   }else {

@@ -701,8 +701,9 @@
 	$route['listaResumen2'] = "back_end/productividad/listaResumen2";
 
 	$route['cargaPlanillaProductividad'] = "back_end/productividad/cargaPlanillaProductividad";
+	$route['pdfProductividad'] = "back_end/productividad/pdfProductividad";
 
-
+	
 
 /******************CALIDAD*************************/
 

@@ -229,21 +229,21 @@
  
   <div class="col-12 col-lg-3">
     <div class="form-group">
-    <select id="tecnico_g" name="tecnico_g" style="width:100%;">
+    <select id="tecnico_g" name="tecnico_g" style="width:100%!important;">
      </select> 
     </div>
   </div>
 
   <div class="col-12 col-lg-4">
     <div class="form-group">
-    <select id="material_g" name="material_g" class="custom-select custom-select-sm">
+    <select id="material_g" name="material_g"  style="width:100%!important;">
      </select>
     </div>
   </div>
 
   <div class="col-12 col-lg-3">
     <div class="form-group">
-    <select id="supervisor_g" name="supervisor_g" class="custom-select custom-select-sm">
+    <select id="supervisor_g" name="supervisor_g"  style="width:100%!important;">
      </select>
     </div>
   </div>
@@ -266,7 +266,7 @@
 </div>
 
 <div class="body">
-  <div class="form-row contenedor_graficos" id="contenedor_graficos" style="margin-top:70px;">
+  <div class="form-row contenedor_graficos" id="contenedor_graficos" style="margin-top:40px;">
     <div class="col-12">
       <div class="card">
         <div class="col-12">

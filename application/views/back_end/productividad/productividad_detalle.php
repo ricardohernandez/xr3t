@@ -14,6 +14,7 @@
       display: inline-block;
       font-size: 11px;
   }
+ 
 </style>
 
 <script type="text/javascript">
@@ -479,13 +480,103 @@
                     globalPosition: 'top right'
                   });
               }
-            },timeout:5000
+            },timeout:55000
         }); 
       }
       
     $(document).off('change', '#periodo , #trabajadores ,#jefe_det').on('change', '#periodo , #trabajadores ,#jefe_det', function(event) {
       lista_detalle.ajax.reload()
     }); 
+  
+
+    $(document).off('click', '.pdf_prod').on('click', '.pdf_prod', function (event) {
+
+      if ($("#jefe_det").val() == ""){
+        $.notify('Debe seleccionar un jefe.', {
+            className: 'success',
+            globalPosition: 'top right',
+            timeout: 15000
+        });
+        return
+      }
+
+    const $button = $(this); // Referencia al botón presionado
+    const originalContent = $button.html(); // Guardar contenido original del botón (incluyendo el icono)
+    
+    const url = $button.data("url");
+
+    const periodo = $("#periodo").val();
+    const jefe = $("#jefe_det").val();
+
+    let trabajador;
+    if (perfil == 4) {
+        trabajador = $("#trabajador").val();
+    } else {
+        trabajador = $("#trabajadores").val();
+    }
+
+    // Desactivar el botón
+    $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Generando PDF...');
+
+    // Guardamos el tiempo de inicio
+    const startTime = Date.now();
+
+    $.ajax({
+        url: 'pdfProductividad' + "?" + $.now(),
+        method: 'POST',
+        dataType:"json",
+        data: { "periodo": periodo, "jefe": jefe, "trabajador": trabajador },
+        timeout: 180000, // 180,000 milisegundos = 3 minutos
+        success: function (data) {
+            // Calculamos el tiempo transcurrido
+            const endTime = Date.now();
+            const elapsedTime = ((endTime - startTime) / 1000).toFixed(2); // Tiempo en segundos con 2 decimales
+            
+            if (data.res == "ok") {
+                window.open(base + data.url, '_blank');
+                $.notify(`Respuesta recibida en ${elapsedTime} segundos.`, {
+                    className: 'success',
+                    globalPosition: 'top right',
+                    timeout: 15000
+                });
+            } else {
+                $.notify(`Error al procesar el PDF. Tiempo de respuesta: ${elapsedTime} segundos.`, {
+                    className: 'success',
+                    globalPosition: 'top right',
+                    timeout: 15000
+                });
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            // Calculamos el tiempo transcurrido
+            const endTime = Date.now();
+            const elapsedTime = ((endTime - startTime) / 1000).toFixed(2); // Tiempo en segundos con 2 decimales
+            
+            // Si la solicitud excede el tiempo de espera (timeout)
+            if (textStatus === 'timeout') {
+                $.notify(`Tiempo de espera excedido. Tiempo de espera: ${elapsedTime} segundos.`, {
+                    className: 'success',
+                    globalPosition: 'top right',
+                      timeout: 15000 
+                  });
+              } else {
+                  // Si ocurre otro tipo de error
+                  $.notify(`Error de servidor. Tiempo de espera: ${elapsedTime} segundos.`, {
+                      className: 'success',
+                      globalPosition: 'top right',
+                      timeout: 15000
+
+                  });
+              }
+          },
+          complete: function () {
+              // Reactivar el botón al finalizar la solicitud
+              $button.prop('disabled', false).html(originalContent);
+          }
+      });
+  });
+
+
 
 
   })
@@ -573,7 +664,7 @@
       <?php  
        if($this->session->userdata('id_perfil')<>4){
           ?>
-            <div class="col-6 col-lg-3">  
+            <div class="col-6 col-lg-2">  
               <div class="form-group">
                 <select id="trabajadores" name="trabajadores" style="width:100%!important;">
                     <option value="">Seleccione Trabajador | Todos</option>
@@ -583,7 +674,7 @@
           <?php
        }else{
         ?>
-           <div class="col-6 col-lg-3">  
+           <div class="col-6 col-lg-2">  
               <div class="form-group">
                 <select id="trabajador" name="trabajador" class="custom-select custom-select-sm" >
                     <option selected value="<?php echo $this->session->userdata('id'); ?>"><?php echo $this->session->userdata('nombre_completo'); ?></option>
@@ -612,6 +703,14 @@
         <div class="form-group">
          <button type="button"  class="btn-block btn btn-sm btn-primary excel_detalle btn_xr3">
          <i class="fa fa-save"></i> Excel
+         </button>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-1">  
+        <div class="form-group">
+         <button type="button"  class="btn-block btn btn-sm btn-primary pdf_detalle btn_xr3 pdf_prod">
+         <i class="fa fa-save"></i> PDF
          </button>
         </div>
       </div>

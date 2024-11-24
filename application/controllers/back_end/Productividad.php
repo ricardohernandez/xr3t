@@ -1,5 +1,8 @@
 <?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
 class Productividad extends CI_Controller {
 
 	public function __construct(){
@@ -431,6 +434,119 @@ class Productividad extends CI_Controller {
 			echo json_encode($this->Productividadmodel->listaDetalle($desde,$hasta,$trabajador,$jefe));
 
 		}	
+
+
+		public function pdfProductividad(){
+			/* echo "ad";exit; */
+
+			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
+			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
+			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
+
+			if(date("d")>"24"){
+
+				if($periodo=="actual"){
+
+					$desde = date('Y-m-d', strtotime(date('Y-m-25')));
+					$hasta = date('Y-m-d', strtotime('+1 month', strtotime(date('Y-m-24'))));
+
+				}elseif($periodo=="anterior"){
+
+					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+					$hasta= date('Y-m-d', strtotime(date('Y-m-24')));
+					
+				}elseif($periodo=="anterior2"){
+
+					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+
+				}
+
+			}else{
+
+				if($periodo=="actual"){
+
+					$desde= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+					$hasta= date('Y-m-d');
+
+				}elseif($periodo=="anterior"){
+
+					$desde= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta= date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+
+				}elseif($periodo=="anterior_2"){
+
+					$desde= date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+					$hasta= date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+				}
+			}
+
+			
+ 			$detalle =  $this->Productividadmodel->listaDetalle($desde,$hasta,$trabajador,$jefe);
+			// Agrupar por técnico
+			$groupedData = [];
+
+			foreach ($detalle as $item) {
+				$rut = $item['rut_tecnico'];
+ 
+				// Crear la clave para cada técnico
+				$tecnicoKey = "{$rut}";
+
+				// Si no existe este técnico en el array agrupado, inicializa
+				if (!isset($groupedData[$tecnicoKey])) {
+					$groupedData[$tecnicoKey] = [
+						"tecnico" => [
+							"nombre" => $item['tecnico'],
+							"rut" => $item['rut'],
+							"cargo" => $item['cargo'],
+							"area" => $item['area'],
+							"plaza" => $item['plaza'],
+							"fecha_ingreso" => $item['fecha_ingreso'],
+							"nivel_tecnico" => $item['nivel_tecnico'],
+							"proyecto" => $item['proyecto'],
+						],
+						"detalles" => []
+					];
+				}
+
+				// Agregar el detalle a la lista de este técnico
+				$groupedData[$tecnicoKey]['detalles'][] = [
+					"hash" => $item['hash'],
+					"id" => $item['id'],
+					"fecha" => $item['fecha'],
+					"direccion" => $item['direccion'],
+					"tipo_actividad" => $item['tipo_actividad'],
+					"comuna" => $item['comuna'],
+					"estado" => $item['estado'],
+					"derivado" => $item['derivado'],
+					"puntaje" => $item['puntaje'],
+					"ot" => $item['ot'],
+					"estado_ot" => $item['estado_ot'],
+					"categoria" => $item['categoria'],
+					"equivalente" => $item['equivalente'],
+					"tecnologia" => $item['tecnologia'],
+					"ultima_actualizacion" => $item['ultima_actualizacion']
+				];
+			}
+ 
+			$mes = obtenerMesAnioConArray($hasta);
+			$periodo = "Periodo : ".formatearFecha($desde, $hasta);
+
+ 			$titulo = "Detalle productividad tecnicos";
+ 			$data = array('detalle' => $groupedData,"titulo"=>$titulo,"periodo"=>$periodo,"mes"=>$mes);
+			$html = $this->load->view('back_end/productividad/pdf', $data, true);
+			$dompdf = new DOMPDF(['isRemoteEnabled' => true]);
+			$dompdf->setPaper('A4', 'portrait');
+			$dompdf->load_html($html);
+			$dompdf->render();
+			$output = $dompdf->output();
+			$url = './archivos/productividad/pdf';
+			if(file_put_contents($url , $output) !=FALSE){
+				echo json_encode(array('res'=>"ok" , 'url' => $url));exit;
+			}else{
+				echo json_encode(array('res'=>"error" , 'msg' => "Error creando el pdf, intente nuevamente."));exit;
+			}
+ 		}
 
 	/*********GRAFICOS************/
 

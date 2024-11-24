@@ -21,6 +21,13 @@ class Productividadmodel extends CI_Model {
 				p.*,
 				TRIM(puntaje)+0 as puntaje,
 				CONCAT(u.nombres,' ',u.apellidos) as 'tecnico',
+				upr.proyecto as proyecto,
+				uc.cargo as cargo,
+				ua.area as area,
+				u.rut as rut,
+				upl.plaza as plaza,
+				if(u.fecha_ingreso!='1970-01-01' and u.fecha_ingreso!='0000-00-00',DATE_FORMAT(u.fecha_ingreso,'%Y-%m-%d'),'') as 'fecha_ingreso',
+				utn.nivel as nivel_tecnico,
 		        if(p.fecha!='0000-00-00', DATE_FORMAT(p.fecha,'%Y-%m-%d'),'') as 'fecha'
 			");
 
@@ -39,7 +46,15 @@ class Productividadmodel extends CI_Model {
 			}
 
 			$this->db->join('usuarios u', 'u.rut = p.rut_tecnico', 'left');
-			$this->db->order_by('p.fecha', 'desc');
+			$this->db->join('usuarios_proyectos upr', 'upr.id = u.id_proyecto', 'left');
+			$this->db->join('usuarios_cargos uc', 'uc.id = u.id_cargo', 'left');
+			$this->db->join('usuarios_areas ua', 'ua.id = u.id_area', 'left');
+			$this->db->join('usuarios_plazas upl', 'upl.id = u.id_plaza', 'left');
+			$this->db->join('usuarios_tecnicos_niveles utn', 'utn.id = u.id_nivel_tecnico', 'left');
+
+			/* $this->db->order_by('p.fecha', 'desc'); */
+			$this->db->order_by('u.nombres', 'asc');
+			$this->db->order_by('p.fecha', 'asc'); 
 			$res=$this->db->get('productividad p');
 			// echo $this->db->last_query();
 			if($res->num_rows()>0){
