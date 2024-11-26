@@ -491,14 +491,14 @@
 
     $(document).off('click', '.pdf_prod').on('click', '.pdf_prod', function (event) {
 
-      if ($("#jefe_det").val() == ""){
+      /* if ($("#jefe_det").val() == ""){
         $.notify('Debe seleccionar un jefe.', {
             className: 'success',
             globalPosition: 'top right',
             timeout: 15000
         });
         return
-      }
+      } */
 
     const $button = $(this); // Referencia al botón presionado
     const originalContent = $button.html(); // Guardar contenido original del botón (incluyendo el icono)
@@ -522,7 +522,7 @@
     const startTime = Date.now();
 
     $.ajax({
-        url: 'pdfProductividad' + "?" + $.now(),
+        url: 'zipProductividad' + "?" + $.now(),
         method: 'POST',
         dataType:"json",
         data: { "periodo": periodo, "jefe": jefe, "trabajador": trabajador },
@@ -533,18 +533,19 @@
             const elapsedTime = ((endTime - startTime) / 1000).toFixed(2); // Tiempo en segundos con 2 decimales
             
             if (data.res == "ok") {
-                window.open(base + data.url, '_blank');
+                window.location.href = base + data.url;
+
                 $.notify(`Respuesta recibida en ${elapsedTime} segundos.`, {
                     className: 'success',
                     globalPosition: 'top right',
-                    timeout: 15000
-                });
+                    autoHideDelay: 20000,
+                  });
             } else {
                 $.notify(`Error al procesar el PDF. Tiempo de respuesta: ${elapsedTime} segundos.`, {
                     className: 'success',
                     globalPosition: 'top right',
-                    timeout: 15000
-                });
+                    autoHideDelay: 20000,
+                  });
             }
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -557,14 +558,14 @@
                 $.notify(`Tiempo de espera excedido. Tiempo de espera: ${elapsedTime} segundos.`, {
                     className: 'success',
                     globalPosition: 'top right',
-                      timeout: 15000 
+                    autoHideDelay: 20000,
                   });
               } else {
                   // Si ocurre otro tipo de error
                   $.notify(`Error de servidor. Tiempo de espera: ${elapsedTime} segundos.`, {
                       className: 'success',
                       globalPosition: 'top right',
-                      timeout: 15000
+                      autoHideDelay: 20000,
 
                   });
               }
@@ -707,6 +708,10 @@
         </div>
       </div>
 
+      <?php  
+       if($this->session->userdata('id_perfil')<4){
+      ?>
+
       <div class="col-6 col-lg-1">  
         <div class="form-group">
          <button type="button"  class="btn-block btn btn-sm btn-primary pdf_detalle btn_xr3 pdf_prod">
@@ -714,6 +719,10 @@
          </button>
         </div>
       </div>
+
+      <?php
+       }
+      ?>
       
       </div>            
 

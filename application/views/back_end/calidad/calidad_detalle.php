@@ -445,6 +445,85 @@
     $(document).off('change', '#periodo_detalle , #jefe_det,#trabajadores_cal_det').on('change', '#periodo_detalle , #jefe_det,#trabajadores_cal_det', function(event) {
       lista_detalle_calidad.ajax.reload()
     }); 
+
+    $(document).off('click', '.pdf_calidad').on('click', '.pdf_calidad', function (event) {
+
+      const $button = $(this); // Referencia al botón presionado
+      const originalContent = $button.html(); // Guardar contenido original del botón (incluyendo el icono)
+
+      const url = $button.data("url");
+
+      const periodo = $("#periodo_detalle").val();
+      const jefe = $("#jefe_det").val();
+
+      let trabajador;
+      if (perfil == 4) {
+        trabajador = $("#trabajador_cal_det").val();
+      } else {
+        trabajador = $("#trabajadores_cal_det").val();
+      }
+
+      // Desactivar el botón
+      $button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Generando PDF...');
+
+      // Guardamos el tiempo de inicio
+      const startTime = Date.now();
+
+      $.ajax({
+        url: 'zipCalidad' + "?" + $.now(),
+        method: 'POST',
+        dataType:"json",
+        data: { "periodo": periodo, "jefe": jefe, "trabajador": trabajador },
+        timeout: 180000, // 180,000 milisegundos = 3 minutos
+        success: function (data) {
+            // Calculamos el tiempo transcurrido
+            const endTime = Date.now();
+            const elapsedTime = ((endTime - startTime) / 1000).toFixed(2); // Tiempo en segundos con 2 decimales
+            
+            if (data.res == "ok") {
+                window.location.href = base + data.url;
+
+                $.notify(`Respuesta recibida en ${elapsedTime} segundos.`, {
+                    className: 'success',
+                    globalPosition: 'top right',
+                    autoHideDelay: 20000,
+                  });
+            } else {
+                $.notify(`Error al procesar el PDF. Tiempo de respuesta: ${elapsedTime} segundos.`, {
+                    className: 'success',
+                    globalPosition: 'top right',
+                    autoHideDelay: 20000,
+                  });
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            // Calculamos el tiempo transcurrido
+            const endTime = Date.now();
+            const elapsedTime = ((endTime - startTime) / 1000).toFixed(2); // Tiempo en segundos con 2 decimales
+            
+            // Si la solicitud excede el tiempo de espera (timeout)
+            if (textStatus === 'timeout') {
+                $.notify(`Tiempo de espera excedido. Tiempo de espera: ${elapsedTime} segundos.`, {
+                    className: 'success',
+                    globalPosition: 'top right',
+                    autoHideDelay: 20000,
+                  });
+              } else {
+                  // Si ocurre otro tipo de error
+                  $.notify(`Error de servidor. Tiempo de espera: ${elapsedTime} segundos.`, {
+                      className: 'success',
+                      globalPosition: 'top right',
+                      autoHideDelay: 20000,
+
+                  });
+              }
+          },
+          complete: function () {
+              // Reactivar el botón al finalizar la solicitud
+              $button.prop('disabled', false).html(originalContent);
+          }
+      });
+      });
       
   })
 </script>
@@ -532,7 +611,7 @@
       <?php  
        if($this->session->userdata('id_perfil')<=3){
           ?>
-            <div class="col-6  col-lg-3">  
+            <div class="col-6  col-lg-2">  
               <div class="form-group">
                 <select id="trabajadores_cal_det" name="trabajadores_cal_det" style="width:100%!important;">
                     <option value="">Seleccione Trabajador | Todos</option>
@@ -542,7 +621,7 @@
           <?php
        }else{
         ?>
-           <div class="col-6  col-lg-3">  
+           <div class="col-6  col-lg-2">  
               <div class="form-group">
                 <select id="trabajador_cal_det" name="trabajador_cal_det" class="custom-select custom-select-sm" >
                     <option selected value="<?php echo $this->session->userdata('rut'); ?>"><?php echo $this->session->userdata('nombre_completo'); ?></option>
@@ -575,6 +654,22 @@
          </button>
         </div>
       </div>
+
+      <?php  
+       if($this->session->userdata('id_perfil')<4){
+      ?>
+
+      <div class="col-6 col-lg-1">  
+        <div class="form-group">
+         <button type="button"  class="btn-block btn btn-sm btn-primary pdf_detalle btn_xr3 pdf_calidad">
+         <i class="fa fa-save"></i> PDF
+         </button>
+        </div>
+      </div>
+
+      <?php
+       }
+      ?>
       
       </div>            
 

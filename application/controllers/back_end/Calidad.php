@@ -1,4 +1,6 @@
 <?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+use Dompdf\Dompdf;
+use Dompdf\Options;
 
 class Calidad extends CI_Controller {
 
@@ -247,7 +249,7 @@ class Calidad extends CI_Controller {
 			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
 			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
 
-			if(date("d")>"24"){
+			if(date("d")>"31"){
 				if($periodo=="actual"){
 					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
 					$hasta = date('Y-m-d', strtotime(date('Y-m-24')));
@@ -373,6 +375,136 @@ class Calidad extends CI_Controller {
 			}
 		}
 
+		public function zipCalidad(){
+			$periodo=$this->security->xss_clean(strip_tags($this->input->get_post("periodo")));
+			$trabajador=$this->security->xss_clean(strip_tags($this->input->get_post("trabajador")));
+			$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
+
+			if(date("d")>"31"){
+				if($periodo=="actual"){
+					$desde = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime(date('Y-m-24')));
+				}elseif($periodo=="anterior"){
+					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+				}
+
+			}else{
+				if($periodo=="actual"){
+					$desde = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-1 month', strtotime(date('Y-m-24'))));
+				}elseif($periodo=="anterior"){
+					$desde = date('Y-m-d', strtotime('-3 month', strtotime(date('Y-m-25'))));
+					$hasta = date('Y-m-d', strtotime('-2 month', strtotime(date('Y-m-24'))));
+				}
+			}
+
+			$detalle=$this->Calidadmodel->listaCalidad($desde,$hasta,$trabajador,$jefe);
+	
+
+			// Agrupar por técnico
+			$groupedData = [];
+
+			foreach ($detalle as $item) {
+				$rut = $item['rut_tecnico'];
+							
+				// Crear la clave para cada técnico
+				$tecnicoKey = "{$rut}";
+
+				// Si no existe este técnico en el array agrupado, inicializa
+				if (!isset($groupedData[$tecnicoKey])) {
+					$groupedData[$tecnicoKey] = [
+						"tecnico" => [
+							"nombre" => $item['tecnico'],
+							"rut" => $item['rut'],
+							"cargo" => $item['cargo'],
+							"area" => $item['area'],
+							"plaza" => $item['plaza'],
+							"fecha_ingreso" => $item['fecha_ingreso'],
+							"nivel_tecnico" => $item['nivel_tecnico'],
+							"proyecto" => $item['proyecto'],
+						],
+						"detalles" => []
+					];
+				}
+
+				// Agregar el detalle a la lista de este técnico
+				$groupedData[$tecnicoKey]['detalles'][] = [
+					"fecha" => $item['fecha'],
+					"tipo_red" => $item['tipo_red'],
+ 					"descripcion" => $item['descripcion'],
+					"comuna" => $item['comuna'],
+					"falla" => $item['falla'],
+					"ot" => $item['ot'],
+ 				];
+			}
+			
+			/* 	echo count($groupedData);
+			print_r($groupedData);exit; */
+
+			// Carga el helper zip
+			$this->load->helper('file');
+			$this->load->library('zip');
+		
+			// Ruta donde se guardarán los PDFs temporalmente
+			$rutaTemporal = './archivos/calidad/temp/';
+			if (!is_dir($rutaTemporal)) {
+				mkdir($rutaTemporal, 0777, true);
+			}
+
+			$mes = obtenerMesAnioConArray($hasta);
+			$periodo = "Periodo : ".formatearFecha($desde, $hasta);
+			$titulo = "Detalle calidad tecnicos";
+
+			foreach ($groupedData as $info) {
+				$nombreArchivo = $info['tecnico']['rut'] . '-' . date('Ymd') . '-DetalleDeCalidad.pdf';
+				$data = [
+					"titulo"=>$titulo,
+					"periodo"=>$periodo,
+					"mes"=>$mes,
+					'detalle' => $info, // Detalles del técnico
+				];
+			
+				// Renderizar vista en HTML para el PDF
+				$html = $this->load->view('back_end/calidad/pdf', $data, true);
+			
+				// Inicializar DOMPDF
+				$dompdf = new DOMPDF(['isRemoteEnabled' => true]);
+				$dompdf->loadHtml($html);
+				$dompdf->setPaper('A4', 'portrait');
+				$dompdf->render();
+			
+				// Generar PDF y guardar en archivo temporal
+				$output = $dompdf->output();
+				$pdfPath = $rutaTemporal . $nombreArchivo;
+				file_put_contents($pdfPath, $output);
+			
+				// Verifica que el PDF se haya guardado correctamente
+				if (file_exists($pdfPath)) {
+					/* echo "Archivo PDF generado: " . $pdfPath . "<br>"; */
+				} else {
+					echo "Error al generar el archivo PDF: " . $pdfPath . "<br>";
+				}
+			
+				// Agregar al archivo ZIP
+				$this->zip->add_data($nombreArchivo, $output);
+			}
+			
+			// Crear el archivo ZIP
+			$zipNombre = 'DetalleDeCalidad.zip';
+			$zipPath = $rutaTemporal . $zipNombre;
+			$this->zip->archive($zipPath);
+			
+			// Verifica que el archivo ZIP se haya generado
+			if (file_exists($zipPath)) {
+				/* echo "Archivo ZIP generado: " . $zipPath . "<br>"; */
+			} else {
+				echo "Error al generar el archivo ZIP: " . $zipPath . "<br>";
+			}
+			
+ 			echo json_encode(array('res'=>"ok" , 'url' => "./archivos/calidad/temp/".$zipNombre));exit;
+			
+		}
 	/***********GRAFICOS CALIDAD*****************/
 
 		public function vistaGraficosCalidad(){

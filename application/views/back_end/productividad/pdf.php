@@ -127,73 +127,67 @@
     </tr>
 </table>
 
-
-<?php 
-if ($detalle != FALSE) { 
-    foreach ($detalle as $index => $info) {
-        $nombre = $info['tecnico']['nombre'];
-        $rut = $info['tecnico']['rut'];
-        $detalles = $info['detalles'];
-?>
-
     <!-- Contenedor del técnico -->
-    <div id="content" style="page-break-after: always;">
-        <h4 style="margin-bottom: 5px;margin-top: 5px;">
-            <?php echo $info['tecnico']['nombre']; ?>
+    <div style="font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5;">
+        <h4 style="margin-bottom: 5px; margin-top: 5px; text-align: center;">
+            <?php echo htmlspecialchars($detalle['tecnico']['nombre']); ?>
         </h4>
         <hr>
-        <table class="table table-sm" border="0" cellpadding="0" cellspacing="0">
+        <table width="100%" border="0" cellpadding="4" cellspacing="0" style="border-collapse: collapse; margin-bottom: 10px;">
             <thead>
                 <tr>
-                    <td width="25%" class="text-center color_xr3" style="padding: 4px!important;font-size: 10px!important;">
-                        <b><?php echo $info['tecnico']['cargo']; ?></b>
+                    <td width="25%" style="text-align: center; background-color: #f2f2f2; font-size: 10px; font-weight: bold;">
+                        <?php echo htmlspecialchars($detalle['tecnico']['cargo']); ?>
                     </td>
-                    <td width="20%" class="text-center color_xr3" style="padding: 4px!important;font-size: 10px!important;">
-                        <b><?php echo $info['tecnico']['rut']; ?></b>
+                    <td width="20%" style="text-align: center; background-color: #f2f2f2; font-size: 10px; font-weight: bold;">
+                        <?php echo htmlspecialchars($detalle['tecnico']['rut']); ?>
                     </td>
-                    <td width="20%" class="text-center color_xr3" style="padding: 4px!important;font-size: 10px!important;">
-                        <b>Ingreso <?php echo $info['tecnico']['fecha_ingreso']; ?></b>
+                    <td width="20%" style="text-align: center; background-color: #f2f2f2; font-size: 10px; font-weight: bold;">
+                        Ingreso <?php echo htmlspecialchars($detalle['tecnico']['fecha_ingreso']); ?>
                     </td>
-                    <td width="15%" class="text-center color_xr3" style="padding: 4px!important;font-size: 10px!important;">
-                        <b>Zona <?php echo $info['tecnico']['plaza']; ?></b>
+                    <td width="15%" style="text-align: center; background-color: #f2f2f2; font-size: 10px; font-weight: bold;">
+                        Zona <?php echo htmlspecialchars($detalle['tecnico']['plaza']); ?>
                     </td>
-                    <td width="15%" class="text-center color_xr3" style="padding: 4px!important;font-size: 10px!important;">
-                        <b>Proyecto <?php echo $info['tecnico']['proyecto']; ?></b>
+                    <td width="15%" style="text-align: center; background-color: #f2f2f2; font-size: 10px; font-weight: bold;">
+                        Proyecto <?php echo htmlspecialchars($detalle['tecnico']['proyecto']); ?>
                     </td>
                 </tr>
             </thead>
         </table>
-        
+   
         <!-- Tabla de detalles -->
-        <table class="table table-sm" border="0" cellpadding="0" cellspacing="0">
+        <table width="100%" border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse; margin-bottom: 10px;">
             <thead>
-                <tr style="background-color: #f2f2f2;">
-                    <th width="15%" style="text-align: center; font-size: 11px; padding: 4px;">Fecha</th>
-                    <th width="25%" style="text-align: center; font-size: 11px; padding: 4px;">Dirección</th>
-                    <th width="30%" style="text-align: center; font-size: 11px; padding: 4px;">Tipo</th>
-                    <th width="15%" style="text-align: center; font-size: 11px; padding: 4px;">Comuna</th>
-                    <th width="15%" style="text-align: center; font-size: 11px; padding: 4px;">OT</th>
+                <tr style="background-color: #eaeaea;">
+                    <th width="15%" style="text-align: center; font-size: 11px;">Fecha</th>
+                    <th width="25%" style="text-align: center; font-size: 11px;">Dirección</th>
+                    <th width="30%" style="text-align: center; font-size: 11px;">Tipo</th>
+                    <th width="15%" style="text-align: center; font-size: 11px;">Comuna</th>
+                    <th width="15%" style="text-align: center; font-size: 11px;">OT</th>
+                    <th width="15%" style="text-align: center; font-size: 11px;">Pje</th>
                 </tr>
             </thead>
             <tbody>
                 <?php 
-                // Verificamos si hay detalles en el array
-                if (!empty($detalles)) {
-                    foreach ($detalles as $detalle) {
+                if (!empty($detalle["detalles"])) {
+                    foreach ($detalle["detalles"] as $detalle) {
                 ?>
                     <tr>
-                        <td style="text-align: center; font-size: 10px; padding: 1px;"><?php echo date("d-m-Y", strtotime($detalle["fecha"])); ?></td>
-                        <td style="text-align: center; font-size: 10px; padding: 1px;">
-                        <?php echo mb_strtolower($detalle["direccion"], 'UTF-8'); ?>
+                        <td style="text-align: center; font-size: 10px;"><?php echo date("d-m-Y", strtotime($detalle["fecha"])); ?></td>
+                        <td style="text-align: center; font-size: 10px;">
+                            <?php echo htmlspecialchars(mb_strtolower($detalle["direccion"], 'UTF-8')); ?>
                         </td>
-                        <td style="text-align: center; font-size: 10px; padding: 1px;">
-                            <?php echo mb_strtolower($detalle["tipo_actividad"], 'UTF-8'); ?>
+                        <td style="text-align: center; font-size: 10px;">
+                            <?php echo htmlspecialchars(mb_strtolower($detalle["tipo_actividad"], 'UTF-8')); ?>
                         </td>
-                        <td style="text-align: center; font-size: 10px; padding: 1px;">
-                            <?php echo mb_strtolower($detalle["comuna"], 'UTF-8'); ?>
+                        <td style="text-align: center; font-size: 10px;">
+                            <?php echo htmlspecialchars(mb_strtolower($detalle["comuna"], 'UTF-8')); ?>
                         </td>
-                        <td style="text-align: center; font-size: 10px; padding: 1px;">
-                            <?php echo $detalle["ot"]; ?>
+                        <td style="text-align: center; font-size: 10px;">
+                            <?php echo htmlspecialchars($detalle["ot"]); ?>
+                        </td>
+                        <td style="text-align: center; font-size: 10px;">               
+                            <?php echo htmlspecialchars($detalle["puntaje"]); ?>
                         </td>
                     </tr>
                 <?php 
@@ -211,11 +205,7 @@ if ($detalle != FALSE) {
             </tbody>
         </table>
     </div>
-
-<?php 
-    } 
-} 
-?>
+ 
 
 </body>
 </html>

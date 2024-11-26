@@ -702,7 +702,8 @@
 
 	$route['cargaPlanillaProductividad'] = "back_end/productividad/cargaPlanillaProductividad";
 	$route['pdfProductividad'] = "back_end/productividad/pdfProductividad";
-
+	$route['zipProductividad'] = "back_end/productividad/zipProductividad";
+	
 	
 
 /******************CALIDAD*************************/
@@ -736,6 +737,7 @@
 	$route['graficoFTTH'] = "back_end/calidad/graficoFTTH";
 
 	$route['listaTrabajadoresCalidad'] = "back_end/calidad/listaTrabajadoresCalidad";
+	$route['zipCalidad'] = "back_end/calidad/zipCalidad";
 
 
 

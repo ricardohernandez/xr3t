@@ -26,6 +26,14 @@ class Calidadmodel extends CI_Model {
 			concat(substr(replace(rut,'-',''),1,char_length(replace(rut,'-',''))-1),'-',substr(replace(rut,'-',''),char_length(replace(rut,'-','')))) as 'rut_tecnico',
 			p.*,
 			CONCAT(u.nombres,' ',u.apellidos) as 'tecnico',
+			upr.proyecto as proyecto,
+			uc.cargo as cargo,
+			ua.area as area,
+			u.rut as rut,
+			upl.plaza as plaza,
+			if(u.fecha_ingreso!='1970-01-01' and u.fecha_ingreso!='0000-00-00',DATE_FORMAT(u.fecha_ingreso,'%Y-%m-%d'),'') as 'fecha_ingreso',
+			utn.nivel as nivel_tecnico,
+
 	        if(p.diferencia_dias!='0', p.diferencia_dias,'') as 'diferencia_dias',
 	        if(p.fecha!='0000-00-00' and p.fecha!='1970-01-01', DATE_FORMAT(p.fecha,'%Y-%m-%d'),'') as 'fecha',
 	        if(p.fecha_2davisita!='0000-00-00'  and p.fecha_2davisita!='1970-01-01' , DATE_FORMAT(p.fecha_2davisita,'%Y-%m-%d'),'') as 'fecha_2davisita'
@@ -44,25 +52,16 @@ class Calidadmodel extends CI_Model {
 		if($jefe!=""){
 			$this->db->where('u.id_jefe', $jefe);
 		}
-
 		
+		$this->db->join('usuarios_proyectos upr', 'upr.id = u.id_proyecto', 'left');
+		$this->db->join('usuarios_cargos uc', 'uc.id = u.id_cargo', 'left');
+		$this->db->join('usuarios_areas ua', 'ua.id = u.id_area', 'left');
+		$this->db->join('usuarios_plazas upl', 'upl.id = u.id_plaza', 'left');
+		$this->db->join('usuarios_tecnicos_niveles utn', 'utn.id = u.id_nivel_tecnico', 'left');
 		$this->db->where('diferencia_dias<=', 30);
-		/*if($jefe!=""){
 
-			if($cargo_jefe=="18"){//TECNICO LIDER MUESTRA SU GENTE MAS EL MISMO
-				$this->db->where('(u.id_jefe="'.$jefe.'" or p.rut_tecnico="'.$rut_jefe.'")');
-				$this->db->group_by('p.rut_tecnico');
-			}
-			
-			
-			$this->db->where('u.id_jefe', $jefe);
-		}else{
-			//$this->db->group_by('p.rut_tecnico');
-		}*/
-
-
-		/*$this->db->where('falla', "si");*/
-		$this->db->order_by('p.fecha', 'desc');
+		$this->db->order_by('u.nombres', 'asc');
+		$this->db->order_by('p.fecha', 'asc'); 
 		$res=$this->db->get('productividad_calidad p');
 		if($res->num_rows()>0){
 			return $res->result_array();
