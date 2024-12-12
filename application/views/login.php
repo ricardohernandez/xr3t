@@ -265,11 +265,8 @@
                   var url = "<?php echo base_url();?>";
                   var perfil = data.perfil
 
-                  /*  alert(perfil)
-                  return  */
-
                   if(perfil==4){
-                    inicio = url + 'unlogin'
+                    inicio = url + 'igt'
                   }else if(perfil==1){
                     inicio = url + 'inicio'
                   }else {

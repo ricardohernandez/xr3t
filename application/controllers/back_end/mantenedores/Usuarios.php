@@ -35,7 +35,7 @@ class Usuarios extends CI_Controller {
 	
 	public function acceso(){
       if($this->session->userdata('id')){
-      	if($this->session->userdata('id_perfil')>3){
+      	if($this->session->userdata('id_perfil')>3 or $this->session->userdata('entidad')<>"xr3"){
       		redirect("./login");
       	}
       }else{
@@ -322,6 +322,7 @@ class Usuarios extends CI_Controller {
 				$nombres=$this->security->xss_clean(strip_tags(trim($this->input->post("nombres"))));
 				$apellidos=$this->security->xss_clean(strip_tags(trim($this->input->post("apellidos"))));
 				$empresa=$this->security->xss_clean(strip_tags($this->input->post("empresa")));
+				$entidad=$this->security->xss_clean(strip_tags($this->input->post("entidad")));
 				$rut_format=$this->security->xss_clean(strip_tags($this->input->post("rut")));
 				$rut=str_replace('.', '', $rut_format);
 				$rutf=str_replace('-', '', $rut);
@@ -375,6 +376,7 @@ class Usuarios extends CI_Controller {
 						"apellidos"=>$apellidos,
 						"rut"=>$rutf,
 						"empresa"=>$empresa,
+						"entidad"=>$entidad,
 						"comuna"=>$comuna,
 						"codigo"=>$codigo,
 						"id_nivel_tecnico"=>$nivel_tecnico,

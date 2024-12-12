@@ -103,6 +103,7 @@
 <script type="text/javascript">
   $(function(){
     const perfil="<?php echo $this->session->userdata('id_perfil'); ?>";
+    const entidad="<?php echo $this->session->userdata('entidad'); ?>";
     const r="<?php echo $this->session->userdata('rut'); ?>";
     const base = "<?php echo base_url() ?>";
     const base_url = "<?php echo base_url() ?>";
@@ -119,11 +120,16 @@
             width: 'resolve',
         });
 
-        if(perfil==4){
+        if(entidad=="xr3"){
+          if(perfil==4){
           $("#trabajadores").select2().val(r).trigger("change");
+          }else{
+            $("#trabajadores").select2().val("13414632k").trigger("change");
+          }
         }else{
-          $("#trabajadores").select2().val("13414632k").trigger("change");
+          $("#trabajadores").select2().val(r).trigger("change");
         }
+      
 
         /*****DATA TABLAS*****/   
 

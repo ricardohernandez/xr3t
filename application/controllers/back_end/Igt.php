@@ -747,8 +747,9 @@ class Igt extends CI_Controller {
 	}
 
 	public function listaTrabajadoresIGT(){
+		$entidad = $this->session->userdata("entidad");
 		$jefe=$this->security->xss_clean(strip_tags($this->input->get_post("jefe")));
-		echo $this->Igtmodel->listaTrabajadoresIGT($jefe);exit;
+		echo $this->Igtmodel->listaTrabajadoresIGT($jefe,$entidad);exit;
 	}
 
 	/*******DATOS TABLAS*******/

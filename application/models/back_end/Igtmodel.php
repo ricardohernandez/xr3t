@@ -1167,11 +1167,12 @@ class Igtmodel extends CI_Model {
 			}
 
 	
-	public function listaTrabajadoresIGT($jefe){
+	public function listaTrabajadoresIGT($jefe,$entidad){
 		$this->db->select("concat(substr(replace(rut,'-',''),1,char_length(replace(rut,'-',''))-1),'-',substr(replace(rut,'-',''),char_length(replace(rut,'-','')))) as 'rut_format',
 			empresa,u.id as id,rut,
 		    CONCAT(nombres,'  ',apellidos) as 'nombre_completo',
 		    utn.nivel as nivel,
+			u.entidad as entidad,
 		   	
 			CONCAT(CASE u.id_area
 				WHEN  1 THEN 'metro'
@@ -1186,14 +1187,18 @@ class Igtmodel extends CI_Model {
 		$this->db->join('usuarios_tecnicos_niveles utn', 'utn.id = u.id_nivel_tecnico', 'left');
 
 		$this->db->where('u.estado', "1");
+		
 		if($this->session->userdata('id_perfil')==4){
 			$this->db->where('rut', $this->session->userdata('rut'));
 		}else{
 			 $this->db->where('(id_perfil=4 or id_perfil=3)');
 		}
 
-		$this->db->where('(u.id_nivel_tecnico<>"" and u.id_nivel_tecnico<>"5")');
+		if($this->session->userdata('id_perfil')>3){
+			$this->db->where('u.entidad', $entidad);
+		}
 
+		$this->db->where('(u.id_nivel_tecnico<>"" and u.id_nivel_tecnico<>"5")');
 		$this->db->order_by('u.nombres', 'asc');
 		$res=$this->db->get("usuarios u");
 		if($res->num_rows()>0){
@@ -1201,7 +1206,7 @@ class Igtmodel extends CI_Model {
 			foreach($res->result_array() as $key){
 				$temp=array();
 				$temp["id"]=$key["rut"];
-				$temp["text"]=$key["rut_format"]."  |  ".$key["nombre_corto"]."  |  ".$key["nivel"]."  |  ".$key["zona"];
+				$temp["text"]=$key["rut_format"]."  |  ".$key["nombre_corto"]."  |  ".$key["nivel"]."  |  ".$key["zona"]."  |  ".$key["entidad"];
 				$array[]=$temp;
 			}
 			return json_encode($array);

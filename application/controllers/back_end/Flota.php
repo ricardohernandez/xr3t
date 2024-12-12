@@ -24,11 +24,9 @@ class Flota extends CI_Controller {
 	}
 	
 	public function acceso(){
-		if($this->session->userdata('id')!=""){
-			if($this->session->userdata('id_perfil')!=1){
-	      		redirect("./login");
-	      	}
-	      }else{
+		if($this->session->userdata('id')!=""  or $this->session->userdata('entidad')<>"xr3"){
+ 	      	redirect("./login");
+ 	      }else{
 	      	redirect("./login");
 	    }
 	}
@@ -320,7 +318,7 @@ class Flota extends CI_Controller {
 	}
 
 	public function index(){
-		//$this->acceso();
+		$this->acceso();
 		redirect("../unlogin");
 	    $datos = array(
 	        'titulo' => "Flota - Indicadores de gestión de flota",

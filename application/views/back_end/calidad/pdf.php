@@ -111,7 +111,7 @@
         <!-- Celda para el logo -->
         <td style="width: 50%; border-right: 0px solid #ddd; padding: 0; text-align: left;">
             <div class="header-logo" style="width: 100%; display: flex; align-items: center; justify-content: flex-start;">
-                <img src="https://xr3t.cl/assets3/imagenes/logo2.png" style="width: 110px; height: 46px; display: block;">
+                <img src="https://xr3t.cl/assets3/imagenes/logo_pdf.jpg" style="width: 110px; height: 46px; display: block;">
                 <span style="font-size: 14px; margin-left: 10px; font-weight: bold; text-decoration: underline;"></span>
             </div>
         </td>

@@ -32,7 +32,7 @@ class Herramientas extends CI_Controller {
 
 	
 	public function acceso(){
-      if($this->session->userdata('id')){
+      if($this->session->userdata('id')  or $this->session->userdata('entidad')<>"xr3"){
       	if($this->session->userdata('id_perfil')>3){
       		redirect("./login");
       	}

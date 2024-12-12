@@ -147,7 +147,8 @@
           },
           { "data": "nombres" ,"class":"margen-td centered"},
           { "data": "apellidos" ,"class":"margen-td centered"},
-          { "data": "empresa" ,"class":"margen-td centered"},
+          /* { "data": "empresa" ,"class":"margen-td centered"}, */
+          { "data": "entidad" ,"class":"margen-td centered"},
           {
             "class":"centered","data": function(row,type,val,meta){
               if(row.foto!=""){
@@ -358,6 +359,8 @@
               $("#nombres").val(data.datos[dato].nombres);
               $("#apellidos").val(data.datos[dato].apellidos);
               $("#empresa").val(data.datos[dato].empresa);
+              $("#").val(data.datos[dato].entidad);
+              $("#entidad  option[value='"+data.datos[dato].entidad+"'").prop("selected", true);
               $("#rut").val(data.datos[dato].rut);
               $("#nacionalidad").val(data.datos[dato].nacionalidad);
               $("#domicilio").val(data.datos[dato].domicilio);
@@ -620,6 +623,7 @@
             <th class="centered">Nombre</th> 
             <th class="centered">Apellidos</th> 
             <th class="centered">Empresa</th> 
+           <!--  <th class="centered">Entidad</th>  -->
             <th class="centered">Foto</th> 
             <th class="centered">Rut</th> 
             <th class="centered">Sexo</th> 
@@ -708,10 +712,22 @@
                 </div>
               </div>
 
-              <div class="col-lg-3">  
+             <!--  <div class="col-lg-3">  
                 <div class="form-group">
                 <label for="colFormLabelSm" class="col-sm-12 col-form-label col-form-label-sm">Empresa </label>
                 <input placeholder="Empresa"  type="text" name="empresa"  id="empresa" class="form-control form-control-sm" autocomplete="off" />
+                </div>
+              </div> -->
+
+              <div class="col-lg-3">  
+                <div class="form-group">
+                <label for="colFormLabelSm" class="col-sm-12 col-form-label col-form-label-sm">Empresa </label>
+                  <select id="entidad" name="entidad" class="custom-select custom-select-sm">
+                    <option value="" selected>Seleccione </option>
+                    <option value="xr3">XR3 </option>
+                    <option value="hyz">HYZ </option>
+                    <option value="ms">MS</option>
+                  </select>
                 </div>
               </div>
 

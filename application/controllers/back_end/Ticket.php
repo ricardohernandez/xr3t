@@ -22,7 +22,7 @@ class Ticket extends CI_Controller {
 		$perfil = $this->session->userdata('id_perfil');
 		$id = $this->session->userdata('id');
 
-		if($id!=""){
+		if($id!=""  or $this->session->userdata('entidad')<>"xr3"){
 	      	if($perfil==1 || $rut=="12696255k" || $rut=="204053294"){
 	      		
 	      	}else{

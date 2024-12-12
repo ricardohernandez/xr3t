@@ -215,4 +215,12 @@
 
   <div class="content-overlay"></div>
 
-<?php $this->load->view('menu',array("perfiles"=>$perfiles)); ?>
+	<?php 
+  $entidad = $this->session->userdata("entidad");
+   if($entidad=="xr3"){
+    $this->load->view('menu',array("perfiles"=>$perfiles)); 
+  }else{
+    $this->load->view('menu_ms_hyz',array("perfiles"=>$perfiles)); 
+  }
+  
+  ?>

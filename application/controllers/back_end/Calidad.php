@@ -34,7 +34,7 @@ class Calidad extends CI_Controller {
 	}
 
 	public function acceso(){
-		 if(!$this->session->userdata('id')){
+		 if(!$this->session->userdata('id')  or $this->session->userdata('entidad')<>"xr3"){
 	      	redirect("./login");
 	      }
 	}
@@ -457,7 +457,9 @@ class Calidad extends CI_Controller {
 			$titulo = "Detalle calidad tecnicos";
 
 			foreach ($groupedData as $info) {
-				$nombreArchivo = $info['tecnico']['rut'] . '-' . date('Ymd') . '-DetalleDeCalidad.pdf';
+				$rut = substr($info['tecnico']['rut'], 0, -1) . '-' . substr($info['tecnico']['rut'], -1);
+				$nombreArchivo = $rut . '-' . date('Ymd') . '-DetalleDeCalidad.pdf';
+
 				$data = [
 					"titulo"=>$titulo,
 					"periodo"=>$periodo,

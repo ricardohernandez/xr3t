@@ -242,6 +242,16 @@ $config = array(
 
                   ),
 
+                  array(
+
+                        'field'   => 'entidad',
+
+                        'label'   => 'Entidad',
+
+                        'rules'   => 'trim|required'
+
+                  ),
+
 
 
                   array(

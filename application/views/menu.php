@@ -668,7 +668,7 @@
                      <button class="sidenav__menu-toggle" aria-haspopup="true" aria-label="Open dropdown"><i class="ui-arrow-down"></i></button>
                      <ul class="sidenav__menu-dropdown">
 
-                        <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
+                        <!-- <li><a  class="sidenav__menu-url"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li> -->
                         <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
                         <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistHFC">CLC - Checklist coaxial HFC</a></li>
                         <li><a  class="sidenav__menu-url" href="<?php echo base_url() ?>checklistFTTH">CLF - Checklist fibra FTTH</a></li>
@@ -896,7 +896,7 @@
                         <li class="nav__dropdown">
                            <a class="menu_list" href="#!">Formulario Técnico</a>
                            <ul class="nav__dropdown-menu">
-                              <li><a class="menu_list"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li>
+                              <!-- <li><a class="menu_list"  href="<?php echo base_url() ?>liquidaciones"> RLV - Registro de Liquidación variable </a></li> -->
                               <li><a  class="menu_list" href="<?php echo base_url() ?>checklist_herramientas"> CLH - Checklist herramientas</a></li>
                               <li><a  class="menu_list" href="<?php echo base_url() ?>checklistHFC">CLC - Checklist coaxial HFC</a></li>
                               <li><a  class="menu_list" href="<?php echo base_url() ?>checklistFTTH">CLF - Checklist fibra FTTH</a></li>
