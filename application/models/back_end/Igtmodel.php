@@ -205,7 +205,7 @@ class Igtmodel extends CI_Model {
 			$row = $res->row_array();
 			return $row["meta"];
 		}
-		return FALSE;
+		return 0;
 	}
 
 	/**************PRODUCTIVIDAD PROM FTTH *********************/
@@ -219,21 +219,26 @@ class Igtmodel extends CI_Model {
 				
 				foreach($res->result_array() as $key){
 					
-					if($key["prom_ot_ftth"]==0){
+					/* if($key["prom_ot_ftth"]==0){
 						return FALSE;
-					}
+					} */
 
 					$temp = array();
 					$temp[] = array("Label","Value"); 
 					$temp[] = array("",(float)$key["prom_ot_ftth"]); 
 			    	$filas = $temp;
 		    	}
-
-		    	return $filas;
-		
+ 
+ 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
+
 		}
 
 		public function porcentajeProduccionFTTH($mes,$trabajador){
@@ -245,7 +250,7 @@ class Igtmodel extends CI_Model {
 				$row = $res->row_array();
 				return $row["porcentaje_produccion_ftth"];
 			}
-			return FALSE;
+			return 0;
 		}
 
 
@@ -271,11 +276,14 @@ class Igtmodel extends CI_Model {
 				}
 
 			    $filas = $temp;
-			    return $filas;
-			}
+			}else{
+				$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 
-			return FALSE;
-			
+			}
+			return $filas;
 		}
 
 	/**************PRODUCTIVIDAD PROMEDIO HFC *********************/
@@ -289,21 +297,25 @@ class Igtmodel extends CI_Model {
 				
 				foreach($res->result_array() as $key){
 					
-					if($key["promedio_puntos_hfc"]==0){
+					/* if($key["promedio_puntos_hfc"]==0){
 						return FALSE;
-					}
+					} */
 
 					$temp = array();
 					$temp[] = array("Label","Value"); 
 					$temp[] = array("",(float)$key["promedio_puntos_hfc"]); 
 			    	$filas = $temp;
 		    	}
-
-		    	return $filas;
-		
+ 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
+
 		}
 
 		public function porcentajeProduccionHFC($mes,$trabajador){
@@ -315,7 +327,7 @@ class Igtmodel extends CI_Model {
 				$row = $res->row_array();
 				return $row["porcentaje_produccion_hfc"];
 			}
-			return FALSE;
+			return 0;
 		}
 
 		public function porcentajeCalidadHFC($mes,$trabajador){
@@ -327,7 +339,7 @@ class Igtmodel extends CI_Model {
 				$row = $res->row_array();
 				return $row["porcentaje_calidad_hfc"];
 			}
-			return FALSE;
+			return 0;
 		}
 
 		public function porcentajeCalidadFTTH($mes,$trabajador){
@@ -339,7 +351,7 @@ class Igtmodel extends CI_Model {
 				$row = $res->row_array();
 				return $row["porcentaje_calidad_ftth"];
 			}
-			return FALSE;
+			return 0;
 		}
 
 	/**************DIAS TRABAJADOS*********************/
@@ -353,9 +365,9 @@ class Igtmodel extends CI_Model {
 				
 				foreach($res->result_array() as $key){
 					
-					if($key["dias_produccion_hfc"]==0){
+					/* if($key["dias_produccion_hfc"]==0){
 						return FALSE;
-					}
+					} */
 
 					$temp = array();
 					$temp[] = array("Label","Value"); 
@@ -363,11 +375,16 @@ class Igtmodel extends CI_Model {
 			    	$filas = $temp;
 		    	}
 
-		    	return $filas;
 		
 			}else{						
-		    	return FALSE;
+				$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
+
 		}
 
 		public function dataDiasTrabajadosFTTH($mes,$trabajador){
@@ -379,21 +396,53 @@ class Igtmodel extends CI_Model {
 				
 				foreach($res->result_array() as $key){
 					
-					if($key["dias_produccion_ftth"]==0){
+					/* if($key["dias_produccion_ftth"]==0){
 						return FALSE;
-					}
+					} */
 
 					$temp = array();
 					$temp[] = array("Label","Value"); 
 					$temp[] = array("",(float)$key["dias_produccion_ftth"]); 
 			    	$filas = $temp;
 		    	}
-
-		    	return $filas;
-		
+ 
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
+
+		}
+
+		public function dataDiasTrabajadosNFTT($mes,$trabajador){
+			$this->db->select('dias_produccion_nftt');
+			$this->db->where('id_tecnico', $trabajador);
+			$this->db->where('mes', $mes);
+			$res = $this->db->get('tecnicos_indicadores');
+			if($res->num_rows()>0){
+				
+				foreach($res->result_array() as $key){
+					
+					 
+
+					$temp = array();
+					$temp[] = array("Label","Value"); 
+					$temp[] = array("",(float)$key["dias_produccion_nftt"]); 
+			    	$filas = $temp;
+		    	}
+ 
+			}else{						
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
+			}
+
+			return $filas;
+
 		}
 
 		public function dataAsistencia($mes,$trabajador){
@@ -405,9 +454,9 @@ class Igtmodel extends CI_Model {
 				
 				foreach($res->result_array() as $key){
 					
-					if($key["indice_asistencia"]==0){
+					/* if($key["indice_asistencia"]==0){
 						return FALSE;
-					}
+					} */
 
 					$temp = array();
 					$temp[] = array("Label","Value"); 
@@ -415,11 +464,16 @@ class Igtmodel extends CI_Model {
 			    	$filas = $temp;
 		    	}
 
-		    	return $filas;
 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
+
 		}
 
 
@@ -434,17 +488,21 @@ class Igtmodel extends CI_Model {
 			
 			if($res->num_rows()>0){
 				foreach($res->result_array() as $key){
-
 					$temp = array();
 					$temp[] = array("Label","Value"); 
 					$temp[] = array("",(float)$key["infracciones"]); 
 			    	$filas = $temp;
 		    	}
-		    	return $filas;
 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			} 
+
+			return $filas;
+
 		}
 
 		public function listaMax($mes,$anio,$rut){
@@ -526,9 +584,12 @@ class Igtmodel extends CI_Model {
 					$temp[] = (int)$key["cantidad"];
 					$array[]=$temp;
 				}
-				return $array;
+			}else{
+				$temp = array();
+				$temp[] = 0; 
+				$array[]=$temp;
 			}
-			return FALSE;
+			return $array;
 		}
 
 		public function getPorcentajeAst($desde,$hasta,$trabajador){
@@ -555,7 +616,7 @@ class Igtmodel extends CI_Model {
 				return $row["cantidad"];
 			}
 
-			return FALSE;
+			return 0;
 		}
 
 
@@ -573,12 +634,16 @@ class Igtmodel extends CI_Model {
 					$temp[] = array("",(float)$key["prom_ot_nftt"]); 
 			    	$filas = $temp;
 		    	}
-
-		    	return $filas;
 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
+
 		}
 
 		public function porcentajeProduccionnftt($mes,$trabajador){
@@ -592,7 +657,7 @@ class Igtmodel extends CI_Model {
 				return floor($row["porcentaje_produccion_nftt"] * 100) / 100;
 
 			}
-			return FALSE;
+			return 0;
 		}
 
 
@@ -605,7 +670,7 @@ class Igtmodel extends CI_Model {
 				$row = $res->row_array();
 				return floor($row["porcentaje_calidad_nftt"] * 100) / 100;
 			}
-			return FALSE;
+			return 0;
 		}
 
  
@@ -619,17 +684,18 @@ class Igtmodel extends CI_Model {
 				foreach($res->result_array() as $key){
 					$temp = array();
 					$temp[] = array("Label","Value"); 
-					/* $temp[] = array("",(float)$key["calidad_nftt"]);  */
 					$temp[] = array("", floor($key["calidad_nftt"] * 100) / 100);
-
 			    	$filas = $temp;
 		    	}
-
-		    	return $filas;
 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
 
 		}
 
@@ -656,11 +722,14 @@ class Igtmodel extends CI_Model {
 			    	$filas = $temp;
 		    	}
 
-		    	return $filas;
-		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
 
 		}
 
@@ -686,11 +755,14 @@ class Igtmodel extends CI_Model {
 			    	$filas = $temp;
 		    	}
 
-		    	return $filas;
-		
 			}else{						
-		    	return FALSE;
+				$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
+
+			return $filas;
 
 		}
 
@@ -705,22 +777,25 @@ class Igtmodel extends CI_Model {
 				
 				foreach($res->result_array() as $key){
 					
-					if($key["cumplimiento_ot"]==0){
+					/* if($key["cumplimiento_ot"]==0){
 						return FALSE;
-					}
+					} */
 
 					$temp = array();
 					$temp[] = array("Label","Value"); 
 					$temp[] = array("",(float)$key["cumplimiento_ot"]); 
 			    	$filas = $temp;
 		    	}
-
-		    	return $filas;
 		
 			}else{						
-		    	return FALSE;
+		    	$temp = array();
+				$temp[] = array("Label","Value"); 
+				$temp[] = array("",0); 
+				$filas = $temp;
 			}
-		
+
+			return $filas;
+
 		}
 
 		public function graficoHFC($desde,$hasta,$trabajador){

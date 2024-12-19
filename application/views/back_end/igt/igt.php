@@ -58,11 +58,10 @@
      border-bottom: none!important;*/
      border: none!important;
      border-top: none!important;
-     border-bottom: none!important
-   /*  background-color: #fff!important;*/
-     color:#32477C!important;
+     border-bottom: none!important;
+    /*  color:#32477C!important; */
      padding: 0.25rem 0.75rem!important;
-     font-size: 14px;
+     font-size: 13px;
      font-weight: bold;
   }
 
@@ -97,16 +96,18 @@
     display: none;
   }
 
-
+  .table thead tr th {
+      font-size: 12px !important;
+  }
 </style>
 
 <script type="text/javascript">
   $(function(){
-    const perfil="<?php echo $this->session->userdata('id_perfil'); ?>";
-    const entidad="<?php echo $this->session->userdata('entidad'); ?>";
-    const r="<?php echo $this->session->userdata('rut'); ?>";
-    const base = "<?php echo base_url() ?>";
-    const base_url = "<?php echo base_url() ?>";
+    var perfil="<?php echo $this->session->userdata('id_perfil'); ?>";
+    var entidad="<?php echo $this->session->userdata('entidad'); ?>";
+    var r="<?php echo $this->session->userdata('rut'); ?>";
+    var base = "<?php echo base_url() ?>";
+    var base_url = "<?php echo base_url() ?>";
 
     /*****SELECTOR TRABAJADOR*****/  
      
@@ -220,18 +221,18 @@
                 "data": response.productividad,  // Usa el array "calidad" del JSON
                 "columns": [
                 { "data": "tecnico" ,"class":"margen-td centered"},
-                { "data": "fecha" ,"class":"margen-td centered"},
                 { "data": "direccion" ,"class":"margen-td centered"},
-                { "data": "tipo_actividad" ,"class":"margen-td centered"},
                 { "data": "comuna" ,"class":"margen-td centered"},
+                { "data": "ot" ,"class":"margen-td centered"},
+                { "data": "fecha" ,"class":"margen-td centered"},
+                { "data": "tipo_actividad" ,"class":"margen-td centered"},
+                { "data": "tecnologia" ,"class":"margen-td centered"},
+                { "data": "puntaje" ,"class":"margen-td centered"},
                 { "data": "estado" ,"class":"margen-td centered"},
                 { "data": "derivado" ,"class":"margen-td centered"},
-                { "data": "puntaje" ,"class":"margen-td centered"},
-                { "data": "ot" ,"class":"margen-td centered"},
                 { "data": "estado_ot" ,"class":"margen-td centered"},
                 { "data": "categoria" ,"class":"margen-td centered"},
                 { "data": "equivalente" ,"class":"margen-td centered"},
-                { "data": "tecnologia" ,"class":"margen-td centered"},
                 ]
               });
 
@@ -329,7 +330,7 @@
           
             [200, 2000, 4000].forEach(retraso => {
               setTimeout(() => {
-                const lista_infracciones = $.fn.dataTable.fnTables(true);
+                var lista_infracciones = $.fn.dataTable.fnTables(true);
                 if (lista_infracciones.length) $(lista_infracciones).dataTable().fnAdjustColumnSizing();
               }, retraso);
             });
@@ -371,7 +372,7 @@
               dataType: "json",
               success: function(response) {
 
-                const tablas = [
+                var tablas = [
                     { id: '#lista_detalle_calidad', datos: response.calidad, inicializar: inicializarTablaCalidad },
                     { id: '#lista_detalle_productividad', datos: response.productividad, inicializar: inicializarTablaProductividad },
                     { id: '#lista_max', datos: response.max, inicializar: inicializarTablaMax },
@@ -419,59 +420,56 @@
                 }, 500 );
 
               //PRODUCTIVIDAD NFTT
-                if(json.hasOwnProperty("data_prom_nftt") && json.data_prom_nftt.meta!="0"){
-
+ 
                   $("#prom_nftt").text(json.data_prom_nftt.data.promedio).show()
                   $(".prom_nftt").show()
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_nftt.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_prom_nftt.meta,
-                    redFrom:100,
+                    /*   redFrom:100,
                     redTo:150,
                     yellowFrom:150,
                     yellowTo: json.data_prom_nftt.meta,
                     greenFrom: json.data_prom_nftt.meta,
-                    greenTo:json.data_prom_nftt.meta+50,
+                    greenTo:json.data_prom_nftt.meta,  */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_prom_nftt.data[1][1]
-                  const meta = json.data_prom_nftt.meta
-                  const cumplimiento = json.data_prom_nftt.cumplimiento
+                  var value = json.data_prom_nftt.data[1][1]
+                  var meta = json.data_prom_nftt.meta
+                  var cumplimiento = json.data_prom_nftt.cumplimiento
 
                   $(".meta_prom_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
                   var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_nftt'));
                   chart.draw(data_prom_periodo, options);
                   $(".prom_nftt").show()
-                }else{
-                  $(".prom_nftt").hide()
-                }
+                
 
               //CALIDAD NFTT
-                if(json.hasOwnProperty("data_calidad_nftt") && json.data_calidad_nftt.meta!="0"){
-
+ 
                   $("#calidad_nftt").text(json.data_calidad_nftt.data.calidad).show()
                   $(".calidad_nftt").show()
 
                   var calidad_nftt = google.visualization.arrayToDataTable(json.data_calidad_nftt.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
-                    max: parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
-                    redFrom:parseFloat(json.data_calidad_nftt.meta),
-                    redTo:parseFloat(json.data_calidad_nftt.meta)+parseFloat(5),
+                    max: parseFloat(json.data_calidad_nftt.meta), //+parseFloat(5)
+                  /*   redFrom:0,
+                    redTo:json.data_calidad_nftt.meta/2,//+parseFloat(5)
                     greenFrom: 0,
-                    greenTo:parseFloat(json.data_calidad_nftt.meta),
+                    greenTo:parseFloat(json.data_calidad_nftt.meta), */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_calidad_nftt.data[1][1]
-                  const meta = json.data_calidad_nftt.meta
-                  const cumplimiento = json.data_calidad_nftt.cumplimiento
+                  var value = json.data_calidad_nftt.data[1][1]
+                  var meta = json.data_calidad_nftt.meta
+
+                   var cumplimiento = json.data_calidad_nftt.cumplimiento
 
                   $(".meta_calidad_nftt_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -479,58 +477,49 @@
                   chart.draw(calidad_nftt, options);
 
                   $(".calidad_nftt").show()
-
-                }else{
-                  $(".calidad_nftt").hide()
-                }
+ 
 
 
               // GRAFICO PROMEDIO FTTH
               
-                if(json.hasOwnProperty("data_prom_ftth") && json.data_prom_ftth.meta!="0"){
-                  
+                   
                   $("#prom_ftth").text(json.data_prom_ftth.data.puntos).show()
                   $(".prom_ftth").show()
 
                   var data_prom_ftth = google.visualization.arrayToDataTable(json.data_prom_ftth.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_prom_ftth.meta,
-                    redFrom:1,
+                  /*   redFrom:1,
                     redTo:2,
                     yellowFrom:2,
                     yellowTo: json.data_prom_ftth.meta,
                     greenFrom: json.data_prom_ftth.meta,
-                    greenTo:json.data_prom_ftth.meta+1,
+                    greenTo:json.data_prom_ftth.meta+1, */
                   };
 
                   var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_ftth'));
                   chart.draw(data_prom_ftth, options);
 
-                  const value = json.data_prom_ftth.data[1][1]
-                  const meta = json.data_prom_ftth.meta
+                  var value = json.data_prom_ftth.data[1][1]
+                  var meta = json.data_prom_ftth.meta
 
-                  const cumplimiento = json.data_prom_ftth.cumplimiento
+                  var cumplimiento = json.data_prom_ftth.cumplimiento
 
                   $(".meta_prom_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
-                }else{
-                  $(".prom_ftth").hide()
-                }
-
+              
           
             
               // GRAFICO PROMEDIO PUNTOS HFC
-
-                if(json.hasOwnProperty("data_prom_hfc") && json.data_prom_hfc.meta!="0"){
 
                   $("#prom_hfc").text(json.data_prom_hfc.data.promedio).show()
                   $(".prom_hfc").show()
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_hfc.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_prom_hfc.meta,
                     redFrom:100,
@@ -542,26 +531,18 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_prom_hfc.data[1][1]
-                  const meta = json.data_prom_hfc.meta
-                  const cumplimiento = json.data_prom_hfc.cumplimiento
+                  var value = json.data_prom_hfc.data[1][1]
+                  var meta = json.data_prom_hfc.meta
+                  var cumplimiento = json.data_prom_hfc.cumplimiento
 
                   $(".meta_prom_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
                   var chart = new google.visualization.Gauge(document.getElementById('grafico_prom_hfc'));
                   chart.draw(data_prom_periodo, options);
                   $(".prom_hfc").show()
-                }else{
-                  $(".prom_hfc").hide()
-                }
-                
-
-        
+              
 
               // GRAFICO DIAS TRABAJADOS
-
-
-                if(json.hasOwnProperty("data_dias_hfc")  && json.data_dias_hfc.data!=false){
 
                   $("#dias_trabajados_hfc").text(json.data_dias_hfc.data).show()
                   $(".dias_trabajados_hfc").show()
@@ -569,85 +550,103 @@
                   var data_dias = google.visualization.arrayToDataTable(json.data_dias_hfc.data);
               
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_dias_hfc.meta,
-                    redFrom:15,
+                   /*  redFrom:15,
                     redTo:18,
                     yellowFrom:18,
                     yellowTo: json.data_dias_hfc.meta,
                     greenFrom: json.data_dias_hfc.meta,
-                    greenTo:json.data_dias_hfc.meta+1,
+                    greenTo:json.data_dias_hfc.meta+1, */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_dias_hfc.data[1][1]
-                  const meta = json.data_dias_hfc.meta
+                  var value = json.data_dias_hfc.data[1][1]
+                  var meta = json.data_dias_hfc.meta
                   
                   var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_hfc'));
                   chart.draw(data_dias, options);
 
                   $(".dias_trabajados_hfc").show()
                   
-                }else{
-                  $(".dias_trabajados_hfc").hide()
-                }
+              
 
 
-                if(json.hasOwnProperty("data_dias_ftth") && json.data_dias_ftth.data!=false){
-
+ 
                   $("#dias_trabajados_ftth").text(json.data_dias_ftth.data.dias).show()
                   $(".dias_trabajados_ftth").show()
 
                   var data_dias = google.visualization.arrayToDataTable(json.data_dias_ftth.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_dias_ftth.meta,
-                    redFrom:15,
+                   /*  redFrom:15,
                     redTo:18,
                     yellowFrom:18,
                     yellowTo: json.data_dias_ftth.meta,
                     greenFrom: json.data_dias_ftth.meta,
-                    greenTo:json.data_dias_ftth.meta+1,
+                    greenTo:json.data_dias_ftth.meta+1, */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_dias_ftth.data[1][1]
-                  const meta = json.data_dias_ftth.meta
+                  var value = json.data_dias_ftth.data[1][1]
+                  var meta = json.data_dias_ftth.meta
 
                   var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_ftth'));
                   chart.draw(data_dias, options);
 
                   $(".dias_trabajados_ftth").show()
+
+
+                  $("#dias_trabajados_nftt").text(json.data_dias_nftt.data.dias).show()
+                  $(".dias_trabajados_nftt").show()
+
+                  var data_dias = google.visualization.arrayToDataTable(json.data_dias_nftt.data);
+                  var options = {
+                    height: 150,
+                    min: 0,
+                    max: json.data_dias_nftt.meta,
+                    /* redFrom:15,
+                    redTo:18,
+                    yellowFrom:18,
+                    yellowTo: json.data_dias_nftt.meta,
+                    greenFrom: json.data_dias_nftt.meta,
+                    greenTo:json.data_dias_nftt.meta+1, */
+                    minorTicks: 5,
+                  };
+
+                  var value = json.data_dias_nftt.data[1][1]
+                  var meta = json.data_dias_nftt.meta
+
+                  var chart = new google.visualization.Gauge(document.getElementById('grafico_dias_trabajados_nftt'));
+                  chart.draw(data_dias, options);
+
+                  $(".dias_trabajados_nftt").show()
                   
-                }else{
-                  $(".dias_trabajados_ftth").hide()
-                }
-
-
-                if(json.hasOwnProperty("data_asistencia") && json.data_asistencia.data!=false){
-
+                  
+ 
                   $("#asistencia").text(json.data_asistencia.data).show()
                   $(".asistencia").show()
 
                   var data_dias = google.visualization.arrayToDataTable(json.data_asistencia.data);
               
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_asistencia.meta,
-                    redFrom:15,
+                   /*  redFrom:15,
                     redTo:18,
                     yellowFrom:18,
                     yellowTo: json.data_asistencia.meta,
                     greenFrom: json.data_asistencia.meta,
-                    greenTo:json.data_asistencia.meta+1,
+                    greenTo:json.data_asistencia.meta+1, */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_asistencia.data[1][1]
-                  const meta = json.data_asistencia.meta
+                  var value = json.data_asistencia.data[1][1]
+                  var meta = json.data_asistencia.meta
                   
                   $(".meta_asistencia_green").html(`${value} <i class="fa-solid "></i>%`).show()
 
@@ -655,21 +654,17 @@
                   chart.draw(data_dias, options);
 
                   $(".asistencia").show()
-                  
-                }else{
-                  $(".asistencia").hide()
-                }
+            
 
 
-                if(json.hasOwnProperty("data_infracciones") && json.data_infracciones.data!=false){
-
-                  $("#data_infracciones").text(json.data_infracciones.data).show()
+ 
+                 /*  $("#data_infracciones").text(json.data_infracciones.data).show()
                   $(".data_infracciones").show()
 
                   var data_dias = google.visualization.arrayToDataTable(json.data_infracciones.data);
 
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: 10,
                     redFrom:1,
@@ -679,42 +674,38 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_infracciones.data[1][1]
-                  const meta = json.data_infracciones.meta
+                  var value = json.data_infracciones.data[1][1]
+                  var meta = json.data_infracciones.meta
 
                   $(".meta_infracciones_green").html(`${value} <i class="fa-solid "></i>`).show()
 
                   var chart = new google.visualization.Gauge(document.getElementById('grafico_infracciones'));
                   chart.draw(data_dias, options);
 
-                  $(".infracciones").show()
+                  $(".infracciones").show() */
 
-                }else{
-                    $(".infracciones").hide()
-                }
-
+               
               // GRAFICO CALIDAD HFC 
 
-                if(json.hasOwnProperty("data_calidad_hfc") && json.data_calidad_hfc.meta!="0"){
-
+ 
                   $("#calidad_hfc").text(json.data_calidad_hfc.data.calidad).show()
                   $(".calidad_hfc").show()
 
                   var calidad_hfc = google.visualization.arrayToDataTable(json.data_calidad_hfc.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
-                    redFrom:parseFloat(json.data_calidad_hfc.meta),
+                   /*  redFrom:parseFloat(json.data_calidad_hfc.meta),
                     redTo:parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
                     greenFrom: 0,
-                    greenTo:parseFloat(json.data_calidad_hfc.meta),
+                    greenTo:parseFloat(json.data_calidad_hfc.meta), */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_calidad_hfc.data[1][1]
-                  const meta = json.data_calidad_hfc.meta
-                  const cumplimiento = json.data_calidad_hfc.cumplimiento
+                  var value = json.data_calidad_hfc.data[1][1]
+                  var meta = json.data_calidad_hfc.meta
+                  var cumplimiento = json.data_calidad_hfc.cumplimiento
 
                   $(".meta_calidad_hfc_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -724,34 +715,31 @@
 
                   $(".calidad_hfc").show()
                   
-                }else{
-                  $(".calidad_hfc").hide()
-                }
+              
 
               // GRAFICO CALIDAD FTTH 
 
-                if(json.hasOwnProperty("data_calidad_ftth") && json.data_calidad_ftth.meta!="0"){
-
+ 
                   $("#calidad_ftth").text(json.data_calidad_ftth.data.calidad).show()
                   $(".calidad_ftth").show()
 
                   var calidad_ftth = google.visualization.arrayToDataTable(json.data_calidad_ftth.data);
                   var options = {
 
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
-                    redFrom:parseFloat(json.data_calidad_ftth.meta),
+                   /*  redFrom:parseFloat(json.data_calidad_ftth.meta),
                     redTo:parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
                     greenFrom: 0,
-                    greenTo:parseFloat(json.data_calidad_ftth.meta),
+                    greenTo:parseFloat(json.data_calidad_ftth.meta), */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_calidad_ftth.data[1][1]
-                  const meta = json.data_calidad_ftth.meta
+                  var value = json.data_calidad_ftth.data[1][1]
+                  var meta = json.data_calidad_ftth.meta
 
-                  const cumplimiento = json.data_calidad_ftth.cumplimiento
+                  var cumplimiento = json.data_calidad_ftth.cumplimiento
 
                   $(".meta_calidad_ftth_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -759,34 +747,30 @@
                   chart.draw(calidad_ftth, options);
 
                   $(".calidad_ftth").show()
-          
-                }else{
-                  $(".calidad_ftth").hide()
-                }
+           
 
               // GRAFICO  DECLARACION OT 
 
-                if(json.hasOwnProperty("data_declaracion_ot") && json.data_declaracion_ot.data!=false){
-
+ 
                   $("#declaracion_ot").text(json.data_declaracion_ot.data.declaracion).show()
                   $(".declaracion_ot").show()
 
                   var declaracion_ot = google.visualization.arrayToDataTable(json.data_declaracion_ot.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: 100,
-                    redFrom:50,
+                    /* redFrom:50,
                     redTo:75,
                     yellowFrom:75,
                     yellowTo: json.data_declaracion_ot.meta,
                     greenFrom: json.data_declaracion_ot.meta,
-                    greenTo:101,
+                    greenTo:101, */
                     minorTicks: 5,
                   };
 
-                  const value = json.data_declaracion_ot.data[1][1]
-                  const meta = json.data_declaracion_ot.meta
+                  var value = json.data_declaracion_ot.data[1][1]
+                  var meta = json.data_declaracion_ot.meta
 
                   $(".meta_declaracion_ot_green").html(`${value}% <i class="fa-solid "></i>`).show()
 
@@ -795,47 +779,38 @@
 
                   $(".declaracion_ot").show()
                   
-                }else{
-                  $(".declaracion_ot").hide()
-                }
-
+                
 
               // AST
 
-                if(json.hasOwnProperty("data_ast") && json.data_ast.data!=false){
-
-                $("#ast").text(json.data_ast.data.declaracion).show()
+ 
+                $("#ast").text(json.data_ast).show()
                 $(".ast").show()
 
-                var declaracion_ot = google.visualization.arrayToDataTable(json.data_ast.data);
+                var data_ast = google.visualization.arrayToDataTable(json.data_ast.data);
                 var options = {
-                  height: 130,
+                  height: 150,
                     min: 0,
                     max: json.data_ast.data[1],
-                  /*    greenFrom: 1,
-                    greenTo:json.data_ast.data[1], */
                     minorTicks: 5,
                 };
 
-                const value = json.data_ast.data[1]
-                const meta = json.data_ast.meta
-                const porcentaje = json.data_ast.porcentaje
+                var value = json.data_ast.data[1]
+                var meta = json.data_ast.meta
+                var porcentaje = json.data_ast.porcentaje
 
                 $(".meta_ast_green").html(`${porcentaje} <i class="fa-solid"></i>%`).show()
 
                 var chart = new google.visualization.Gauge(document.getElementById('grafico_ast'));
-                chart.draw(declaracion_ot, options);
+                chart.draw(data_ast, options);
 
                 $(".ast").show()
-
-                }else{
-                  $(".ast").hide()
-                }
+ 
                 
               // FOTO
 
                 if(json.hasOwnProperty("foto")){
-                  $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(130).width(130);
+                  $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(150).width(150);
                   $(".foto_tecnico").show()
                 }else{
                   $("#foto_tecnico").attr("src", `./assets3/imagenes/logo.png`).show().height(40).width(90);
@@ -1262,7 +1237,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_work_orden.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_work_orden.meta,
                     redFrom:json.data_work_orden.meta*2/5,
@@ -1274,9 +1249,9 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_work_orden.data[1][1]
-                  const meta = json.data_work_orden.meta
-                  const cumplimiento = json.data_work_orden.cumplimiento
+                  var value = json.data_work_orden.data[1][1]
+                  var meta = json.data_work_orden.meta
+                  var cumplimiento = json.data_work_orden.cumplimiento
 
                   $(".meta_work_orden_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -1296,7 +1271,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_calidad_sin_30.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_calidad_sin_30.meta,
                     redFrom:json.data_calidad_sin_30.meta*2/5,
@@ -1308,9 +1283,9 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_calidad_sin_30.data[1][1]
-                  const meta = json.data_calidad_sin_30.meta
-                  const cumplimiento = json.data_calidad_sin_30.cumplimiento
+                  var value = json.data_calidad_sin_30.data[1][1]
+                  var meta = json.data_calidad_sin_30.meta
+                  var cumplimiento = json.data_calidad_sin_30.cumplimiento
 
                     $(".meta_calidad_sin_30_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -1332,7 +1307,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_encuesta_3_3.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_encuesta_3_3.meta,
                     redFrom:json.data_encuesta_3_3.meta*2/5,
@@ -1344,9 +1319,9 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_encuesta_3_3.data[1][1]
-                  const meta = json.data_encuesta_3_3.meta
-                  const cumplimiento = json.data_encuesta_3_3.cumplimiento
+                  var value = json.data_encuesta_3_3.data[1][1]
+                  var meta = json.data_encuesta_3_3.meta
+                  var cumplimiento = json.data_encuesta_3_3.cumplimiento
 
                   $(".meta_encuesta_3_3_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -1366,7 +1341,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_cicle_time.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_cicle_time.meta,
                     redFrom:json.data_cicle_time.meta*2/5,
@@ -1378,9 +1353,9 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_cicle_time.data[1][1]
-                  const meta = json.data_cicle_time.meta
-                  const cumplimiento = json.data_cicle_time.cumplimiento
+                  var value = json.data_cicle_time.data[1][1]
+                  var meta = json.data_cicle_time.meta
+                  var cumplimiento = json.data_cicle_time.cumplimiento
 
                   $(".meta_cicle_time_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -1400,7 +1375,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_optimus.data);
                   var options = {
-                    height: 130,
+                    height: 150,
                     min: 0,
                     max: json.data_optimus.meta,
                     redFrom:json.data_optimus.meta*2/5,
@@ -1412,9 +1387,9 @@
                     minorTicks: 5,
                   };
 
-                  const value = json.data_optimus.data[1][1]
-                  const meta = json.data_optimus.meta
-                  const cumplimiento = json.data_optimus.cumplimiento
+                  var value = json.data_optimus.data[1][1]
+                  var meta = json.data_optimus.meta
+                  var cumplimiento = json.data_optimus.cumplimiento
 
                   $(".meta_optimus_green").html(`${cumplimiento} <i class="fa-solid"></i>%`).show()
 
@@ -1760,7 +1735,7 @@
 
         [200, 2000, 4000].forEach(retraso => {
           setTimeout(() => {
-            const lista_dtv = $.fn.dataTable.fnTables(true);
+            var lista_dtv = $.fn.dataTable.fnTables(true);
             if (lista_dtv.length) $(lista_dtv).dataTable().fnAdjustColumnSizing();
           }, retraso);
         }); */
@@ -1889,8 +1864,39 @@
   <div class="body">
     <div class="form-row">
 
+    
+      <div class="col-6 col-lg-2  prom_hfc mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Prod. HFC <span class="meta_prom_hfc"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_prom_hfc" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_prom_hfc_green " style="display: none;"></span> <!-- green -->
+            <span class="meta_prom_hfc_red " style="display: none;"> </span><!--  red2 -->
+          </div>
+        </div>
+      </div>
 
-      <div class="col-6 col-lg prom_nftt mb-2">
+      
+      <div class="col-6 col-lg-2 prom_ftth mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Prod. FTTH <span class="meta_prom_ftth"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_prom_ftth" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_prom_ftth_green" style="display: none;"></span> 
+            <span class="meta_prom_ftth_red red2" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2 prom_nftt mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             Prod. NFTT <span class="meta_prom_nftt"></span>
@@ -1905,7 +1911,40 @@
         </div>
       </div>
 
-      <div class="col-6 col-lg calidad_nftt mb-2">
+      
+      <div class="col-6 col-lg-2  calidad_hfc mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+           Calidad HFC  <span class="meta_calidad_hfc"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_calidad_hfc" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_calidad_hfc_green " style="display: none;"></span> 
+            <span class="meta_calidad_hfc_red" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-6 col-lg-2  calidad_ftth mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Calidad FTTH <span class="meta_calidad_ftth"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_calidad_ftth" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_calidad_ftth_green" style="display: none;"></span> 
+            <span class="meta_calidad_ftth_red red2" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-6 col-lg-2  calidad_nftt mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
            Calidad NFTT  <span class="meta_calidad_nftt"></span>
@@ -1921,68 +1960,24 @@
       </div>
 
       
-      <div class="col-6 col-lg prom_ftth mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Prod. FTTH <span class="meta_prom_ftth"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_prom_ftth" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_prom_ftth_green green" style="display: none;"></span> 
-            <span class="meta_prom_ftth_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
-      
 
-      <div class="col-6 col-lg calidad_ftth mb-2">
+
+
+      <div class="col-6 col-lg-2  dias_trabajados_hfc mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
-            Calidad FTTH <span class="meta_calidad_ftth"></span>
+            Días háb. trabajados HFC<span class="meta_dias_trabajados_hfc"></span>
           </div>
           <div class="card-body">
-            <center><div id="grafico_calidad_ftth" class="gauge"></div></center>
+            <center><div id="grafico_dias_trabajados_hfc" class="gauge"></div></center>
           </div>
           <div class="card-footer card_dash">
-            <span class="meta_calidad_ftth_green green" style="display: none;"></span> 
-            <span class="meta_calidad_ftth_red red2" style="display: none;"> </span> 
-          </div>
+            <span class="meta_dias_trabajados_hfc_green" style="display: none;"></span> 
+           </div>
         </div>
       </div>
 
-      <div class="col-6 col-lg prom_hfc mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Prod. HFC <span class="meta_prom_hfc"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_prom_hfc" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_prom_hfc_green " style="display: none;"></span> <!-- green -->
-            <span class="meta_prom_hfc_red " style="display: none;"> </span><!--  red2 -->
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-lg calidad_hfc mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           Calidad HFC  <span class="meta_calidad_hfc"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_calidad_hfc" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_calidad_hfc_green " style="display: none;"></span> 
-            <span class="meta_calidad_hfc_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-lg dias_trabajados_ftth mb-2">
+      <div class="col-6 col-lg-2  dias_trabajados_ftth mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             Días háb. trabajados FTTH <span class="meta_dias_trabajados_ftth"></span>
@@ -1997,23 +1992,27 @@
         </div>
       </div>
 
+      
 
-       <div class="col-6 col-lg dias_trabajados_hfc mb-2">
+     
+
+      <div class="col-6 col-lg-2  dias_trabajados_nftt mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
-            Días háb. trabajados HFC<span class="meta_dias_trabajados_hfc"></span>
+            Días háb. trabajados NFTT <span class="meta_dias_trabajados_nftt"></span>
           </div>
           <div class="card-body">
-            <center><div id="grafico_dias_trabajados_hfc" class="gauge"></div></center>
+            <center><div id="grafico_dias_trabajados_nftt" class="gauge"></div></center>
           </div>
           <div class="card-footer card_dash">
-            <span class="meta_dias_trabajados_hfc_green">&nbsp;</span> 
-            <!-- <span class="meta_dias_trabajados_red red2"> </span>  -->
+            <span class="meta_dias_trabajados_nftt_green " style="display: none;"></span> 
+            <span class="meta_dias_trabajados_red red2" style="display: none;"> </span> 
           </div>
         </div>
       </div>
 
-      <div class="col-6 col-lg asistencia mb-2">
+
+      <div class="col-6 col-lg-2  asistencia mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             % Asistencia <span class="meta_asistencia"></span>
@@ -2028,7 +2027,7 @@
         </div>
       </div>
 
-      <div class="col-6 col-lg infracciones mb-2">
+      <!-- <div class="col-6 col-lg-2  infracciones mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             N° Infracciones <span class="meta_infracciones"></span>
@@ -2041,10 +2040,10 @@
             <span class="meta_infracciones_red red2" style="display: none;"> </span> 
           </div>
         </div>
-      </div>
+      </div> -->
 
 
-      <div class="col-6 col-lg declaracion_ot mb-2">
+      <div class="col-6 col-lg-2 declaracion_ot mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
            Declaración OT  <span class="meta_declaracion_ot"></span>
@@ -2059,7 +2058,7 @@
         </div>
       </div>
 
-      <div class="col-6 col-lg ast mb-2">
+      <div class="col-6 col-lg-2  ast mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
            AST Realizados  <span class="meta_ast"></span>
@@ -2221,7 +2220,7 @@
 
           <!-- ODOMETROS -->
 
-            <div class="col-12 col-lg-6 mt-2">
+           <!--  <div class="col-12 col-lg-6 mt-2">
               <div class="card">
                 <div class="card-header card_dash" style="padding:0.65rem 0.5rem !important;">
                   <div class="form-row">
@@ -2246,11 +2245,11 @@
                   </div> 
                 </div> 
               </div> 
-            </div>
+            </div> -->
 
           <!-- INFRACCIONES -->
 
-            <div class="col-12 col-lg-6 mt-2">
+            <!-- <div class="col-12 col-lg-6 mt-2">
               <div class="card">
                 <div class="card-header card_dash" style="padding:0.65rem 0.5rem !important;">
                   <div class="form-row">
@@ -2279,7 +2278,7 @@
                   </div> 
                 </div> 
               </div> 
-            </div>
+            </div> -->
 
           </div>
 
@@ -2302,7 +2301,7 @@
 
         <div class="form-row p-1">
 
-          <div class="col-12 col-lg-6">
+          <div class="col-12 col-lg-12">
             <div class="card">
               <div class="card-header card_dash">
                 <div class="form-row">
@@ -2334,18 +2333,18 @@
                     <thead>
                       <tr>    
                         <th class="centered">Técnico</th> 
-                        <th class="centered">Fecha</th> 
                         <th class="centered">Dirección</th> 
-                        <th class="centered">Tipo actividad</th> 
                         <th class="centered">Comuna</th> 
+                        <th class="centered">OT</th> 
+                        <th class="centered">Fecha</th> 
+                        <th class="centered">Tipo actividad</th> 
+                        <th class="centered">Técnologia</th> 
+                        <th class="centered">Puntaje</th> 
                         <th class="centered">Estado</th> 
                         <th class="centered">Derivado</th> 
-                        <th class="centered">Puntaje</th> 
-                        <th class="centered">Orden de Trabajo</th> 
                         <th class="centered">Digitalizacion OT</th>   
                         <th class="centered">Categoría</th> 
                         <th class="centered">Equivalente</th> 
-                        <th class="centered">Técnologia</th> 
                       </tr>
                     </thead>
                   </table>
@@ -2355,7 +2354,7 @@
             </div>
           </div>   
           
-          <div class="col-12 col-lg-6">
+          <div class="col-12 col-lg-12">
             <div class="card">
               <div class="form-row">
                 <div class="col-12">

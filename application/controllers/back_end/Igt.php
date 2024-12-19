@@ -98,16 +98,27 @@ class Igt extends CI_Controller {
 						$datos = array();
 						$proyecto = $hoja->getCellByColumnAndRow(20, $fila)->getValue();
 						foreach ($columnas as $index => $columna) {
+							
 							if ($index === 0) { //MES-AÑO
 								$mes_string = explode('-', $hoja->getCellByColumnAndRow($index + 1, $fila)->getValue());
 								$mes_numero = mesesTextoaNumero($mes_string[1]);
 								$mes_completo = $mes_string[0]."-".$mes_numero."-01";
 								$datos[$columna] = $mes_completo;
+							
 							} elseif ($index === 1) { //RUT -> ID
 								$rut=str_replace('-', '', $hoja->getCellByColumnAndRow($index + 1, $fila)->getValue());
 								$id_tecnico = $this->Igtmodel->getIdTecnico($rut);
 								$datos[$columna] = $id_tecnico;
-							} elseif ($index === 4 or $index === 7 or $index === 8 or $index === 13 or $index === 14 or $index === 15 or $index === 16 or $index === 17 or $index === 18) {
+						
+							} elseif  ($index === 4 or 
+							 $index === 7 or $index === 8 or 
+							 $index === 13 or $index === 14 or //14 porc calidad ftth
+							 $index === 15 or $index === 16 or 
+							 $index === 17 or $index === 18 or
+							 $index === 25 or $index === 26)//PORC PROD Y CALIDAD 
+							 
+							 {
+
 								if($hoja->getCellByColumnAndRow($index + 1, $fila)->getValue() != ""){
 									$datos[$columna] = floatval($hoja->getCellByColumnAndRow($index + 1, $fila)->getValue())*100;
 								}
@@ -361,30 +372,21 @@ class Igt extends CI_Controller {
 		/***********PRODUCTIVIDAD NFTT*********************/
 
 			$meta_prom_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,13,$periodo,$zona_tecnico);
+ 
+			$data_prom_nftt = $this->Igtmodel->dataPromnftt(getPeriodo($periodo),$id_tecnico);
+			$porcentajeProduccionnftt = $this->Igtmodel->porcentajeProduccionnftt(getPeriodo($periodo),$id_tecnico);
 
-			/* echo $meta_prom_nftt;exit;*/
-			
-			if($meta_prom_nftt!="0"){
-				$data_prom_nftt = $this->Igtmodel->dataPromnftt(getPeriodo($periodo),$id_tecnico);
-				$porcentajeProduccionnftt = $this->Igtmodel->porcentajeProduccionnftt(getPeriodo($periodo),$id_tecnico);
-
-				if($data_prom_nftt!=FALSE){
-					$array_data["data_prom_nftt"] = array("data" => $data_prom_nftt , "meta" => $meta_prom_nftt, "cumplimiento" => $porcentajeProduccionnftt);
-				}
-			}
-
+ 			$array_data["data_prom_nftt"] = array("data" => $data_prom_nftt , "meta" => $meta_prom_nftt, "cumplimiento" => $porcentajeProduccionnftt);
+		 
+ 
 		/***********CALIDAD NFTT*********************/
 
 			$meta_calidad_nftt = $this->Igtmodel->getMetaIndicador($perfil_tecnico,14,$periodo,$zona_tecnico);
 
-			if($meta_calidad_nftt!="0"){
-				$data_calidad_nftt = $this->Igtmodel->dataCalidadnftt(getPeriodo($periodo),$id_tecnico);
-				$porcentajeCalidadnftt = $this->Igtmodel->porcentajeCalidadnftt(getPeriodo($periodo),$id_tecnico);
+			$data_calidad_nftt = $this->Igtmodel->dataCalidadnftt(getPeriodo($periodo),$id_tecnico);
+			$porcentajeCalidadnftt = $this->Igtmodel->porcentajeCalidadnftt(getPeriodo($periodo),$id_tecnico);
 
-				if($data_calidad_nftt!=FALSE){
-					$array_data["data_calidad_nftt"] = array("data" => $data_calidad_nftt , "meta" => $meta_calidad_nftt, "cumplimiento" => $porcentajeCalidadnftt);
-				}
-			}
+			$array_data["data_calidad_nftt"] = array("data" => $data_calidad_nftt , "meta" => $meta_calidad_nftt, "cumplimiento" => $porcentajeCalidadnftt);
 
 
 
@@ -392,55 +394,44 @@ class Igt extends CI_Controller {
 
 			$meta_prom_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,1,$periodo,$zona_tecnico);
 
-			if($meta_prom_ftth!="0"){
-
-				$data_prom_ftth = $this->Igtmodel->dataPromFTTH(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
-				$porcentajeProduccionFTTH = $this->Igtmodel->porcentajeProduccionFTTH(getPeriodo($periodo),$id_tecnico);
-		
-				if($data_prom_ftth!=FALSE){
-					$array_data["data_prom_ftth"] = array("data" => $data_prom_ftth , "meta" => $meta_prom_ftth, "cumplimiento" => $porcentajeProduccionFTTH);
-				}
-			}
+			$data_prom_ftth = $this->Igtmodel->dataPromFTTH(getPeriodo($periodo),$id_tecnico,$perfil_tecnico);
+			$porcentajeProduccionFTTH = $this->Igtmodel->porcentajeProduccionFTTH(getPeriodo($periodo),$id_tecnico);
+	
+			$array_data["data_prom_ftth"] = array("data" => $data_prom_ftth , "meta" => $meta_prom_ftth, "cumplimiento" => $porcentajeProduccionFTTH);
+ 		 
 
 		/***********PRODUCTIVIDAD FTTH+HFC *********************/
 
 			$meta_prod_hfc_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo,$zona_tecnico);
 
-			if($meta_prod_hfc_ftth!="0"){
-				$data_prod_hfc_ftth = $this->Igtmodel->dataProdHFCFTTH(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,$perfil_tecnico);
-				if($data_prod_hfc_ftth!=FALSE){
-					$array_data["data_prod_hfc_ftth"] = array("data" => $data_prod_hfc_ftth , "meta" => $meta_prod_hfc_ftth);
-				}
-			}
+			$data_prod_hfc_ftth = $this->Igtmodel->dataProdHFCFTTH(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,$perfil_tecnico);
+		
+			$array_data["data_prod_hfc_ftth"] = array("data" => $data_prod_hfc_ftth , "meta" => $meta_prod_hfc_ftth);
 
 		/***********PRODUCTIVIDAD PROM HFC *********************/
 
 			$meta_prom_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,3,$periodo,$zona_tecnico);
 
-			if($meta_prom_hfc!="0"){
-				$data_prom_hfc = $this->Igtmodel->dataPromHFC(getPeriodo($periodo),$id_tecnico);
-				$porcentajeProduccionHFC = $this->Igtmodel->porcentajeProduccionHFC(getPeriodo($periodo),$id_tecnico);
+			$data_prom_hfc = $this->Igtmodel->dataPromHFC(getPeriodo($periodo),$id_tecnico);
+			$porcentajeProduccionHFC = $this->Igtmodel->porcentajeProduccionHFC(getPeriodo($periodo),$id_tecnico);
 
-				if($data_prom_hfc!=FALSE){
-					$array_data["data_prom_hfc"] = array("data" => $data_prom_hfc , "meta" => $meta_prom_hfc, "cumplimiento" => $porcentajeProduccionHFC);
-				}
-			}
+			$array_data["data_prom_hfc"] = array("data" => $data_prom_hfc , "meta" => $meta_prom_hfc, "cumplimiento" => $porcentajeProduccionHFC);
+ 		 
 
 
 		/***********DIAS TRABAJADOS**********************/
 
 			$meta_dias = $this->Igtmodel->getMetaIndicador($perfil_tecnico,4,$periodo,$zona_tecnico);
 
-			if($meta_dias!="0"){
-
-				$data_dias_hfc = $this->Igtmodel->dataDiasTrabajadosHFC(getPeriodo($periodo),$id_tecnico);
-				$data_dias_ftth = $this->Igtmodel->dataDiasTrabajadosFTTH(getPeriodo($periodo),$id_tecnico);
-				
-			    $array_data["data_dias_hfc"] = array("data" => $data_dias_hfc , "meta" => $meta_dias);
-			    $array_data["data_dias_ftth"] = array("data" => $data_dias_ftth , "meta" => $meta_dias);
-			}
-
-
+			$data_dias_hfc = $this->Igtmodel->dataDiasTrabajadosHFC(getPeriodo($periodo),$id_tecnico);
+			$data_dias_ftth = $this->Igtmodel->dataDiasTrabajadosFTTH(getPeriodo($periodo),$id_tecnico);
+			$data_dias_nftt = $this->Igtmodel->dataDiasTrabajadosNFTT(getPeriodo($periodo),$id_tecnico);
+			
+			$array_data["data_dias_hfc"] = array("data" => $data_dias_hfc , "meta" => $meta_dias);
+			$array_data["data_dias_ftth"] = array("data" => $data_dias_ftth , "meta" => $meta_dias);
+			$array_data["data_dias_nftt"] = array("data" => $data_dias_nftt , "meta" => $meta_dias);
+ 
+			
 		/**************AST*******************/
 
 			$data_ast = $this->Igtmodel->getDataAst(getFechasPeriodo("actual")["desde_prod"],getFechasPeriodo("actual")["hasta_prod"],$id_tecnico);
@@ -449,7 +440,10 @@ class Igt extends CI_Controller {
 			if($data_ast and $cantidad_ordenes){
 				$porcentaje = round(($data_ast[1][0] / $cantidad_ordenes) * 100,1);
 				$array_data["data_ast"] = array("data" => $data_ast , "meta" => 100 , "porcentaje" => $porcentaje);
+			}else{
+				$array_data["data_ast"] = array("data" => $data_ast , "meta" => 100 , "porcentaje" => 0);
 			}
+				
 			
 		
 		/***********INDICE ASISTENCIA **********************/
@@ -476,44 +470,33 @@ class Igt extends CI_Controller {
 
 			$meta_calidad_hfc = $this->Igtmodel->getMetaIndicador($perfil_tecnico,5,$periodo,$zona_tecnico);
 
-			/* echo $meta_calidad_hfc;
-			exit; */
+			$data_calidad_hfc = $this->Igtmodel->dataCalidadHFC(getPeriodo($periodo),$id_tecnico);
+			$porcentajeCalidadHFC = $this->Igtmodel->porcentajeCalidadHFC(getPeriodo($periodo),$id_tecnico);
 
-			if($meta_calidad_hfc!="0"){
-				$data_calidad_hfc = $this->Igtmodel->dataCalidadHFC(getPeriodo($periodo),$id_tecnico);
-				$porcentajeCalidadHFC = $this->Igtmodel->porcentajeCalidadHFC(getPeriodo($periodo),$id_tecnico);
-
-				if($data_calidad_hfc!=FALSE){
-					$array_data["data_calidad_hfc"] = array("data" => $data_calidad_hfc , "meta" => $meta_calidad_hfc, "cumplimiento" => $porcentajeCalidadHFC);
-				}
-			}
+			$array_data["data_calidad_hfc"] = array("data" => $data_calidad_hfc , "meta" => $meta_calidad_hfc, "cumplimiento" => $porcentajeCalidadHFC);
+			 
+		 
 
 
 		/***********CALIDAD FTTH*********************/
 
 			$meta_calidad_ftth = $this->Igtmodel->getMetaIndicador($perfil_tecnico,6,$periodo,$zona_tecnico);
 
-			if($meta_calidad_ftth!="0"){
-				$calidad_ftth = $this->Igtmodel->dataCalidadFTTH(getPeriodo($periodo),$id_tecnico);
-				$porcentajeCalidadFTTH = $this->Igtmodel->porcentajeCalidadFTTH(getPeriodo($periodo),$id_tecnico);
+			$calidad_ftth = $this->Igtmodel->dataCalidadFTTH(getPeriodo($periodo),$id_tecnico);
+			$porcentajeCalidadFTTH = $this->Igtmodel->porcentajeCalidadFTTH(getPeriodo($periodo),$id_tecnico);
 
-				if($calidad_ftth!=FALSE){
-					$array_data["data_calidad_ftth"] = array("data" => $calidad_ftth , "meta" => $meta_calidad_ftth, "cumplimiento" => $porcentajeCalidadFTTH);
-				}
-			}
+			$array_data["data_calidad_ftth"] = array("data" => $calidad_ftth , "meta" => $meta_calidad_ftth, "cumplimiento" => $porcentajeCalidadFTTH);
+ 		 
 
 
 		/***********DECLARACION OT *********************/
 
 			$meta_declaracion_ot = $this->Igtmodel->getMetaIndicador($perfil_tecnico,7,$periodo,$zona_tecnico);
 
-			if($meta_declaracion_ot!="0"){
-				$data_declaracion_ot = $this->Igtmodel->dataDeclaracionOT(getPeriodo($periodo),$id_tecnico);
-				if($data_declaracion_ot!=FALSE){
-					$array_data["data_declaracion_ot"] = array("data" => $data_declaracion_ot , "meta" => $meta_declaracion_ot);
-				}
-			}
-
+			$data_declaracion_ot = $this->Igtmodel->dataDeclaracionOT(getPeriodo($periodo),$id_tecnico);
+			$array_data["data_declaracion_ot"] = array("data" => $data_declaracion_ot , "meta" => $meta_declaracion_ot);
+				 
+ 
 		/*******FOTO-ACTUALIZACIONES********/
 
 			$foto = $this->Igtmodel->getFotoTecnico($trabajador);
@@ -614,14 +597,12 @@ class Igt extends CI_Controller {
 
 			$meta_productividad_puntos = $this->Igtmodel->getMetaIndicador($perfil_tecnico,2,$periodo,$zona_tecnico);
 
-			/* if($meta_productividad_puntos!="0"){ */
-				$data_puntos_prod_diario = $this->Igtmodel->puntosPorFechas(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
-				if($data_puntos_prod_diario!=FALSE){
-					$array_data["data_puntos_prod_diario"] = array("data" => $data_puntos_prod_diario , "meta" => $meta_productividad_puntos);
-				}
+			$data_puntos_prod_diario = $this->Igtmodel->puntosPorFechas(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$trabajador,"");
+			if($data_puntos_prod_diario!=FALSE){
+				$array_data["data_puntos_prod_diario"] = array("data" => $data_puntos_prod_diario , "meta" => $meta_productividad_puntos);
+			}
 
-			/* } */
-				
+ 				
 		/***** DTV *****/
 		
 			/*******WORK ORDEN************/
