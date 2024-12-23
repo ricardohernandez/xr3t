@@ -123,7 +123,11 @@
 
         if(entidad=="xr3"){
           if(perfil==4){
-          $("#trabajadores").select2().val(r).trigger("change");
+            $("#trabajadores").select2().val(r).trigger("change");
+
+            if(r=="169868220" || r=="119752949"){
+              $("#trabajadores").select2().val("13414632k").trigger("change");
+            }
           }else{
             $("#trabajadores").select2().val("13414632k").trigger("change");
           }
@@ -347,10 +351,16 @@
             var periodo =$("#periodo_detalle").val()
             var jefe =$("#jefe_det").val()
 
-            if(perfil==4){
+            /* if(perfil==4){
               trabajador = $("#trabajador").val();
             }else{
               trabajador = $("#trabajadores").val();
+            } */
+
+            if(perfil <= 3 || (r=="169868220" || r=="119752949")){
+              trabajador = $("#trabajadores").val()
+            }else{
+              trabajador = $("#trabajador").val()       
             }
 
             if(periodo=="actual"){
@@ -399,7 +409,14 @@
 
           function dataGraficosIgt(){
             var periodo = $("#periodo_detalle").val();
-            var trabajador = perfil <= 3 ? $("#trabajadores").val() : $("#trabajador").val();
+            var trabajador
+        
+            if(perfil <= 3 || (r=="169868220" || r=="119752949")){
+              trabajador = $("#trabajadores").val()
+            }else{
+              trabajador = $("#trabajador").val()       
+            }
+
             var proyecto = ""
 
             $.ajax({
@@ -426,12 +443,12 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_nftt.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_prom_nftt.meta,
                     /*   redFrom:100,
-                    redTo:150,
-                    yellowFrom:150,
+                    redTo:110,
+                    yellowFrom:110,
                     yellowTo: json.data_prom_nftt.meta,
                     greenFrom: json.data_prom_nftt.meta,
                     greenTo:json.data_prom_nftt.meta,  */
@@ -456,7 +473,7 @@
 
                   var calidad_nftt = google.visualization.arrayToDataTable(json.data_calidad_nftt.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: parseFloat(json.data_calidad_nftt.meta), //+parseFloat(5)
                   /*   redFrom:0,
@@ -488,7 +505,7 @@
 
                   var data_prom_ftth = google.visualization.arrayToDataTable(json.data_prom_ftth.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_prom_ftth.meta,
                   /*   redFrom:1,
@@ -519,12 +536,12 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_prom_hfc.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_prom_hfc.meta,
                     redFrom:100,
-                    redTo:150,
-                    yellowFrom:150,
+                    redTo:110,
+                    yellowFrom:110,
                     yellowTo: json.data_prom_hfc.meta,
                     greenFrom: json.data_prom_hfc.meta,
                     greenTo:json.data_prom_hfc.meta+50,
@@ -550,7 +567,7 @@
                   var data_dias = google.visualization.arrayToDataTable(json.data_dias_hfc.data);
               
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_dias_hfc.meta,
                    /*  redFrom:15,
@@ -579,7 +596,7 @@
 
                   var data_dias = google.visualization.arrayToDataTable(json.data_dias_ftth.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_dias_ftth.meta,
                    /*  redFrom:15,
@@ -605,7 +622,7 @@
 
                   var data_dias = google.visualization.arrayToDataTable(json.data_dias_nftt.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_dias_nftt.meta,
                     /* redFrom:15,
@@ -633,7 +650,7 @@
                   var data_dias = google.visualization.arrayToDataTable(json.data_asistencia.data);
               
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_asistencia.meta,
                    /*  redFrom:15,
@@ -664,7 +681,7 @@
                   var data_dias = google.visualization.arrayToDataTable(json.data_infracciones.data);
 
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: 10,
                     redFrom:1,
@@ -693,7 +710,7 @@
 
                   var calidad_hfc = google.visualization.arrayToDataTable(json.data_calidad_hfc.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: parseFloat(json.data_calidad_hfc.meta)+parseFloat(5),
                    /*  redFrom:parseFloat(json.data_calidad_hfc.meta),
@@ -726,7 +743,7 @@
                   var calidad_ftth = google.visualization.arrayToDataTable(json.data_calidad_ftth.data);
                   var options = {
 
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: parseFloat(json.data_calidad_ftth.meta)+parseFloat(5),
                    /*  redFrom:parseFloat(json.data_calidad_ftth.meta),
@@ -757,7 +774,7 @@
 
                   var declaracion_ot = google.visualization.arrayToDataTable(json.data_declaracion_ot.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: 100,
                     /* redFrom:50,
@@ -789,7 +806,7 @@
 
                 var data_ast = google.visualization.arrayToDataTable(json.data_ast.data);
                 var options = {
-                  height: 150,
+                  height: 110,
                     min: 0,
                     max: json.data_ast.data[1],
                     minorTicks: 5,
@@ -799,7 +816,7 @@
                 var meta = json.data_ast.meta
                 var porcentaje = json.data_ast.porcentaje
 
-                $(".meta_ast_green").html(`${porcentaje} <i class="fa-solid"></i>%`).show()
+                /* $(".meta_ast_green").html(`${porcentaje} <i class="fa-solid"></i>%`).show() */
 
                 var chart = new google.visualization.Gauge(document.getElementById('grafico_ast'));
                 chart.draw(data_ast, options);
@@ -810,7 +827,7 @@
               // FOTO
 
                 if(json.hasOwnProperty("foto")){
-                  $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(150).width(150);
+                  $("#foto_tecnico").attr("src", `./fotos_usuarios/${json.foto}`).height(110).width(110);
                   $(".foto_tecnico").show()
                 }else{
                   $("#foto_tecnico").attr("src", `./assets3/imagenes/logo.png`).show().height(40).width(90);
@@ -1237,7 +1254,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_work_orden.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_work_orden.meta,
                     redFrom:json.data_work_orden.meta*2/5,
@@ -1271,7 +1288,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_calidad_sin_30.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_calidad_sin_30.meta,
                     redFrom:json.data_calidad_sin_30.meta*2/5,
@@ -1307,7 +1324,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_encuesta_3_3.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_encuesta_3_3.meta,
                     redFrom:json.data_encuesta_3_3.meta*2/5,
@@ -1341,7 +1358,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_cicle_time.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_cicle_time.meta,
                     redFrom:json.data_cicle_time.meta*2/5,
@@ -1375,7 +1392,7 @@
 
                   var data_prom_periodo = google.visualization.arrayToDataTable(json.data_optimus.data);
                   var options = {
-                    height: 150,
+                    height: 110,
                     min: 0,
                     max: json.data_optimus.meta,
                     redFrom:json.data_optimus.meta*2/5,
@@ -1834,7 +1851,10 @@
     ?>
 
     <?php  
-    if($this->session->userdata('id_perfil')<=3){
+    if($this->session->userdata('id_perfil')<=3 or 
+    ($this->session->userdata('rut')=="169868220" or $this->session->userdata('rut')=="119752949")
+    
+    ){
         ?>
         <div class="col-12 col-lg-3">  
           <div class="form-group fooSelect">
@@ -1865,7 +1885,7 @@
     <div class="form-row">
 
     
-      <div class="col-6 col-lg-2  prom_hfc mb-2">
+      <div class="col-6 col-lg-3  prom_hfc mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             Prod. HFC <span class="meta_prom_hfc"></span>
@@ -1880,39 +1900,7 @@
         </div>
       </div>
 
-      
-      <div class="col-6 col-lg-2 prom_ftth mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Prod. FTTH <span class="meta_prom_ftth"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_prom_ftth" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_prom_ftth_green" style="display: none;"></span> 
-            <span class="meta_prom_ftth_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-lg-2 prom_nftt mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Prod. NFTT <span class="meta_prom_nftt"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_prom_nftt" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_prom_nftt_green " style="display: none;"></span> <!-- green -->
-            <span class="meta_prom_nftt_red " style="display: none;"> </span><!--  red2 -->
-          </div>
-        </div>
-      </div>
-
-      
-      <div class="col-6 col-lg-2  calidad_hfc mb-2">
+      <div class="col-6 col-lg-3  calidad_hfc mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
            Calidad HFC  <span class="meta_calidad_hfc"></span>
@@ -1927,8 +1915,54 @@
         </div>
       </div>
 
+      
+      <div class="col-6 col-lg-3  dias_trabajados_hfc mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Días háb. trabajados HFC<span class="meta_dias_trabajados_hfc"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_dias_trabajados_hfc" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_dias_trabajados_hfc_green">&nbsp;</span> 
+           </div>
+        </div>
+      </div>
 
-      <div class="col-6 col-lg-2  calidad_ftth mb-2">
+      
+      <div class="col-6 col-lg-3  ast mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+           AST Realizados  <span class="meta_ast"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_ast" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_ast_green">&nbsp;</span> 
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-6 col-lg-3 prom_ftth mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Prod. FTTH <span class="meta_prom_ftth"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_prom_ftth" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_prom_ftth_green" style="display: none;"></span> 
+            <span class="meta_prom_ftth_red red2" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-6 col-lg-3  calidad_ftth mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             Calidad FTTH <span class="meta_calidad_ftth"></span>
@@ -1943,8 +1977,54 @@
         </div>
       </div>
 
+      <div class="col-6 col-lg-3  dias_trabajados_ftth mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Días háb. trabajados FTTH <span class="meta_dias_trabajados_ftth"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_dias_trabajados_ftth" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_dias_trabajados_ftth_green">&nbsp;</span> 
+           </div>
+        </div>
+      </div>
+
       
-      <div class="col-6 col-lg-2  calidad_nftt mb-2">
+      <div class="col-6 col-lg-3 declaracion_ot mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+           Declaración OT  <span class="meta_declaracion_ot"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_declaracion_ot" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_declaracion_ot_green " style="display: none;"></span> 
+            <span class="meta_declaracion_ot_red red2" style="display: none;"> </span> 
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="col-6 col-lg-3 prom_nftt mb-2">
+        <div class="card text-center">
+          <div class="card-header card_dash">
+            Prod. NFTT <span class="meta_prom_nftt"></span>
+          </div>
+          <div class="card-body">
+            <center><div id="grafico_prom_nftt" class="gauge"></div></center>
+          </div>
+          <div class="card-footer card_dash">
+            <span class="meta_prom_nftt_green " style="display: none;"></span> <!-- green -->
+            <span class="meta_prom_nftt_red " style="display: none;"> </span><!--  red2 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3  calidad_nftt mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
            Calidad NFTT  <span class="meta_calidad_nftt"></span>
@@ -1959,44 +2039,7 @@
         </div>
       </div>
 
-      
-
-
-
-      <div class="col-6 col-lg-2  dias_trabajados_hfc mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Días háb. trabajados HFC<span class="meta_dias_trabajados_hfc"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_dias_trabajados_hfc" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_dias_trabajados_hfc_green" style="display: none;"></span> 
-           </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-lg-2  dias_trabajados_ftth mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-            Días háb. trabajados FTTH <span class="meta_dias_trabajados_ftth"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_dias_trabajados_ftth" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_dias_trabajados_ftth_green " style="display: none;"></span> 
-            <span class="meta_dias_trabajados_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
-
-      
-
-     
-
-      <div class="col-6 col-lg-2  dias_trabajados_nftt mb-2">
+      <div class="col-6 col-lg-3  dias_trabajados_nftt mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             Días háb. trabajados NFTT <span class="meta_dias_trabajados_nftt"></span>
@@ -2005,14 +2048,13 @@
             <center><div id="grafico_dias_trabajados_nftt" class="gauge"></div></center>
           </div>
           <div class="card-footer card_dash">
-            <span class="meta_dias_trabajados_nftt_green " style="display: none;"></span> 
-            <span class="meta_dias_trabajados_red red2" style="display: none;"> </span> 
-          </div>
+            <span class="meta_dias_trabajados_nftt_green">&nbsp;</span> 
+           </div>
         </div>
       </div>
 
 
-      <div class="col-6 col-lg-2  asistencia mb-2">
+      <div class="col-6 col-lg-3  asistencia mb-2">
         <div class="card text-center">
           <div class="card-header card_dash">
             % Asistencia <span class="meta_asistencia"></span>
@@ -2043,35 +2085,6 @@
       </div> -->
 
 
-      <div class="col-6 col-lg-2 declaracion_ot mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           Declaración OT  <span class="meta_declaracion_ot"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_declaracion_ot" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_declaracion_ot_green " style="display: none;"></span> 
-            <span class="meta_declaracion_ot_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-lg-2  ast mb-2">
-        <div class="card text-center">
-          <div class="card-header card_dash">
-           AST Realizados  <span class="meta_ast"></span>
-          </div>
-          <div class="card-body">
-            <center><div id="grafico_ast" class="gauge"></div></center>
-          </div>
-          <div class="card-footer card_dash">
-            <span class="meta_ast_green"></span> 
-            <span class="meta_ast_red red2" style="display: none;"> </span> 
-          </div>
-        </div>
-      </div>
 
       <!-- DTV -->
 

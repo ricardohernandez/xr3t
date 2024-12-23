@@ -1263,19 +1263,31 @@ class Igtmodel extends CI_Model {
 
 		$this->db->where('u.estado', "1");
 		
-		if($this->session->userdata('id_perfil')==4){
+		if ($this->session->userdata('id_perfil') == 4 && 
+
+			($this->session->userdata('rut') != "169868220" && $this->session->userdata('rut') != "119752949")) {
 			$this->db->where('rut', $this->session->userdata('rut'));
-		}else{
-			 $this->db->where('(id_perfil=4 or id_perfil=3)');
+		
+		}elseif($this->session->userdata('rut') == "169868220" || $this->session->userdata('rut') == "119752949"){
+			$this->db->where('(id_perfil=4 or id_perfil=3)');
+		
+		}else{ 
+
+			$this->db->where('(id_perfil=4 or id_perfil=3)');
+			
 		}
+
 
 		if($this->session->userdata('id_perfil')>3){
 			$this->db->where('u.entidad', $entidad);
 		}
 
 		$this->db->where('(u.id_nivel_tecnico<>"" and u.id_nivel_tecnico<>"5")');
+		
 		$this->db->order_by('u.nombres', 'asc');
 		$res=$this->db->get("usuarios u");
+		
+		
 		if($res->num_rows()>0){
 			$array=array();
 			foreach($res->result_array() as $key){
