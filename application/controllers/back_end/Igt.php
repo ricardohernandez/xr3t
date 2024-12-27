@@ -434,8 +434,8 @@ class Igt extends CI_Controller {
 			
 		/**************AST*******************/
 
-			$data_ast = $this->Igtmodel->getDataAst(getFechasPeriodo("actual")["desde_prod"],getFechasPeriodo("actual")["hasta_prod"],$id_tecnico);
-			$cantidad_ordenes =  $this->Igtmodel->getPorcentajeAst(getFechasPeriodo("actual")["desde_prod"],getFechasPeriodo("actual")["hasta_prod"],$rut);
+			$data_ast = $this->Igtmodel->getDataAst(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$id_tecnico);
+			$cantidad_ordenes =  $this->Igtmodel->getPorcentajeAst(getFechasPeriodo($periodo)["desde_prod"],getFechasPeriodo($periodo)["hasta_prod"],$rut);
 
 			if($data_ast and $cantidad_ordenes){
 				$porcentaje = round(($data_ast[1][0] / $cantidad_ordenes) * 100,1);

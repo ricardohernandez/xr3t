@@ -217,7 +217,7 @@
 
 	<?php 
   $entidad = $this->session->userdata("entidad");
-   if($entidad=="xr3"){
+   if($entidad=="xr3" || $entidad=="km-pto"){
     $this->load->view('menu',array("perfiles"=>$perfiles)); 
   }else{
     $this->load->view('menu_ms_hyz',array("perfiles"=>$perfiles)); 

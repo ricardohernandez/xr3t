@@ -39,12 +39,15 @@ class Dashboard_operaciones extends CI_Controller {
 	}
 
 	public function acceso(){
-		if(!$this->session->userdata('id')  or $this->session->userdata('entidad')<>"xr3"){
-				redirect("./login");
-		}
+		if(!$this->session->userdata('entidad')=="km-pto"){
 
-		if($this->session->userdata('id_perfil')==4){
-			redirect("./login");
+			if(!$this->session->userdata('id')  or $this->session->userdata('entidad')<>"xr3"){
+					redirect("./login");
+			}
+
+			if($this->session->userdata('id_perfil')==4){
+				redirect("./login");
+			}
 		}
 	}
 

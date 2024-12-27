@@ -21,16 +21,18 @@ class Ticket extends CI_Controller {
 		$rut = $this->session->userdata('rut');
 		$perfil = $this->session->userdata('id_perfil');
 		$id = $this->session->userdata('id');
-
-		if($id!=""  or $this->session->userdata('entidad')<>"xr3"){
-	      	if($perfil==1 || $rut=="12696255k" || $rut=="204053294"){
-	      		
-	      	}else{
+		
+		if(!$this->session->userdata('entidad')=="km-pto"){
+			if($id!=""  or $this->session->userdata('entidad')<>"xr3"){
+				if($perfil==1 || $rut=="12696255k" || $rut=="204053294"){
+					
+				}else{
+					redirect("./login");
+				}
+			}else{
 				redirect("./login");
 			}
-	      }else{
-	      	redirect("./login");
-	    }
+		}
 	}
 
 	public function visitas($modulo){

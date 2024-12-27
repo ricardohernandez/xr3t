@@ -24,11 +24,11 @@ class Flota extends CI_Controller {
 	}
 	
 	public function acceso(){
-		if($this->session->userdata('id')!=""  or $this->session->userdata('entidad')<>"xr3"){
- 	      	redirect("./login");
- 	      }else{
-	      	redirect("./login");
-	    }
+		if(!$this->session->userdata('entidad')=="km-pto"){
+			if(!$this->session->userdata('id')  or $this->session->userdata('entidad')<>"xr3"){
+				redirect("./login");
+			}
+		}
 	}
 
 	public function formCargaMasivaFlota(){

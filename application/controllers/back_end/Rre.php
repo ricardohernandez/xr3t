@@ -18,13 +18,15 @@ class Rre extends CI_Controller {
 	}
 	
 	public function acceso(){
-		if($this->session->userdata('id')  or $this->session->userdata('entidad')<>"xr3"){
-	      	if($this->session->userdata('id_perfil')>=5){
-	      		redirect("./login");
-	      	}
-	      }else{
-	      	redirect("./login");
-	    }
+		if($this->session->userdata('id')){
+		  if(!$this->session->userdata('entidad')=="km-pto"){
+			  if($this->session->userdata('id_perfil')>=5 or $this->session->userdata('entidad')<>"xr3"){
+				  redirect("./login");
+			  }
+		  }
+		}else{
+			redirect("./login");
+		}
 	}
 
 	public function visitas($modulo){

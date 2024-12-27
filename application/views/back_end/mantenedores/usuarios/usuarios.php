@@ -727,6 +727,7 @@
                     <option value="xr3">XR3 </option>
                     <option value="hyz">HYZ </option>
                     <option value="ms">MS</option>
+                    <option value="km-pto">KM-PTO</option>
                   </select>
                 </div>
               </div>

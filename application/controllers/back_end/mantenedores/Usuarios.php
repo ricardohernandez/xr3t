@@ -34,14 +34,16 @@ class Usuarios extends CI_Controller {
 
 	
 	public function acceso(){
-      if($this->session->userdata('id')){
-      	if($this->session->userdata('id_perfil')>3 or $this->session->userdata('entidad')<>"xr3"){
-      		redirect("./login");
-      	}
-      }else{
-      	redirect("./login");
-      }
-	}
+		if($this->session->userdata('id')){
+		  if(!$this->session->userdata('entidad')=="km-pto"){
+			  if($this->session->userdata('id_perfil')>3 or $this->session->userdata('entidad')<>"xr3"){
+				  redirect("./login");
+			  }
+		  }
+		}else{
+			redirect("./login");
+		}
+	  }
 
 	//USUARIOS
 
@@ -552,7 +554,7 @@ class Usuarios extends CI_Controller {
 				      			 <tr>
 									 <td><?php echo utf8_decode($d["nombres"]); ?></td>
 									 <td><?php echo utf8_decode($d["apellidos"]); ?></td>
-									 <td><?php echo utf8_decode($d["empresa"]); ?></td>
+									 <td><?php echo utf8_decode($d["entidad"]); ?></td>
 									 <td><?php echo utf8_decode($d["rut"]); ?></td>
 									 <td><?php echo utf8_decode($d["sexo"]); ?></td>
 									 <td><?php echo utf8_decode($d["nacionalidad"]); ?></td>

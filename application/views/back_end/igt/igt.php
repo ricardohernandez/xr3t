@@ -121,7 +121,7 @@
             width: 'resolve',
         });
 
-        if(entidad=="xr3"){
+        if(entidad=="xr3" || entidad=="km-pto"){
           if(perfil==4){
             $("#trabajadores").select2().val(r).trigger("change");
 
