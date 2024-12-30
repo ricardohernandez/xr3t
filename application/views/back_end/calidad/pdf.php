@@ -109,15 +109,15 @@
 <table style="width: 100%; table-layout: fixed;">
     <tr>
         <!-- Celda para el logo -->
-        <td style="width: 50%; border-right: 0px solid #ddd; padding: 0; text-align: left;">
+        <!-- <td style="width: 50%; border-right: 0px solid #ddd; padding: 0; text-align: left;">
             <div class="header-logo" style="width: 100%; display: flex; align-items: center; justify-content: flex-start;">
                 <img src="https://xr3t.cl/assets3/imagenes/logo_pdf.jpg" style="width: 110px; height: 46px; display: block;">
                 <span style="font-size: 14px; margin-left: 10px; font-weight: bold; text-decoration: underline;"></span>
             </div>
-        </td>
+        </td> -->
 
         <!-- Celda para el texto a la derecha -->
-        <td style="width: 50%; text-align: center; padding:1px;">
+        <td style="width: 100%; text-align: center; padding:1px;">
             <div class="caja-derecha">
                 <h2 style="padding:0px;"><?php echo $titulo ?></h2>
                 <b style="padding:0px;font-size:13px;"><?php echo $mes ?></b><br>
