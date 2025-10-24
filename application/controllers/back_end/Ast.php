@@ -520,21 +520,21 @@ class Ast extends CI_Controller {
 				$html = $this->load->view('back_end/ast/correo',$datos,TRUE);
 
 				if($prueba){
-					$para = array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl");
-					$copias = array("ricardo.hernandez@km-t.cl");
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$para = array("usuario@example.com","soporte@example.com");
+					$copias = array("usuario@example.com");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 				}else{
 					$para = array();
 					$para[] = $key["correo_auditor_empresa"]!="" ? $key["correo_auditor_empresa"] : $key["correo_auditor_personal"];
 					$para[] = $key["correo_jefe_empresa"]!="" ? $key["correo_jefe_empresa"] : $key["correo_jefe_personal"];
 					$copias = array("roberto.segovia@xr3.cl","cristian.cortes@xr3.cl");
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 				}
 
 				$this->email->to($para);
 				$this->email->cc($copias);
-				//$this->email->bcc("ricardo.hernandez@km-telecomunicaciones.cl");
+				//$this->email->bcc("usuario@example.com");
 				$this->email->subject($titulo);
 				$this->email->message($html); 
 				$nombre = url_title(convert_accented_characters($key["id"]."-".$key["rut_tecnico"])).".pdf";
@@ -576,21 +576,21 @@ class Ast extends CI_Controller {
 				$html = $this->load->view('back_end/ast/correo_fallos',$datos,TRUE);
 
 				if($prueba){
-					$para = array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl");
-					$copias = array("ricardo.hernandez@km-t.cl","ricardo.hernandez@splice.cl");
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$para = array("usuario@example.com","soporte@example.com");
+					$copias = array("usuario@example.com","usuario@example.com");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 				}else{
 					$para = array();
 					$para[] = $key["correo_auditor_empresa"]!="" ? $key["correo_auditor_empresa"] : $key["correo_auditor_personal"];
 					$para[] = $key["correo_jefe_empresa"]!="" ? $key["correo_jefe_empresa"] : $key["correo_jefe_personal"];
 					$copias = array("roberto.segovia@xr3.cl","cristian.cortes@xr3.cl");
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 				}
 
 				$this->email->to($para);
 				$this->email->cc($copias);
-				//$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl"));
+				//$this->email->bcc(array("usuario@example.com","soporte@example.com"));
 				$this->email->subject($titulo);
 				$this->email->message($html); 
 				$resp=$this->email->send();

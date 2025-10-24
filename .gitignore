@@ -1,3 +1,5 @@
+# CodeIgniter .gitignore para Portfolio
+
 */config/development
 */logs/log-*.php
 !*/logs/index.html
@@ -16,10 +18,41 @@ application/logs/*
 !application/logs/index.html
 !application/logs/.htaccess
 
-application/config/database.php
-application/config/config.php
+# NOTA: Para portfolio, incluimos los archivos de config como ejemplos
+# En producción real, estos deberían estar en .gitignore
+# application/config/database.php
+# application/config/config.php
+
 xr3.code-workspace
 composer.lock
-composer.json
 user.ini
 phpinfo.php
+vendor/
+vendor/*
+
+# Directorios de archivos subidos por usuarios
+/archivos/*
+!/archivos/index.html
+/fotos_usuarios/*
+!/fotos_usuarios/index.html
+/archivos_documentacion/*
+/archivos_licencias/*
+/archivos_turnos/*
+/archivos_vacaciones/*
+/noticias/*
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporales
+*.tmp
+*.log
+*~

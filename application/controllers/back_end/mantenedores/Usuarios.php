@@ -1397,16 +1397,16 @@ class Usuarios extends CI_Controller {
 			$this->email->initialize($config);
 			$html=$this->load->view('back_end/mantenedores/usuarios/correo_datos_faltantes',["campos_vacios" => $campos_vacios, "titulo" =>$asunto,"total_vacios" => $total_vacios],TRUE);
 			/* echo $html;exit; */
-			$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+			$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 			if($prueba){
-				$to = array('ricardo.hernandez@km-telecomunicaciones.cl');
+				$to = array('usuario@example.com');
 			}else{
 				$to = array('roberto.segovia@xr3.cl');
 			}
 			
 			$this->email->to($to);
-			$this->email->bcc(array('ricardo.hernandez@splice.cl','german.cortes@km-telecomunicaciones.cl'));  
+			$this->email->bcc(array('usuario@example.com','usuario@example.com'));  
 			$this->email->subject($asunto);
 			$this->email->message($html); 
 			$resp = $this->email->send();

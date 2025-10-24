@@ -430,9 +430,9 @@ class Checklist extends CI_Controller {
 
 				if($prueba){
 
-					$para = array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl");
-					$copias = array("ricardo.hernandez@km-t.cl");
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$para = array("usuario@example.com","soporte@example.com");
+					$copias = array("usuario@example.com");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 				}else{
 
@@ -445,13 +445,13 @@ class Checklist extends CI_Controller {
 					/*print_r($para);
 					print_r($copias);exit;*/
 					
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 				}
 
 				$this->email->to($para);
 				$this->email->cc($copias);
-				/*$this->email->bcc("ricardo.hernandez@km-telecomunicaciones.cl","german.cortes@km-telecomunicaciones.cl");*/
+				/*$this->email->bcc("usuario@example.com","usuario@example.com");*/
 				$this->email->subject($titulo);
 				$this->email->message($html); 
 
@@ -505,22 +505,22 @@ class Checklist extends CI_Controller {
 
 					if($prueba){
 
-						$para = array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl");
-						$copias = array("ricardo.hernandez@km-t.cl","ricardo.hernandez@splice.cl");
-						$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+						$para = array("usuario@example.com","soporte@example.com");
+						$copias = array("usuario@example.com","usuario@example.com");
+						$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 					}else{
 
 						$para = array();
 						$para[] = $key["correo_responsable"];
 						$copias = array("roberto.segovia@xr3.cl","cristian.cortes@xr3.cl");
-						$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+						$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 					}
 
 					$this->email->to($para);
 					$this->email->cc($copias);
-					/*$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl"));*/
+					/*$this->email->bcc(array("usuario@example.com","soporte@example.com"));*/
 					$this->email->subject($titulo);
 					$this->email->message($html); 
 

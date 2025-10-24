@@ -354,7 +354,7 @@ class Admin extends CI_Controller {
 				if($prueba){
 
 			        $asunto="Aviso noticia : ".$key["titulo"];
-					$formcorreo="reportes@xr3t.cl";
+					$formcorreo="reportes@example.com";
 					$formnombre="xr3";
 				
 					$config = array (
@@ -383,7 +383,7 @@ class Admin extends CI_Controller {
 					);
 
 					$asunto="Aviso noticia : ".$key["titulo"];
-					$formcorreo="reportes@xr3t.cl";
+					$formcorreo="reportes@example.com";
 					$formnombre="";
 				}
 				
@@ -416,7 +416,7 @@ class Admin extends CI_Controller {
 					  );
 
 					$asunto="Nueva noticia Intranet: ".$key["titulo"];
-					$formcorreo="reportes@xr3t.cl";
+					$formcorreo="reportes@example.com";
 					$formnombre="Intranet";
 					
 
@@ -437,7 +437,7 @@ class Admin extends CI_Controller {
 						  );
 
 				        $asunto="Nueva noticia  : ".$key["titulo"];
-						$formcorreo="reportes@xr3t.cl";
+						$formcorreo="reportes@example.com";
 						$formnombre="xr3";
 						
 
@@ -456,7 +456,7 @@ class Admin extends CI_Controller {
 						);
 
 				        $asunto="Nueva noticia : ".$key["titulo"];
-						$formcorreo="reportes@xr3t.cl";
+						$formcorreo="reportes@example.com";
 						$formnombre="xr3";
 
 					}

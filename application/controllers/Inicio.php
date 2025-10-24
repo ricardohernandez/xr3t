@@ -321,7 +321,7 @@ class Inicio extends CI_Controller {
 
 					$this->email->initialize($config);
 					$asunto ="Recuperación de contraseña XR3-PTO : " . $nombre;
-					$this->email->from("reportes@xr3t.cl","Soporte plataforma XR3");
+					$this->email->from("reportes@example.com","Soporte plataforma XR3");
 
 					$para=array();
 					if (filter_var($c["correo_personal"], FILTER_VALIDATE_EMAIL)) {
@@ -334,9 +334,9 @@ class Inicio extends CI_Controller {
 					$this->email->to($para);
 
 					/* if($prueba){
-						$this->email->bcc(array("ricardo.hernandez@splice.cl","ricardo.hernandez@km-t.cl","soporteplataforma@xr3t.cl"));
+						$this->email->bcc(array("usuario@example.com","usuario@example.com","soporte@example.com"));
 					}else{
-						$this->email->bcc(array("ricardo.hernandez@splice.cl","ricardo.hernandez@km-t.cl","soporteplataforma@xr3t.cl"));
+						$this->email->bcc(array("usuario@example.com","usuario@example.com","soporte@example.com"));
 					} */
 
 					$pass=rand(100000,999999);
@@ -498,11 +498,11 @@ class Inicio extends CI_Controller {
 				    $html=$this->load->view('back_end/cron/cumpleanios',$datos,TRUE);
 				    /*  echo $html;exit;*/
 
-					$this->email->from("reportes@xr3t.cl","Reporte plataforma XR3");
+					$this->email->from("reportes@example.com","Reporte plataforma XR3");
 
 					if($prueba){
-						$para = array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl");
-						$copias = array("ricardo.hernandez@splice.cl");
+						$para = array("usuario@example.com","soporte@example.com");
+						$copias = array("usuario@example.com");
 
 					}else{
 						$para = array();
@@ -518,7 +518,7 @@ class Inicio extends CI_Controller {
 
 					$this->email->to($para);
 					$this->email->cc($copias);
-		    		//$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl","ricardo.hernandez@splice.cl"));
+		    		//$this->email->bcc(array("usuario@example.com","usuario@example.com"));
 					$this->email->subject($key["nombre_corto"].", saludos en tu cumpleaños.");
 					$this->email->message($html); 
 					$resp=$this->email->send();

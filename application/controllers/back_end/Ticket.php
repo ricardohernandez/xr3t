@@ -184,18 +184,18 @@ class Ticket extends CI_Controller {
 			$html=$this->load->view('back_end/ticket/correo',$datos,TRUE);
 
 			if($prueba){
-				$para=array("ricardo.hernandez@splice.cl");
-				$copias=array("ricardo.hernandez@km-t.cl");
-				$this->email->from("soporteplataforma@xr3t.cl","Soporte plataforma XR3");
+				$para=array("usuario@example.com");
+				$copias=array("usuario@example.com");
+				$this->email->from("soporte@example.com","Soporte plataforma XR3");
 			}else{
-				$para=array("german.cortes@km-telecomunicaciones.cl","ricardo.hernandez@km-telecomunicaciones.cl");
+				$para=array("usuario@example.com","usuario@example.com");
 				$copias=array("claudio.onate@xr3.cl","matias.cisternas@xr3.cl");
-				$this->email->from("soporteplataforma@xr3t.cl","Soporte plataforma XR3");
+				$this->email->from("soporte@example.com","Soporte plataforma XR3");
 			}
 
 			$this->email->to($para);
 			$this->email->cc($copias);
-	    	$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl","soporteplataforma@xr3t.cl"));
+	    	$this->email->bcc(array("usuario@example.com","soporte@example.com"));
 			$this->email->subject($asunto);
 			$this->email->message($html); 
 			/*if($key["adjunto"]!="") {$this->email->attach(base_url()."lic/".$key["adjunto"]);}*/

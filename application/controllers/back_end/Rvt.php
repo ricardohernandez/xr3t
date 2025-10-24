@@ -223,7 +223,7 @@ class Rvt extends CI_Controller {
 					$cuerpo = "Le informamos que se ha ingresado la solicitud de venta N°".$key["id_rvt"]." con el siguiente detalle.";
 					$cuerpo2 = "Informamos a usted que de acuerdo a los plazos preestablecidos por su organización el plazo para responder esta solicitud es en 7 días aprox, terminado dicho plazo la solicitud sera escalada al responsable superior predefinido por su organización.<br> 
 					Para contestar puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
-					$this->email->from("syr@xr3t.cl","Solicitudes y requerimientos plataforma XR3");
+					$this->email->from("syr@example.com","Solicitudes y requerimientos plataforma XR3");
 
 					$para = !empty($key["correo_responsable1"]) ? [$key["correo_responsable1"]] : [];
 					$copias = !empty($key["correo_solicitante"]) ? [$key["correo_solicitante"],"javiera.fetis@xr3.cl"] : [];
@@ -235,7 +235,7 @@ class Rvt extends CI_Controller {
 					$cuerpo = "Le informamos que se ha respondido la solicitud de venta N°".$key["id_rvt"]." con el siguiente detalle.";
 					$cuerpo2 = "Informamos a usted que de acuerdo a los plazos preestablecidos por su organización el plazo para responder esta solicitud es en 7 días aprox, terminado dicho plazo la solicitud sera escalada al responsable superior predefinido por su organización.<br> 
 					Para contestar puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
-					$this->email->from("syr@xr3t.cl","Solicitudes y requerimientos plataforma XR3");
+					$this->email->from("syr@example.com","Solicitudes y requerimientos plataforma XR3");
 
 					$para = !empty($key["correo_solicitante"]) ? [$key["correo_solicitante"]] : [];
 					$copias = !empty($key["correo_responsable1"]) ? [$key["correo_responsable1"],"javiera.fetis@xr3.cl"] : [];
@@ -253,7 +253,7 @@ class Rvt extends CI_Controller {
 				$this->email->to($para);
 				$this->email->cc($copias);
 
-				//$this->email->bcc(array("sebastian.celis@splice.cl","ricardo.hernandez@km-telecomunicaciones.cl","german.cortes@km-telecomunicaciones.cl"));
+				//$this->email->bcc(array("sebastian.celis@splice.cl","usuario@example.com","usuario@example.com"));
 				$this->email->subject($asunto); 
 				$this->email->message($html); 
 
@@ -294,7 +294,7 @@ class Rvt extends CI_Controller {
 					$cuerpo = "Le informamos que se ha ingresado la solicitud de venta N°".$key["id_rvt"]." con el siguiente detalle.";
 					$cuerpo2 = "Informamos a usted que de acuerdo a los plazos preestablecidos por su organización el plazo para responder esta solicitud es en 7 días aprox, terminado dicho plazo la solicitud sera escalada al responsable superior predefinido por su organización.<br> 
 					Para contestar puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
-					$this->email->from("syr@xr3t.cl","Solicitudes y requerimientos plataforma XR3");
+					$this->email->from("syr@example.com","Solicitudes y requerimientos plataforma XR3");
 
 					$para = array("javiera.fetis@xr3.cl");
 					$copias = !empty($key["correo_solicitante"]) ? [$key["correo_solicitante"],$key["correo_responsable1"]] : [];
@@ -311,7 +311,7 @@ class Rvt extends CI_Controller {
 				$this->email->to($para);
 				$this->email->cc($copias);
 
-				//$this->email->bcc(array("sebastian.celis@splice.cl","ricardo.hernandez@km-telecomunicaciones.cl","german.cortes@km-telecomunicaciones.cl"));
+				//$this->email->bcc(array("sebastian.celis@splice.cl","usuario@example.com","usuario@example.com"));
 				$this->email->subject($asunto); 
 				$this->email->message($html); 
 

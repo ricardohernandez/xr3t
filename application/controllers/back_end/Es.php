@@ -631,7 +631,7 @@ class Es extends CI_Controller {
 
 					Para contestar puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
 
-					$this->email->from("syr@xr3t.cl","Escalamiento y soporte plataforma XR3");
+					$this->email->from("syr@example.com","Escalamiento y soporte plataforma XR3");
 
 
 
@@ -653,7 +653,7 @@ class Es extends CI_Controller {
 
 					Para contestar puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
 
-					$this->email->from("syr@xr3t.cl","Escalamiento y soporte plataforma XR3");
+					$this->email->from("syr@example.com","Escalamiento y soporte plataforma XR3");
 
 
 
@@ -673,7 +673,7 @@ class Es extends CI_Controller {
 
 					$cuerpo2 = "Para más detalles puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
 
-					$this->email->from("syr@xr3t.cl","Escalamiento y soporte plataforma XR3");
+					$this->email->from("syr@example.com","Escalamiento y soporte plataforma XR3");
 
 
 
@@ -693,7 +693,7 @@ class Es extends CI_Controller {
 
 					$cuerpo2 = "Para más detalles puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
 
-					$this->email->from("syr@xr3t.cl","Escalamiento y soporte plataforma XR3");
+					$this->email->from("syr@example.com","Escalamiento y soporte plataforma XR3");
 
 
 
@@ -713,7 +713,7 @@ class Es extends CI_Controller {
 
 					$cuerpo2 = "Para más detalles puede ingresar al siguiente link con previo ingreso de sus credenciales de seguridad.";
 
-					$this->email->from("syr@xr3t.cl","Escalamiento y soporte plataforma XR3");
+					$this->email->from("syr@example.com","Escalamiento y soporte plataforma XR3");
 
 
 
@@ -743,7 +743,7 @@ class Es extends CI_Controller {
 
 
 
-				//$this->email->bcc(array("ricardo.hernandez@km-telecomunicaciones.cl","german.cortes@km-telecomunicaciones.cl"));
+				//$this->email->bcc(array("usuario@example.com","usuario@example.com"));
 
 				$this->email->subject($asunto); 
 
